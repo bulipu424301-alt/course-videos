@@ -466,12 +466,6 @@
   '.bro-type .bro-go{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;background:#1a1a1a;color:#FFD52E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}' +
   '.bro-type:active{transform:scale(.98)}' +
   '.bro-type.bro-on{border-color:#1a1a1a;background:#fff}' +
-  /* 工牌 */
-  '.bro-badge{display:flex;align-items:center;gap:10px;margin:0 18px;background:#1a1a1a;color:#fff;border-radius:14px;padding:10px 14px}' +
-  '.bro-badge .bro-bi{flex:none;width:36px;height:36px;border-radius:10px;background:#FFD52E;display:flex;align-items:center;justify-content:center;font-size:18px}' +
-  '.bro-badge small{display:block;font-size:10.5px;color:#FFD52E;font-weight:700;letter-spacing:.08em}' +
-  '.bro-badge b{font-size:15px}' +
-  '.bro-badge .bro-bt{margin-left:auto;font-size:11px;color:#c9c9cf;text-align:right}' +
   /* 名牌 */
   '.bro-lb{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:2px 7px 2px 6px;font-size:9.5px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:all .35s;border:none;color:#1a1a1a}' +
   '.bro-lb .bro-d{width:6px;height:6px;border-radius:50%;background:#7bc47f}' +
@@ -556,7 +550,6 @@
   '<div class="bro-q">你經營的是哪一種公司？</div><div class="bro-types" id="bro-types"></div></div></div>' +
   /* 2 上班 */
   '<div class="bro-sec bro-hide" id="bro-s2" style="padding-top:20px">' +
-  '<div class="bro-badge"><div class="bro-bi" id="bro-bIcon">💼</div><div><small>老闆工牌</small><b id="bro-bName">老闆</b></div><div class="bro-bt" id="bro-bType"></div></div>' +
   '<div class="bro-office" id="bro-office"><img src="' + IMG + 'o_office.jpg" alt=""><div id="bro-labels"></div><div class="bro-dim" id="bro-dim"></div>' +
   '<div class="bro-panel" id="bro-panel"><div class="bro-ph"><div class="bro-av" id="bro-pAv"></div><div><b id="bro-pRole"></b><small id="bro-pName"></small></div><button class="bro-x" id="bro-pX" aria-label="關閉">✕</button></div>' +
   '<div class="bro-st"><span class="bro-y">剛交件</span><span id="bro-pTime"></span></div><div class="bro-msg" id="bro-pMsg"></div>' +
@@ -686,7 +679,6 @@
     function choose(a) {
       cur = a; done = {}; order = []; picks = {}; closePanel();
       all('.bro-type').forEach(function (b) { b.classList.toggle('bro-on', b.getAttribute('data-aud') === a); });
-      $('bIcon').textContent = AUD[a].icon; $('bName').textContent = nm(); $('bType').innerHTML = AUD[a].label + '<br>今天第一天上班';
       setClock('09:00');
       hideSec('s3'); hideSec('s4'); $('again').classList.add('bro-hide');
       renderLabels(); renderTeam();
@@ -811,7 +803,6 @@
     }
     $('punch').onclick = punch;
     all('.bro-type').forEach(function (b) { b.onclick = function () { choose(b.getAttribute('data-aud')); }; });
-    $('name').oninput = function () { if (cur) $('bName').textContent = nm(); };
     $('name').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } };
     $('pOk').onclick = function () { closePanel(true); };
     $('pLater').onclick = function () { closePanel(true); };
