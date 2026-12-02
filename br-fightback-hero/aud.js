@@ -69,8 +69,12 @@
         var p = panelFor(card);
         if (!p) return;
         scrollToEl(p, 0);
-        p.style.animation = 'none';
-        setTimeout(function () { p.style.animation = 'brAudFlash 1.4s ease-in-out .5s 2'; }, 30);
+        /* 到了之後，圖卡外框黃光閃兩下 */
+        var img = p.querySelector('img') || p;
+        img.style.outlineOffset = '-5px';
+        [700, 1050, 1400, 1750].forEach(function (t, k) {
+          setTimeout(function () { img.style.outline = k % 2 === 0 ? '5px solid #FFD52E' : 'none'; }, t);
+        });
       });
       if (sw) sw.addEventListener('click', function (e) {
         e.stopPropagation();
