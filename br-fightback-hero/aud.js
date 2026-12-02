@@ -15,8 +15,18 @@
   function scrollToEl(el, extra) {
     window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - navOffset() - (extra || 0), behavior: 'smooth' });
   }
+  /* Teachify 有時會把 style 的空格拿掉（outline-offset:21px），頁面上的 CSS 動畫和這段程式都是認「有空格」的寫法，
+     這裡統一改回有空格的寫法，讓整頁的動畫和身分卡片都能對到 */
+  function normalizeStyles() {
+    var els = document.querySelectorAll('main [style]');
+    for (var i = 0; i < els.length; i++) {
+      var s = els[i].getAttribute('style') || '';
+      if (/:[^ \/]/.test(s.replace(/https?:\/\//g, ''))) els[i].setAttribute('style', els[i].style.cssText);
+    }
+  }
   function setup() {
     if (!/\/courses\/aibusiness/.test(location.pathname)) return;
+    normalizeStyles();
     var root = document.querySelector('div[style*="outline-offset: 26px"]');
     if (!root || root.getAttribute('data-aud2')) return;
     var cards = Array.prototype.slice.call(root.querySelectorAll('div[style*="outline-offset: 21px"]'));
