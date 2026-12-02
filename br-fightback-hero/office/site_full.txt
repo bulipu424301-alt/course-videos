@@ -403,6 +403,24 @@
       decide:[['O','下季行銷方向選第二個'],['H','先從行銷部試新流程']]}
   };
 
+  /* 下班後的夜班接力：[時間, 誰, 交給誰（BOX＝你的交件箱）, 接力紀錄, 證明上的短句] */
+  var NIGHT = {
+    work: [['20:30','OWEN','FELIX','把明天開會要用的數字整理好，交給 FELIX','整理開會數字'],
+      ['23:10','FELIX','ZOE','把數字做成圖表放進簡報，交給 ZOE','數字做成圖表'],
+      ['02:40','ZOE','NOVA','寫好下週公司貼文的開頭，交給 NOVA','寫好貼文開頭'],
+      ['06:50','NOVA','BOX','逐句檢查完，放進你的交件箱','逐句檢查完成']],
+    brand: [['20:40','BRUNO','ZOE','看完今天的廣告，把最多人問的角度交給 ZOE','挑出最多人問的角度'],
+      ['23:20','ZOE','NOVA','照這個角度寫好三篇草稿，交給 NOVA','寫好三篇草稿'],
+      ['02:30','NOVA','RINGO','逐句修好開頭，交給 RINGO','逐句修好開頭'],
+      ['07:00','RINGO','BOX','排好今天要回的客人訊息，放進你的交件箱','排好客人回覆']],
+    boss: [['20:20','VERA','PRO','整理三家同業今天的新動作，交給 PRO','整理同業動態'],
+      ['23:00','PRO','OWEN','從客人的角度挑出值得跟進的一個，交給 OWEN','挑出值得跟進的'],
+      ['02:10','OWEN','HUGO','寫成明天早會的一頁重點，交給 HUGO','寫成一頁重點'],
+      ['06:40','HUGO','BOX','排好團隊今天的分工，放進你的交件箱','排好團隊分工']]
+  };
+  /* 白天交件時，標出這份是接手誰的工作 */
+  var WITH = { work: {FELIX:'OWEN', NOVA:'ZOE'}, brand: {ZOE:'BRUNO', NOVA:'ZOE'}, boss: {PRO:'VERA', OWEN:'PRO'} };
+
   var CSS = '' +
   '#bro-entry,#bro-modal,#bro-modal *{box-sizing:border-box;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}' +
   '#bro-modal button,#bro-modal input{font-family:inherit;margin:0;line-height:normal}' +
@@ -458,6 +476,7 @@
   '.bro-promo .bro-h1{font-size:25px;margin-top:10px}' +
   '.bro-name{display:block;width:100%;margin-top:14px!important;border:2px solid #e5e3de;border-radius:12px;padding:11px 14px;font-size:15px;text-align:center;outline:none;background:#faf9f7;color:#1a1a1a}' +
   '.bro-name:focus{border-color:#FFD52E;background:#fff}' +
+  '#bro-modal .bro-name::placeholder{color:#a8a49c!important;opacity:1!important;-webkit-text-fill-color:#a8a49c}' +
   '.bro-q{font-size:14px;font-weight:900;margin-top:16px}' +
   '.bro-types{display:grid;gap:8px;margin-top:10px}' +
   '.bro-type{display:flex;align-items:center;gap:12px;background:#f7f6f3;border:2px solid #f7f6f3;border-radius:14px;padding:10px 12px;cursor:pointer;text-align:left;color:#1a1a1a;transition:all .2s}' +
@@ -521,6 +540,30 @@
   '.bro-off18{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}' +
   '.bro-off18 b{display:block;font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}' +
   '.bro-off18 span{display:inline-block;margin-top:8px;background:#1a1a1a;color:#FFD52E;font-weight:900;font-size:15px;border-radius:999px;padding:4px 16px;text-shadow:none}' +
+  /* 夜班 */
+  '#bro-s5{background:#0e1220;color:#fff}' +
+  '#bro-s5 .bro-h1{color:#fff}#bro-s5 .bro-sub{color:#a9aec2}' +
+  '.bro-night img{filter:brightness(.34) saturate(.6) hue-rotate(200deg)}' +
+  '.bro-lamp{position:absolute;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,213,46,.42),rgba(255,213,46,0) 65%);pointer-events:none;animation:broLamp 2.4s ease-in-out infinite}' +
+  '@keyframes broLamp{50%{opacity:.55}}' +
+  '#bro-nSvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}' +
+  '#bro-nSvg path{fill:none;stroke:#FFD52E;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.1s ease;filter:drop-shadow(0 0 4px rgba(255,213,46,.8))}' +
+  '.bro-doc{position:absolute;font-size:22px;line-height:1;transform:translate(-50%,-50%);transition:left 1.1s ease,top 1.1s ease,opacity .3s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));pointer-events:none}' +
+  '.bro-moon{position:absolute;left:12px;bottom:12px;background:rgba(10,14,30,.8);color:#FFD52E;border-radius:999px;padding:5px 12px;font-weight:900;font-size:13px}' +
+  '.bro-moon b{font-variant-numeric:tabular-nums;font-size:17px;margin-left:4px}' +
+  '#bro-nLabels .bro-lb{cursor:default}' +
+  '#bro-nLabels .bro-lb.bro-act{outline:3px solid #FFD52E;outline-offset:2px;animation:none}' +
+  '.bro-box{position:absolute;transform:translate(-50%,-50%);background:#FFD52E;color:#1a1a1a;font-weight:900;font-size:11px;border-radius:999px;padding:4px 10px;white-space:nowrap;box-shadow:0 0 14px rgba(255,213,46,.6)}' +
+  '.bro-relay{margin:12px 18px 0;background:#161b2c;border-radius:16px;padding:4px 14px;min-height:60px}' +
+  '.bro-rl{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);animation:broRise .45s both}' +
+  '.bro-rl:last-child{border-bottom:none}' +
+  '.bro-rl time{flex:none;width:44px;font-weight:900;color:#FFD52E;font-variant-numeric:tabular-nums;font-size:13.5px}' +
+  '.bro-rl div{font-size:13px;line-height:1.55;color:#e6e8ef}.bro-rl b{color:#FFD52E}' +
+  '#bro-s5 .bro-link{color:#a9aec2}' +
+  '.bro-morn{margin:0 18px;background:#fff;border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.1)}' +
+  '.bro-morn small{display:inline-block;background:#FFD52E;border-radius:999px;padding:2px 12px;font-weight:900;font-size:12.5px}' +
+  '.bro-morn .bro-h1{font-size:23px;margin-top:10px}' +
+  '.bro-st span.bro-w2{background:#fff6cc;color:#1a1a1a;font-weight:700}' +
   '.bro-cert{display:block;width:calc(100% - 36px);margin:16px auto 0;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);background:#f4f2ed;min-height:200px}' +
   '.bro-save{font-size:11.5px;color:#8a8780;text-align:center;margin-top:8px}' +
   '.bro-btns{display:flex;flex-direction:column;align-items:center;gap:0}' +
@@ -552,7 +595,7 @@
   '<div class="bro-sec bro-hide" id="bro-s2" style="padding-top:20px">' +
   '<div class="bro-office" id="bro-office"><img src="' + IMG + 'o_office.jpg" alt=""><div id="bro-labels"></div><div class="bro-dim" id="bro-dim"></div>' +
   '<div class="bro-panel" id="bro-panel"><div class="bro-ph"><div class="bro-av" id="bro-pAv"></div><div><b id="bro-pRole"></b><small id="bro-pName"></small></div><button class="bro-x" id="bro-pX" aria-label="關閉">✕</button></div>' +
-  '<div class="bro-st"><span class="bro-y">剛交件</span><span id="bro-pTime"></span></div><div class="bro-msg" id="bro-pMsg"></div>' +
+  '<div class="bro-st"><span class="bro-y">剛交件</span><span id="bro-pTime"></span><span class="bro-w2" id="bro-pWith"></span></div><div class="bro-msg" id="bro-pMsg"></div>' +
   '<div class="bro-acts"><button class="bro-g" id="bro-pOk">收下</button><button id="bro-pLater">先放著</button></div>' +
   '<div class="bro-note">示範情境，說明會會實際操作給你看</div></div></div>' +
   '<div class="bro-hint" id="bro-hint"><b>點名牌</b>　看他今天交了什麼給你</div><div class="bro-team" id="bro-team"></div>' +
@@ -562,15 +605,26 @@
   '<div class="bro-rv"><span class="bro-t">下班前，有 2 件要你決定</span><div id="bro-rvList"></div></div></div>' +
   /* 4 下班 */
   '<div class="bro-sec bro-hide" id="bro-s4" style="padding-top:20px"><div class="bro-pad"><div class="bro-h1 bro-hd">辛苦了，<span class="bro-hl">下班囉</span></div>' +
-  '<div class="bro-sub">今天的事都交出去了，這是你的下班證明。</div></div>' +
-  '<div class="bro-office bro-eve"><img src="' + IMG + 'o_office.jpg" alt=""><div class="bro-off18"><b>18:00</b><span>準時下班</span></div></div>' +
+  '<div class="bro-sub">今天的事都交出去了，你可以先走了。</div></div>' +
+  '<div class="bro-office bro-eve"><img src="' + IMG + 'o_office.jpg" alt=""><div class="bro-off18"><b>18:00</b><span>準時下班</span></div></div></div>' +
+  /* 5 夜班接力 */
+  '<div class="bro-sec bro-hide" id="bro-s5" style="padding-top:26px;padding-bottom:20px"><div class="bro-pad"><div class="bro-h1 bro-hd" style="font-size:26px">你下班了，<br><span style="color:#FFD52E">他們還在上班</span></div>' +
+  '<div class="bro-sub">下班後，員工會互相接力，把工作交給下一位。</div></div>' +
+  '<div class="bro-office bro-night" id="bro-nOffice" style="margin-top:14px"><img src="' + IMG + 'o_office.jpg" alt="夜晚的 AI 員工辦公室"><svg id="bro-nSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="bro-nLabels"></div><div class="bro-moon">🌙<b id="bro-nClock">18:00</b></div></div>' +
+  '<div class="bro-relay" id="bro-relay"></div>' +
+  '<div class="bro-sub" style="font-size:12.5px;margin-top:10px;color:#7d8299">示範情境，說明會會實際操作給你看</div>' +
+  '<button class="bro-link" id="bro-nSkip">跳過，直接看早上</button></div>' +
+  /* 6 隔天早上＋下班證明 */
+  '<div class="bro-sec bro-hide" id="bro-s6" style="padding-top:24px"><div class="bro-morn"><small>☀️ 隔天 08:59</small>' +
+  '<div class="bro-h1 bro-hd">早安，你睡覺的時候<br>交件箱多了 <span class="bro-hl">4 件</span></div>' +
+  '<div class="bro-sub">這是你昨天的下班證明，可以存下來。</div></div>' +
   '<img class="bro-cert" id="bro-cert" alt="AI 老闆第一天下班證明">' +
   '<div class="bro-save">iPhone 長按圖片就能存；電腦按下面的按鈕</div>' +
   '<div class="bro-btns"><button class="bro-blk bro-w" id="bro-dl">存成圖片<i>↓</i></button></div></div>' +
   /* 5 說明會（一直都在） */
   '<div class="bro-sec" id="bro-cta" style="padding-top:34px"><div class="bro-pad">' +
   '<div class="bro-h1 bro-hd" style="font-size:27px"><span class="bro-hl">免費線上說明會</span></div>' +
-  '<div class="bro-sub">直播示範這間辦公室怎麼運作，<br>從 0 開始講，教你裝到自己的電腦。</div></div>' +
+  '<div class="bro-sub">直播示範這間辦公室怎麼運作。</div></div>' +
   '<div class="bro-sess"><button data-s="12/10"><b>12/10（四）</b>晚上 8:00・線上<br><span>免費報名</span></button><button data-s="12/17"><b>12/17（四）</b>晚上 8:00・線上<br><span>免費報名</span></button></div>' +
   '<div class="bro-btns"><button class="bro-blk bro-y bro-hide" id="bro-again">換一種身分再玩一次<i>↻</i></button>' +
   '<button class="bro-blk bro-w" id="bro-back">回去看完整課程介紹<i>↩</i></button></div></div>' +
@@ -680,7 +734,7 @@
       cur = a; done = {}; order = []; picks = {}; closePanel();
       all('.bro-type').forEach(function (b) { b.classList.toggle('bro-on', b.getAttribute('data-aud') === a); });
       setClock('09:00');
-      hideSec('s3'); hideSec('s4'); $('again').classList.add('bro-hide');
+      clearNight(); hideSec('s3'); hideSec('s4'); hideSec('s5'); hideSec('s6'); $('again').classList.add('bro-hide');
       renderLabels(); renderTeam();
       var h = '';
       AUD[a].decide.forEach(function (d, i) { h += '<div class="bro-row"><b>' + d[0] + '</b>' + d[1] + '<span class="bro-yn"><button class="bro-ok" data-i="' + i + '" aria-label="同意">✓</button><button class="bro-no" data-i="' + i + '" aria-label="先不要">✕</button></span></div>'; });
@@ -699,6 +753,7 @@
       open = k; var A = AUD[cur];
       $('pAv').textContent = k[0]; $('pRole').textContent = ROLE[k]; $('pName').textContent = k;
       $('pTime').textContent = '今天 ' + (done[k] ? TIMES[order.indexOf(k)] : (TIMES[order.length] || '16:40'));
+      var w = WITH[cur] && WITH[cur][k]; $('pWith').textContent = w ? '🤝 接手 ' + w + ' 的工作' : ''; $('pWith').style.display = w ? '' : 'none';
       $('pMsg').innerHTML = '<span class="bro-typing"><i></i><i></i><i></i></span>';
       $('dim').classList.add('bro-show'); $('panel').classList.add('bro-show');
       clearTimeout(t); t = setTimeout(function () { $('pMsg').innerHTML = (nm() === '老闆' ? '老闆，' : nm() + '，') + A.msg[k]; }, 650);
@@ -712,14 +767,62 @@
     }
     function clockOut() {
       setClock('18:00');
-      showSec('s4'); $('again').classList.remove('bro-hide');
-      drawCert();
+      showSec('s4');
       setTimeout(function () { goTo($('s4'), 56); }, 150);
+      nightT.push(setTimeout(runNight, 2600));
+    }
+    /* 夜班接力動畫 */
+    var nightT = [], nightN = 0;
+    function clearNight() { nightT.forEach(clearTimeout); nightT = []; }
+    function renderNight() {
+      var h = '';
+      AUD[cur].team.forEach(function (k) {
+        h += '<i class="bro-lamp" style="left:' + (POS[k][0] + 12) + '%;top:' + POS[k][1] + '%"></i>' +
+          '<span class="bro-lb bro-on" data-n="' + k + '" style="left:' + POS[k][0] + '%;top:' + POS[k][1] + '%"><i class="bro-d"></i>' + ROLE[k] + '<small>' + k + '</small></span>';
+      });
+      h += '<span class="bro-box" data-n="BOX" style="left:50%;top:80%">📥 你的交件箱</span><span class="bro-doc" id="bro-doc" style="opacity:0">📄</span>';
+      $('nLabels').innerHTML = h; $('nSvg').innerHTML = ''; $('relay').innerHTML = ''; $('nClock').textContent = '18:00'; nightN = 0;
+    }
+    function cen(k) {
+      var o = $('nOffice').getBoundingClientRect(), e = $('nLabels').querySelector('[data-n="' + k + '"]').getBoundingClientRect();
+      return [e.left + e.width / 2 - o.left, e.top + e.height / 2 - o.top, o.width, o.height];
+    }
+    function relayRow(s) { $('relay').insertAdjacentHTML('beforeend', '<div class="bro-rl"><time>' + s[0] + '</time><div><b>' + s[1] + '</b> ' + s[3] + '</div></div>'); }
+    function step(i) {
+      var s = NIGHT[cur][i], a = cen(s[1]), b = cen(s[2]);
+      setClock(s[0]); $('nClock').textContent = s[0];
+      all('#bro-nLabels .bro-act').forEach(function (e) { e.classList.remove('bro-act'); });
+      $('nLabels').querySelector('[data-n="' + s[1] + '"]').classList.add('bro-act');
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      $('nSvg').setAttribute('viewBox', '0 0 ' + a[2].toFixed(1) + ' ' + a[3].toFixed(1));
+      p.setAttribute('d', 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1)); p.setAttribute('pathLength', '100');
+      $('nSvg').appendChild(p);
+      var d = $('doc'), pc = function (q, i) { return q[i] / q[i + 2] * 100 + '%'; };
+      d.style.transition = 'none'; d.style.left = pc(a, 0); d.style.top = pc(a, 1); d.style.opacity = '1'; void d.offsetWidth; d.style.transition = '';
+      nightT.push(setTimeout(function () { p.style.strokeDashoffset = '0'; d.style.left = pc(b, 0); d.style.top = pc(b, 1); }, 60));
+      nightT.push(setTimeout(function () { var t2 = $('nLabels').querySelector('[data-n="' + s[2] + '"]'); if (s[2] === 'BOX') d.style.opacity = '0'; if (t2 && s[2] !== 'BOX') { all('#bro-nLabels .bro-act').forEach(function (e) { e.classList.remove('bro-act'); }); t2.classList.add('bro-act'); } }, 1150));
+      relayRow(s); nightN = i + 1;
+    }
+    function runNight() {
+      clearNight(); renderNight(); showSec('s5');
+      goTo($('s5'), 56);
+      for (var i = 0; i < 4; i++) nightT.push(setTimeout(step.bind(null, i), 1100 + i * 2400));
+      nightT.push(setTimeout(morning, 1100 + 4 * 2400 + 500));
+    }
+    function morning() {
+      clearNight();
+      if ($('s5').classList.contains('bro-hide')) { renderNight(); showSec('s5'); }
+      for (var i = nightN; i < 4; i++) relayRow(NIGHT[cur][i]);
+      nightN = 4; $('nClock').textContent = '08:59'; $('doc').style.opacity = '0';
+      setClock('08:59');
+      showSec('s6'); $('again').classList.remove('bro-hide');
+      drawCert();
+      setTimeout(function () { goTo($('s6'), 56); }, 150);
     }
     /* 下班證明：畫成圖片，手機可以長按存 */
     var certURL = '';
     function drawCert() {
-      var A = AUD[cur], W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+      var A = AUD[cur], W = 1080, H = 1680, c = document.createElement('canvas'); c.width = W; c.height = H;
       var x = c.getContext('2d'), F = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
       function paint(img) {
         x.fillStyle = '#F4F2ED'; x.fillRect(0, 0, W, H);
@@ -752,6 +855,13 @@
           x.fillStyle = '#fff'; x.font = '900 22px ' + F; x.textAlign = 'center'; x.fillText(ok ? '✓' : '✕', L + 18, y - 3); x.textAlign = 'left';
           x.fillStyle = '#1a1a1a'; x.font = '700 30px ' + F; x.fillText(dd[1], L + 52, y);
           x.fillStyle = '#8a8780'; x.font = '500 26px ' + F; x.textAlign = 'right'; x.fillText(ok ? '同意' : '先不要', R, y); x.textAlign = 'left'; y += 50;
+        });
+        y += 22; x.fillStyle = '#1a1a1a'; x.font = '900 32px ' + F; x.fillText('下班後還在做的事', L, y); y += 52;
+        NIGHT[cur].forEach(function (s) {
+          x.fillStyle = '#1a2036'; x.beginPath(); x.arc(L + 18, y - 11, 18, 0, 7); x.fill();
+          x.fillStyle = '#FFD52E'; x.font = '900 20px ' + F; x.textAlign = 'center'; x.fillText('☾', L + 18, y - 3); x.textAlign = 'left';
+          x.fillStyle = '#1a1a1a'; x.font = '700 30px ' + F; x.fillText(s[1] + ' → ' + (s[2] === 'BOX' ? '交件箱' : s[2]) + '　' + s[4], L + 52, y);
+          x.fillStyle = '#8a8780'; x.font = '500 26px ' + F; x.textAlign = 'right'; x.fillText(s[0], R, y); x.textAlign = 'left'; y += 50;
         });
         /* 印章 */
         x.save(); x.translate(W - 205, 640); x.rotate(-0.22); x.strokeStyle = '#e0453a'; x.lineWidth = 8;
@@ -796,7 +906,7 @@
     }
     function again() {
       cur = null; done = {}; order = []; picks = {};
-      hideSec('s2'); hideSec('s3'); hideSec('s4'); $('again').classList.add('bro-hide');
+      clearNight(); hideSec('s2'); hideSec('s3'); hideSec('s4'); hideSec('s5'); hideSec('s6'); $('again').classList.add('bro-hide');
       all('.bro-type').forEach(function (b) { b.classList.remove('bro-on'); });
       setClock('09:00'); $('cnt').textContent = '0／4';
       showSec('s1'); goTo($('s1'), 56);
@@ -811,6 +921,7 @@
     all('.bro-sess button').forEach(function (b) { b.onclick = function () { enroll(b.getAttribute('data-s')); }; });
     $('skip0').onclick = $('skip2').onclick = function () { goTo($('cta'), 56); };
     $('again').onclick = again;
+    $('nSkip').onclick = morning;
     $('dl').onclick = function () {
       if (!certURL) return;
       var a = document.createElement('a'); a.href = certURL; a.download = 'AI老闆下班證明.png'; document.body.appendChild(a); a.click(); a.remove();
