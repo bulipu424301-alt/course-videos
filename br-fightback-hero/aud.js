@@ -1,32 +1,76 @@
-/* 說明會頁：點選身分（上班族／小品牌業主／企業老闆）→ 捲到下面對應的區域 */
+/* 說明會頁：點身分卡片 → 卡片下方打開「你的 AI 員工小組」結果卡；按「看你的完整方案」才捲到該身分的圖卡 */
 (function () {
-  var KEYS = ['上班族', '小型品牌業主', '企業老闆'];
+  var Y = '#FFD52E';
+  function navOffset() {
+    var nav = document.querySelector('header, .navbar, nav');
+    var fixed = nav && /fixed|sticky/.test(getComputedStyle(nav).position);
+    return 16 + (fixed ? nav.getBoundingClientRect().height : 70);
+  }
+  function scrollToEl(el, extra) {
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - navOffset() - (extra || 0), behavior: 'smooth' });
+  }
   function setup() {
     if (!/\/courses\/aibusiness/.test(location.pathname)) return;
+    var root = document.querySelector('div[style*="outline-offset: 26px"]');
+    if (!root || root.getAttribute('data-aud2')) return;
+    var cards = Array.prototype.slice.call(root.querySelectorAll('div[style*="outline-offset: 21px"]'));
+    var results = Array.prototype.slice.call(root.querySelectorAll('div[style*="outline-offset: 22px"]'));
+    if (cards.length < 3 || results.length < 3) return;
     var imgs = Array.prototype.slice.call(document.querySelectorAll('img[alt^="族群："]'));
-    if (imgs.length < 3) return;
-    var panels = {};
-    imgs.forEach(function (im) {
-      var k = im.alt.replace('族群：', '').split('｜')[0];
-      var p = im.closest('div[style*="1080px"]');
-      if (p) panels[k] = p;
-    });
-    Array.prototype.slice.call(document.querySelectorAll('div[style*="999px"]')).forEach(function (el) {
-      if (el.getAttribute('data-aud-ready')) return;
-      var m = el.textContent.trim().match(/^(?:我是)?(上班族|小型品牌業主|小品牌業主|企業老闆)$/);
-      if (!m) return;
-      var key = m[1] === '小品牌業主' ? '小型品牌業主' : m[1];
-      el.setAttribute('data-aud-ready', '1'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
-      function go() {
-        var p = panels[key]; if (!p) return;
-        var nav = document.querySelector('header, .navbar, nav');
-        var off = 90 + (nav && getComputedStyle(nav).position.match(/fixed|sticky/) ? nav.getBoundingClientRect().height : 0);
-        window.scrollTo({ top: p.getBoundingClientRect().top + window.pageYOffset - off, behavior: 'smooth' });
+    function panelFor(card) {
+      var t = card.textContent, key = /個人品牌|小品牌/.test(t) ? '個人品牌' : (/企業老闆/.test(t) ? '企業老闆' : '上班族');
+      for (var i = 0; i < imgs.length; i++) {
+        if (imgs[i].alt.indexOf('族群：' + key) === 0 || (key === '個人品牌' && imgs[i].alt.indexOf('族群：小型品牌') === 0)) {
+          return imgs[i].closest('div[style*="1080px"]') || imgs[i];
+        }
       }
-      el.addEventListener('click', go);
-      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-      el.addEventListener('mouseenter', function () { el.style.background = '#FFD52E'; el.style.color = '#111111'; el.style.borderColor = '#FFD52E'; });
-      el.addEventListener('mouseleave', function () { el.style.background = '#222226'; el.style.color = '#ffffff'; el.style.borderColor = '#3a3a40'; });
+      return null;
+    }
+    root.setAttribute('data-aud2', '1');
+    var tap = root.querySelector('div[style*="outline-offset: 25px"]');
+    function goCircle(card) {
+      var kids = card.children;
+      for (var i = kids.length - 1; i >= 0; i--) { if (/[›✓]/.test(kids[i].textContent)) return kids[i]; }
+      return null;
+    }
+    function paint(card, on) {
+      card.style.borderColor = on ? Y : '#3a3a40';
+      card.style.background = on ? '#2a2716' : '#1d1d21';
+      var g = goCircle(card);
+      if (g) { g.style.background = on ? Y : 'transparent'; g.style.color = on ? '#111111' : Y; g.innerHTML = on ? '✓' : '›'; }
+    }
+    function closeAll() {
+      for (var i = 0; i < cards.length; i++) { paint(cards[i], false); results[i].style.display = 'none'; }
+    }
+    cards.forEach(function (card, i) {
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      function open() {
+        var wasOpen = results[i].style.display === 'block';
+        closeAll();
+        if (tap) tap.style.display = 'none';
+        if (wasOpen) return;
+        results[i].style.display = 'block';
+        paint(card, true);
+        scrollToEl(card, 4);
+      }
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      var btn = results[i].querySelector('div[style*="outline-offset: 23px"]');
+      var sw = results[i].querySelector('div[style*="outline-offset: 24px"]');
+      if (btn) btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var p = panelFor(card);
+        if (!p) return;
+        scrollToEl(p, 0);
+        p.style.animation = 'none';
+        setTimeout(function () { p.style.animation = 'brAudFlash 1.4s ease-in-out .5s 2'; }, 30);
+      });
+      if (sw) sw.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeAll();
+        scrollToEl(root, 0);
+      });
     });
   }
   setup();
