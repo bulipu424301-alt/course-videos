@@ -376,7 +376,7 @@
 </script>
 
 <script>
-/* 說明會頁：「你是哪一種人？」上面放「AI 員工辦公室」入口卡，點了全螢幕彈出辦公室（打卡上班 → 升職當老闆 → 收交件 → 做決定 → 下班證明），關掉回原本的課程介紹（原內容不動） v2 */
+/* 說明會頁：「你是哪一種人？」上面放「AI 員工辦公室」入口卡，點了全螢幕彈出辦公室（打卡上班 → 升職當老闆 → 收交件 → 做決定 → 下班證明），關掉回原本的課程介紹（原內容不動） v3：入口卡改放在課程簡介 HTML 裡（outline-offset 31px 當記號），跟頁面一起出現；簡介裡的影片改成滑到才播放 */
 (function () {
   var IMG = 'https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@9d9857e/br-fightback-hero/office/';
   var POS = {OWEN:[18,11.7],PRO:[41.7,17.4],NOVA:[27,23],VERA:[53.6,28.8],RINGO:[3,35.1],ZOE:[43,35],PENNY:[65,39.6],BRUNO:[24,43],FELIX:[54.7,46.8],HUGO:[42.5,53.5]};
@@ -583,7 +583,50 @@
   '<button class="bro-blk bro-w" id="bro-back">回去看完整課程介紹<i>↩</i></button></div></div>' +
   '</div>';
 
-  var entryEl = null;
+  var entryEl = null, openFn = null, vio = null;
+  /* 課程簡介 HTML 裡的入口卡（Teachify 會刪 class，用 outline-offset 31px 當記號） */
+  function findStatic(host) { return host.querySelector('div[style*="outline-offset: 31px"],div[style*="outline-offset:31px"]'); }
+  function makeCard() {
+    var entry = document.createElement('div');
+    entry.id = 'bro-entry';
+    entry.innerHTML = '<img src="' + IMG + 'o_office.jpg" alt="AI 員工辦公室">' +
+      '<div class="bro-et"><div class="bro-ek">AI 員工辦公室</div><div class="bro-eh bro-hd">當一天 AI 公司老闆<br><span class="bro-hl">10 位員工等你上班</span></div>' +
+      '<div class="bro-eb">打卡進辦公室 <i>→</i></div></div>';
+    return entry;
+  }
+  function bindEntry(el) {
+    el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+    el.onclick = function (e) { e.preventDefault(); if (openFn) openFn(); };
+    el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (openFn) openFn(); } };
+  }
+  function ensureEntry(host) {
+    var stc = findStatic(host);
+    if (stc) {
+      if (entryEl !== stc) { if (entryEl && entryEl.id === 'bro-entry' && entryEl.parentNode) entryEl.parentNode.removeChild(entryEl); entryEl = stc; bindEntry(stc); }
+      return;
+    }
+    if (!entryEl || entryEl.id !== 'bro-entry') { entryEl = makeCard(); bindEntry(entryEl); }
+    if (!host.contains(entryEl)) host.insertBefore(entryEl, firstBlock(host));
+  }
+  /* 簡介裡的影片：不再一打開頁面就下載（會拖慢整頁），滑到附近才開始播 */
+  function lazyVideos(host) {
+    var vs = host.querySelectorAll('video');
+    if (!vs.length) return;
+    if (!vio && 'IntersectionObserver' in window) {
+      vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { if (v.controls && v.__broPlayed) return; v.__broPlayed = 1; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          else if (!v.controls) v.pause();
+        });
+      }, { rootMargin: '300px 0px' });
+    }
+    Array.prototype.forEach.call(vs, function (v) {
+      if (v.__bro || v.hasAttribute('autoplay')) return;
+      v.__bro = 1; v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.playsInline = true;
+      if (vio) vio.observe(v); else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
+  }
   /* 放在「你是哪一種人？」選身分區塊的正上方；找不到就放課程簡介最上面 */
   function firstBlock(host) {
     var aud = host.querySelector('div[style*="outline-offset: 26px"],div[style*="outline-offset:26px"]');
@@ -595,7 +638,8 @@
     if (!window.BRO_TEST && !/\/courses\/aibusiness/.test(location.pathname)) return;
     var host = document.querySelector('#section-description .ck-content');
     if (!host) return;
-    if (entryEl) { if (!host.contains(entryEl)) host.insertBefore(entryEl, firstBlock(host)); return; }
+    lazyVideos(host);
+    if (openFn) { ensureEntry(host); return; }
 
     if (!document.getElementById('bro-font')) {
       var lk = document.createElement('link'); lk.id = 'bro-font'; lk.rel = 'stylesheet';
@@ -603,14 +647,6 @@
       document.head.appendChild(lk);
     }
     var st = document.createElement('style'); st.id = 'bro-css'; st.textContent = CSS; document.head.appendChild(st);
-
-    var entry = document.createElement('div');
-    entry.id = 'bro-entry'; entry.setAttribute('role', 'button'); entry.setAttribute('tabindex', '0');
-    entry.innerHTML = '<img src="' + IMG + 'o_office.jpg" alt="AI 員工辦公室">' +
-      '<div class="bro-et"><div class="bro-ek">AI 員工辦公室</div><div class="bro-eh bro-hd">當一天 AI 公司老闆<br><span class="bro-hl">10 位員工等你上班</span></div>' +
-      '<div class="bro-eb">打卡進辦公室 <i>→</i></div></div>';
-    entryEl = entry;
-    host.insertBefore(entry, firstBlock(host));
 
     var M = document.createElement('div');
     M.id = 'bro-modal'; M.setAttribute('role', 'dialog'); M.setAttribute('aria-modal', 'true');
@@ -790,9 +826,13 @@
     $('back').onclick = shut;
     $('closeBtn').onclick = shut;
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && M.classList.contains('bro-show')) shut(); });
-    entry.onclick = show;
-    entry.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } };
     renderLabels();
+    openFn = show;
+    ensureEntry(host);
+    /* JS 還沒跑完就先點了入口卡的人：網址會是 #bro-office，這時直接打開 */
+    function fromHash() { if (location.hash === '#bro-office') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} show(); } }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
   setup();
   var n = 0, iv = setInterval(function () { setup(); if (++n > 40) clearInterval(iv); }, 500);
