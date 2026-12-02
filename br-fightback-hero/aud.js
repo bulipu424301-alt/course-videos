@@ -2,9 +2,15 @@
 (function () {
   var Y = '#FFD52E';
   function navOffset() {
-    var nav = document.querySelector('header, .navbar, nav');
-    var fixed = nav && /fixed|sticky/.test(getComputedStyle(nav).position);
-    return 16 + (fixed ? nav.getBoundingClientRect().height : 70);
+    /* 算出所有釘在畫面上方的列（網站選單＋課程簡介／課程要點那條）總共多高 */
+    var all = document.querySelectorAll('body *'), bottom = 0;
+    for (var i = 0; i < all.length; i++) {
+      var cs = getComputedStyle(all[i]);
+      if (!/fixed|sticky/.test(cs.position) || cs.top === 'auto') continue;
+      var h = all[i].getBoundingClientRect().height, t = parseFloat(cs.top) || 0;
+      if (h > 0 && h < 200 && t < 200 && all[i].getBoundingClientRect().width > 200) bottom = Math.max(bottom, t + h);
+    }
+    return 14 + (bottom || 70);
   }
   function scrollToEl(el, extra) {
     window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - navOffset() - (extra || 0), behavior: 'smooth' });
