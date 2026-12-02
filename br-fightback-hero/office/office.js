@@ -1,4 +1,4 @@
-/* 說明會頁：課程簡介最上面放「AI 員工辦公室」入口卡，點了全螢幕彈出辦公室，關掉回原本的課程介紹（原內容不動） */
+/* 說明會頁：「你是哪一種人？」上面放「AI 員工辦公室」入口卡，點了全螢幕彈出辦公室，關掉回原本的課程介紹（原內容不動） */
 (function () {
   var IMG = 'https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@9d9857e/br-fightback-hero/office/';
   var POS = {OWEN:[18,11.7],PRO:[41.7,17.4],NOVA:[27,23],VERA:[53.6,28.8],RINGO:[3,35.1],ZOE:[43,35],PENNY:[65,39.6],BRUNO:[24,43],FELIX:[54.7,46.8],HUGO:[42.5,53.5]};
@@ -145,7 +145,10 @@
   '</div>';
 
   var entryEl = null;
+  /* 放在「你是哪一種人？」選身分區塊的正上方；找不到就放課程簡介最上面 */
   function firstBlock(host) {
+    var aud = host.querySelector('div[style*="outline-offset: 26px"],div[style*="outline-offset:26px"]');
+    if (aud) { var p = aud; while (p.parentElement && p.parentElement !== host) p = p.parentElement; if (p.parentElement === host) return p; }
     for (var i = 0; i < host.children.length; i++) { if (host.children[i].tagName !== 'STYLE') return host.children[i]; }
     return null;
   }
