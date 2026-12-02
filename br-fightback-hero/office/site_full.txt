@@ -597,7 +597,7 @@
   '<div class="bro-panel" id="bro-panel"><div class="bro-ph"><div class="bro-av" id="bro-pAv"></div><div><b id="bro-pRole"></b><small id="bro-pName"></small></div><button class="bro-x" id="bro-pX" aria-label="關閉">✕</button></div>' +
   '<div class="bro-st"><span class="bro-y">剛交件</span><span id="bro-pTime"></span><span class="bro-w2" id="bro-pWith"></span></div><div class="bro-msg" id="bro-pMsg"></div>' +
   '<div class="bro-acts"><button class="bro-g" id="bro-pOk">收下</button><button id="bro-pLater">先放著</button></div>' +
-  '<div class="bro-note">示範情境，說明會會實際操作給你看</div></div></div>' +
+  '</div></div>' +
   '<div class="bro-hint" id="bro-hint"><b>點名牌</b>　看他今天交了什麼給你</div><div class="bro-team" id="bro-team"></div>' +
   '<button class="bro-link" id="bro-skip2">先不玩了，直接看說明會</button></div>' +
   /* 3 決定 */
@@ -612,11 +612,10 @@
   '<div class="bro-sub">下班後，員工會互相接力，把工作交給下一位。</div></div>' +
   '<div class="bro-office bro-night" id="bro-nOffice" style="margin-top:14px"><img src="' + IMG + 'o_office.jpg" alt="夜晚的 AI 員工辦公室"><svg id="bro-nSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="bro-nLabels"></div><div class="bro-moon">🌙<b id="bro-nClock">18:00</b></div></div>' +
   '<div class="bro-relay" id="bro-relay"></div>' +
-  '<div class="bro-sub" style="font-size:12.5px;margin-top:10px;color:#7d8299">示範情境，說明會會實際操作給你看</div>' +
   '<button class="bro-link" id="bro-nSkip">跳過，直接看早上</button></div>' +
   /* 6 隔天早上＋下班證明 */
   '<div class="bro-sec bro-hide" id="bro-s6" style="padding-top:24px"><div class="bro-morn"><small>☀️ 隔天 08:59</small>' +
-  '<div class="bro-h1 bro-hd">早安，你睡覺的時候<br>交件箱多了 <span class="bro-hl">4 件</span></div>' +
+  '<div class="bro-h1 bro-hd">早安，你睡覺的時候<br>又完成了 <span class="bro-hl">4 件事情</span></div>' +
   '<div class="bro-sub">這是你昨天的下班證明，可以存下來。</div></div>' +
   '<img class="bro-cert" id="bro-cert" alt="AI 老闆第一天下班證明">' +
   '<div class="bro-save">iPhone 長按圖片就能存；電腦按下面的按鈕</div>' +
