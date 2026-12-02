@@ -552,7 +552,7 @@
   '<div class="bro-sec bro-hide" id="bro-s1" style="padding-top:20px"><div class="bro-promo">' +
   '<span class="bro-rib">🎉 恭喜升職</span>' +
   '<div class="bro-h1 bro-hd">今天起，你是這間<br>AI 公司的<span class="bro-hl">老闆</span></div>' +
-  '<input class="bro-name" id="bro-name" maxlength="8" placeholder="你的稱呼（可不填）" autocomplete="off">' +
+  '<input class="bro-name" id="bro-name" maxlength="8" placeholder="填上你的名字" autocomplete="off">' +
   '<div class="bro-q">你經營的是哪一種公司？</div><div class="bro-types" id="bro-types"></div></div></div>' +
   /* 2 上班 */
   '<div class="bro-sec bro-hide" id="bro-s2" style="padding-top:20px">' +
@@ -812,6 +812,7 @@
     $('punch').onclick = punch;
     all('.bro-type').forEach(function (b) { b.onclick = function () { choose(b.getAttribute('data-aud')); }; });
     $('name').oninput = function () { if (cur) $('bName').textContent = nm(); };
+    $('name').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } };
     $('pOk').onclick = function () { closePanel(true); };
     $('pLater').onclick = function () { closePanel(true); };
     $('pX').onclick = function () { closePanel(false); };
