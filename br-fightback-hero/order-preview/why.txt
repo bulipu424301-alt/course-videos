@@ -4,7 +4,7 @@ if (document.getElementById('bro-why')) return;
 
 var DATA = {
   work: {
-    tab: '💼 上班族',
+    tab: '<i>💼</i>上班族',
     pain: '每天的報表、回信、會議紀錄，就吃掉大半天。真正重要的工作，只能留到下班後再做。',
     fix: [
       ['第 1 步', '裝好 10 位 AI 員工，跟著畫面一步一步做，不用寫程式。'],
@@ -15,7 +15,7 @@ var DATA = {
     take: ['一個能交辦工作的 AI 團隊', '一份照你習慣寫好的工作說明書', '一條每天照表做的工作流程', '學會之後，也能幫同事設定']
   },
   brand: {
-    tab: '📣 個人品牌・小品牌',
+    tab: '<i>📣</i>個人品牌<br>小品牌',
     pain: '拍片、寫文、回訊息、找客人全都自己來。半夜的詢問早上才看到，客人已經找別家了。',
     fix: [
       ['市場調查', 'VERA 整理同業和市場動態，PRO 從客人的角度挑出最常被問的問題。'],
@@ -26,7 +26,7 @@ var DATA = {
     take: ['每週固定產出的內容', '一頁搜尋得到的網頁', '不漏接的詢問名單', '加贈影片製作教學']
   },
   boss: {
-    tab: '📊 企業老闆',
+    tab: '<i>📊</i>企業老闆',
     pain: '想導入 AI，團隊卻各用各的，做出來品質不一，最後還是回到你身上檢查。',
     fix: [
       ['每天的資訊', 'VERA 整理同業動態、OWEN 把數字寫成早會重點，PRO 從客人的角度挑出值得跟進的。'],
@@ -46,9 +46,10 @@ var css = [
 '#bro-why .h{font-weight:900;font-size:min(7.6vw,30px);line-height:1.3;color:#fff;margin-bottom:6px}',
 '#bro-why .h em{font-style:normal;color:#FFD52E}',
 '#bro-why .s{font-size:15px;color:#cfcac0;margin-bottom:16px}',
-'#bro-why .tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}',
+'#bro-why .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}',
 '#bro-why .tabs::-webkit-scrollbar{display:none}',
-'#bro-why .tab{flex:none;border:1.5px solid #444;background:none;color:#fff;border-radius:999px;padding:9px 13px;font:700 14px "Noto Sans TC",sans-serif;cursor:pointer;white-space:nowrap}',
+'#bro-why .tab{border:1.5px solid #444;background:none;color:#fff;border-radius:14px;padding:8px 4px;font:700 13px/1.35 "Noto Sans TC",sans-serif;cursor:pointer;text-align:center}',
+'#bro-why .tab i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}',
 '#bro-why .tab.on{background:#FFD52E;border-color:#FFD52E;color:#161616;font-weight:900}',
 '#bro-why .c{background:#F7F3EA;color:#161616;border-radius:18px;padding:16px;margin-bottom:12px;animation:brwIn .35s ease both}',
 '#bro-why .c:nth-child(2){animation-delay:.08s}#bro-why .c:nth-child(3){animation-delay:.16s}#bro-why .c:nth-child(4){animation-delay:.24s}',
