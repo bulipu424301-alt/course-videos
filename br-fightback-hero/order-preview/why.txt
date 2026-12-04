@@ -12,6 +12,13 @@ var DATA = {
       ['第 3 步', '交代一句話：OWEN 整理數字寫成重點、FELIX 把數字做成圖表放進簡報、ZOE 幫你擬好回信。']
     ],
     vs: ['自己試 AI 工具，每次都要重新下指令，做出來時好時壞。', '這門課先把你的工作寫成說明書，6 個步驟照順序做，每一步都有成品。'],
+    cmp: [
+      ['報表、會議紀錄交給 AI 員工整理', '每天手動整理，吃掉大半天'],
+      ['回信照你的語氣，AI 先擬好', '每封信都從頭寫'],
+      ['說明書寫一次，每次照同一套做', '每次重下指令，做出來時好時壞'],
+      ['6 個步驟照順序做，每步都有成品', '看教學東拼西湊，不知道下一步'],
+      ['學會之後，也能幫同事設定', '只有自己會一招半式']
+    ],
     take: ['一個能交辦工作的 AI 團隊', '一份照你習慣寫好的工作說明書', '一條每天照表做的工作流程', '學會之後，也能幫同事設定']
   },
   brand: {
@@ -23,6 +30,13 @@ var DATA = {
       ['接住客人', 'RINGO 設好留言、私訊自動回覆，詢問直接進名單。']
     ],
     vs: ['外包要一項一項找人，溝通久、成本高；自己學一個工具，只解決一件事。', '這門課一次裝好 10 位員工，彼此交接，串成一條流程，就像小安幫阿明做的那樣。'],
+    cmp: [
+      ['VERA、PRO 整理同業和客人常問的問題', '自己逛同業，花了時間也沒整理'],
+      ['ZOE 先寫好貼文和影片腳本', '每天想題目想到卡住'],
+      ['FELIX 做網頁、PENNY 讓它搜尋得到', '外包一項一項找人，溝通很久'],
+      ['RINGO 自動回覆留言和私訊', '半夜的詢問漏接，客人找別家'],
+      ['10 位員工彼此交接，串成一條流程', '學一個工具，只解決一件事']
+    ],
     take: ['每週固定產出的內容', '一頁搜尋得到的網頁', '不漏接的詢問名單', '加贈影片製作教學']
   },
   boss: {
@@ -34,6 +48,13 @@ var DATA = {
       ['流程留在公司', '把公司的做法寫成工作說明書，AI 員工照同一套做，換人也不用重教。']
     ],
     vs: ['只買工具，團隊不知道怎麼用；請顧問，人離開流程就停了。', '這門課讓你自己先學會整套做法，再帶團隊照說明書用，流程留在公司裡。'],
+    cmp: [
+      ['OWEN 每天把數字寫成早會重點', '自己翻報表抓重點'],
+      ['VERA 固定整理同業動態', '想到才查，資訊零散'],
+      ['HUGO 排好分工，每個人知道接哪段', '每天口頭交代，容易漏'],
+      ['做法寫成說明書，換人也不用重教', '人一走，做法就跟著走'],
+      ['自己先會，才知道怎麼要求團隊', '只買工具，團隊不知道怎麼用']
+    ],
     take: ['一套寫好的公司流程說明書', '每天整理好的早會重點和同業動態', '帶團隊導入 AI 的順序', '自己會用，才知道怎麼要求團隊']
   }
 };
@@ -65,6 +86,16 @@ var css = [
 '#bro-why .vs .no::before{content:"自己摸索｜";font-weight:900}',
 '#bro-why .vs .yes{background:#FFD52E;color:#161616}',
 '#bro-why .vs .yes::before{content:"這門課｜";font-weight:900}',
+'#bro-why .cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}',
+'#bro-why .cmp .hd{font-weight:900;font-size:14px;border-radius:10px 10px 4px 4px;padding:7px 8px;text-align:center}',
+'#bro-why .cmp .hy{background:#FFD52E;color:#161616}',
+'#bro-why .cmp .hn{background:#2a2a2a;color:#fff}',
+'#bro-why .cmp .y,#bro-why .cmp .x{position:relative;border-radius:8px;padding:8px 8px 8px 30px;font-size:13.5px;line-height:1.5;font-weight:700;animation:brwIn .35s ease both}',
+'#bro-why .cmp .y{background:#FFF3B8;color:#161616}',
+'#bro-why .cmp .x{background:#2a2a2a;color:#cfcac0;font-weight:500}',
+'#bro-why .cmp .y::before,#bro-why .cmp .x::before{position:absolute;left:7px;top:8px;width:17px;height:17px;border-radius:50%;font-size:11px;font-weight:900;line-height:17px;text-align:center}',
+'#bro-why .cmp .y::before{content:"✓";background:#161616;color:#FFD52E}',
+'#bro-why .cmp .x::before{content:"✕";background:#e0525f;color:#fff}',
 '#bro-why ul{list-style:none;margin-top:4px}',
 '#bro-why li{position:relative;padding-left:22px;font-size:15px;line-height:1.6;margin-bottom:5px}',
 '#bro-why li::before{content:"✓";position:absolute;left:0;font-weight:900}',
@@ -84,7 +115,7 @@ function render(id){
   ROOT.querySelector('.body').innerHTML =
     '<div class="c"><span class="n">1｜你現在卡在哪</span><p>'+d.pain+'</p></div>'+
     '<div class="c"><span class="n">2｜這門課怎麼解決</span>'+d.fix.map(function(f){ return '<div class="row"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>'; }).join('')+'</div>'+
-    '<div class="c"><span class="n">3｜為什麼不自己摸索</span><div class="vs"><div class="no">'+d.vs[0]+'</div><div class="yes">'+d.vs[1]+'</div></div></div>'+
+    '<div class="c"><span class="n">3｜上完課 vs 自己摸索</span><div class="cmp"><div class="hd hy">上完課 ✓</div><div class="hd hn">自己摸索 ✕</div>'+d.cmp.map(function(r,i){ var dl='style="animation-delay:'+(0.1+i*0.08).toFixed(2)+'s"'; return '<div class="y" '+dl+'>'+r[0]+'</div><div class="x" '+dl+'>'+r[1]+'</div>'; }).join('')+'</div></div>'+
     '<div class="c"><span class="n">4｜你會帶走什麼</span><ul>'+d.take.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul></div>'+
     '<button class="buy" type="button">加入 AI 反擊計畫'+(p?'｜'+p:'')+'</button>'+
     '<button class="see" type="button">先看方案與優惠 ↓</button>';
