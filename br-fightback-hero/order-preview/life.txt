@@ -24,7 +24,7 @@ var css = [
 '#section-description #bro-life *{box-sizing:border-box;margin:0;padding:0}',
 '#section-description #bro-life p,#section-description #bro-life li,#section-description #bro-life span,#section-description #bro-life b{color:inherit;font-family:inherit}',
 '#section-description #bro-life .h{color:#1a1a1a!important;font-family:"Dela Gothic One","Noto Sans TC",sans-serif!important;font-weight:400!important;transform:skewX(-14deg);font-weight:900;font-size:min(10vw,44px);line-height:1.3;text-align:center}',
-'#section-description #bro-life .h em{font-style:normal;display:inline-block;background:#1a1a1a;color:#FFE13C!important;padding:2px 10px;border-radius:6px;margin-top:8px;white-space:nowrap;font-size:min(8vw,36px);padding:3px 12px}',
+'#section-description #bro-life .h em{font-style:normal;display:inline-block;background:#1a1a1a;color:#FFE13C!important;padding:2px 10px;border-radius:6px;margin-top:8px;white-space:nowrap;font-size:min(7.4vw,33px);padding:3px 12px}',
 '#section-description #bro-life .s{text-align:center;font-size:14px;font-weight:700;color:#5a4d10;margin:12px 0 14px}',
 '#section-description #bro-life .sw{display:flex;margin:0 auto 20px;width:232px;background:#fff;border:2.5px solid #1a1a1a;border-radius:999px;padding:3px;position:relative;box-shadow:0 3px 0 #1a1a1a}',
 '#section-description #bro-life .sw button{flex:1;border:0;background:none;font:900 15px "Noto Sans TC",sans-serif;padding:8px 0;border-radius:999px;cursor:pointer;color:#888;position:relative;z-index:1;transition:color .3s}',

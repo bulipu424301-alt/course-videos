@@ -105,7 +105,7 @@ var css = [
 '#section-description #bro-why li{position:relative;padding-left:30px;font-size:15px;line-height:1.6;margin-bottom:8px}',
 '#section-description #bro-why li:last-child{margin-bottom:0}',
 '#section-description #bro-why li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#FFE13C;border:2px solid #1a1a1a;font-size:11px;font-weight:900;line-height:17px;text-align:center;box-sizing:border-box}',
-'#section-description #bro-why .sl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}',
+'#section-description #bro-why .sl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start;overflow-y:hidden;transition:height .3s ease}',
 '#section-description #bro-why .sl::-webkit-scrollbar{display:none}',
 '#section-description #bro-why .sl .c{flex:0 0 86%;scroll-snap-align:center;margin-bottom:0}',
 '#section-description #bro-why .nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 18px}',
@@ -138,7 +138,9 @@ function render(id){
     '<button class="see" type="button">先看方案與優惠 ↓</button>';
   var sl=ROOT.querySelector('.sl'), dots=ROOT.querySelectorAll('.dots i'), cs=sl.querySelectorAll('.c');
   function cur(){ var best=0,bd=1e9,mid=sl.scrollLeft+sl.clientWidth/2; cs.forEach(function(c,i){ var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(d<bd){bd=d;best=i;} }); return best; }
-  sl.addEventListener('scroll',function(){ var k=cur(); dots.forEach(function(x,i){ x.classList.toggle('on',i===k); }); },{passive:true});
+  function fitH(k){ sl.style.height=(cs[k].offsetHeight+10)+'px'; }
+  var last=0; sl.addEventListener('scroll',function(){ var k=cur(); dots.forEach(function(x,i){ x.classList.toggle('on',i===k); }); if(k!==last){ last=k; fitH(k); } },{passive:true});
+  setTimeout(function(){ fitH(0); },50); setTimeout(function(){ fitH(cur()); },700);
   dots.forEach(function(x,i){ x.onclick=function(){ sl.scrollTo({left:cs[i].offsetLeft-(sl.clientWidth-cs[i].offsetWidth)/2,behavior:'smooth'}); }; });
   ROOT.querySelector('.buy').onclick=function(){ var b=buyBtn(); if(b) b.click(); };
   ROOT.querySelector('.see').onclick=function(){ var n=document.querySelector('#section-description img[src*="lp09_price"]'); if(!n){ n=ROOT.nextElementSibling; while(n && !n.offsetHeight) n=n.nextElementSibling; } (n||ROOT).scrollIntoView({behavior:'smooth',block:'start'}); };
