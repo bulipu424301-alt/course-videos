@@ -118,9 +118,9 @@ S.gain = function(){ return ''+
 S.who = function(){ return ''+
  '<h1>你比較像<em>誰</em>？</h1>'+
  '<div class="opts">'+
- '<button class="opt" onclick="BRS.set(\'me\',\'x\');BRS.go(\'offer\')"><img src="'+IMG+'xiaoan.jpg" alt=""><div><b>像小安</b><span>我是上班族，想把重複的工作交出去，也想學會幫別人做</span></div></button>'+
- '<button class="opt" onclick="BRS.set(\'me\',\'a\');BRS.go(\'offer\')"><img src="'+IMG+'aming.jpg" alt=""><div><b>像阿明</b><span>我有自己的品牌或生意，想要有人幫我做內容、接住客人</span></div></button>'+
- '<button class="opt" onclick="BRS.set(\'me\',\'b\');BRS.go(\'offer\')"><span class="em">👔</span><div><b>我是老闆</b><span>想讓團隊的例行工作交給 AI 員工</span></div></button>'+
+ '<button class="opt" onclick="BRS.set(\'me\',\'x\');BRS.go(\'offer\')"><img src="'+IMG+'xiaoan.jpg" alt=""><div><b>上班族｜像小安</b><span>我是上班族，想把重複的工作交出去，也想學會幫別人做</span></div></button>'+
+ '<button class="opt" onclick="BRS.set(\'me\',\'a\');BRS.go(\'offer\')"><img src="'+IMG+'aming.jpg" alt=""><div><b>個人品牌・小品牌｜像阿明</b><span>我有自己的品牌或生意，想要有人幫我做內容、接住客人</span></div></button>'+
+ '<button class="opt" onclick="BRS.set(\'me\',\'b\');BRS.go(\'offer\')"><span class="em">👔</span><div><b>企業老闆</b><span>想讓團隊的例行工作交給 AI 員工</span></div></button>'+
  '</div>'; };
 
 var OFFER = {
@@ -139,6 +139,9 @@ S.offer = function(){ var o=OFFER[me]; return ''+
 function buy(){ close(); var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return /立即購買/.test(x.innerText)&&x.getBoundingClientRect().width>0&&!ROOT.contains(x);})[0]; if(b) b.click(); }
 
 window.BRS={go:go,open:open,close:close,buy:buy,set:function(k,v){ if(k==='path') path=v; else me=v; }};
-document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#bro-story"]'); if(a){ e.preventDefault(); open(); } },true);
+function bindA(){ [].slice.call(document.querySelectorAll('a[href="#bro-story"]')).forEach(function(a){ if(a.__brs) return; a.__brs=1; a.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open(); }); }); }
+bindA(); new MutationObserver(bindA).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#bro-story"]'); if(a){ e.preventDefault(); open(); } },true);
+window.addEventListener('hashchange',function(){ if(location.hash==='#bro-story'){ open(); history.replaceState(null,'',location.pathname+location.search); } });
 if(location.hash==='#bro-story') open();
 })();
