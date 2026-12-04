@@ -136,7 +136,7 @@ function mount(){
 }
 
 window.BRW = {
-  show: function(id){ if(!ROOT) return false; render(DATA[id]?id:'work'); ROOT.scrollIntoView({behavior:'smooth',block:'start'}); return true; }
+  show: function(id, stay){ if(!ROOT) return false; render(DATA[id]?id:'work'); if(!stay) ROOT.scrollIntoView({behavior:'smooth',block:'start'}); return true; }
 };
 if(!mount()){ var tries=0, t=setInterval(function(){ if(mount()||++tries>20) clearInterval(t); }, 500); }
 })();

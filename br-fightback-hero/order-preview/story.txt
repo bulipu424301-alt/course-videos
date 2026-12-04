@@ -162,7 +162,7 @@ S.offer = function(){ var o=OFFER[me]; return ''+
 
 function buy(){ close(); var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return /立即購買/.test(x.innerText)&&x.getBoundingClientRect().width>0&&!ROOT.contains(x);})[0]; if(b) b.click(); }
 
-window.BRS={go:go,open:open,close:close,buy:buy,why:function(k){ me=k; if(window.BRW){ close(); setTimeout(function(){ window.BRW.show({x:'work',a:'brand',b:'boss'}[k]); },50); } else go('offer'); },set:function(k,v){ if(k==='path') path=v; else me=v; }};
+window.BRS={go:go,open:open,close:close,buy:buy,why:function(k){ me=k; if(window.BRW){ close(); setTimeout(function(){ window.BRW.show({x:'work',a:'brand',b:'boss'}[k], true); },50); } else go('offer'); },set:function(k,v){ if(k==='path') path=v; else me=v; }};
 function bindA(){ [].slice.call(document.querySelectorAll('a[href="#bro-story"]')).forEach(function(a){ if(a.__brs) return; a.__brs=1; a.addEventListener('click',function(e){ e.preventDefault(); open(); }); }); }
 bindA(); new MutationObserver(bindA).observe(document.body,{childList:true,subtree:true});
 window.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#bro-story"]'); if(a){ e.preventDefault(); open(); } },true);
