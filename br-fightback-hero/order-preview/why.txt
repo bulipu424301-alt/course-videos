@@ -57,7 +57,7 @@ var DATA = {
 };
 var ORDER = ['work', 'brand', 'boss'];
 
-var IMG='https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@f8a9a44/br-fightback-hero/order-preview/ui/';
+var IMG='https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/';
 var AV={work:'office.png',brand:'brand.png',boss:'boss.png'};
 var LB={work:'上班族',brand:'個人品牌<br>小品牌',boss:'企業老闆'};
 if(!document.querySelector('link[href*="Dela+Gothic"]')){ var dl=document.createElement('link'); dl.rel='stylesheet'; dl.href='https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap'; document.head.appendChild(dl); }

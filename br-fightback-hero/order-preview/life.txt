@@ -2,18 +2,18 @@
 if (!window.BRO_ORDER && !/\/courses\/solo-marketing-team/.test(location.pathname)) return;
 if (document.getElementById('bro-life')) return;
 
-var IMG = 'https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@f8a9a44/br-fightback-hero/order-preview/ui/';
+var IMG = 'https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/';
 var P = [
-  { img:'office.png', who:'上班族', wish:'想準時下班，把時間留給家人',
+  { img:'office', who:'上班族', wish:'想準時下班，把時間留給家人',
     no:'報表、回信、會議紀錄，做到天黑才下班',
     yes:'例行工作交給 AI 員工，你負責確認就好' },
-  { img:'brand.png', who:'小品牌', wish:'想增加收入，讓生活多一點選擇',
+  { img:'brand', who:'小品牌', wish:'想增加收入，讓生活多一點選擇',
     no:'拍片、寫文、回訊息全自己來，沒空想新商品',
     yes:'內容和回覆交給 AI 員工，時間拿來顧產品、接客人' },
-  { img:'boss.png', who:'老闆', wish:'想讓團隊少加班',
+  { img:'boss', who:'老闆', wish:'想讓團隊少加班',
     no:'大家各用各的 AI，最後還是你在檢查',
     yes:'做法寫成說明書，AI 照同一套做，換人也不用重教' },
-  { img:'sales.png', who:'業務', wish:'想突破業績，不再每天為客戶煩惱',
+  { img:'sales', who:'業務', wish:'想突破業績，不再每天為客戶煩惱',
     no:'整理資料、追進度，見客戶的時間被瑣事吃掉',
     yes:'AI 員工先整理客戶資料、擬好提案初稿，你專心談客戶' }
 ];
@@ -34,10 +34,12 @@ var css = [
 '#section-description #bro-life.after .sw button.on{color:#FFE13C}',
 '#section-description #bro-life .card{display:flex;gap:0;align-items:stretch;background:#fff;border:2.5px solid #1a1a1a;border-radius:16px;margin-bottom:12px;overflow:hidden;cursor:pointer;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}',
 '#section-description #bro-life.seen .card{opacity:1;transform:none}',
-'#section-description #bro-life .ph{flex:none;width:104px;background:#ece8df;border-right:2.5px solid #1a1a1a;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-top:8px;transition:background .4s}',
+'#section-description #bro-life .ph{flex:none;width:104px;min-height:124px;background:#ece8df;border-right:2.5px solid #1a1a1a;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-top:8px;transition:background .4s}',
 '#section-description #bro-life.after .ph{background:#FFF1A0}',
-'#section-description #bro-life .ph img{display:block;width:96%;height:auto;max-height:112px;object-fit:contain;object-position:bottom;transition:filter .5s;margin-bottom:22px}',
-'#section-description #bro-life:not(.after) .ph img{filter:grayscale(1) brightness(.95)}',
+'#section-description #bro-life .ph img{position:absolute;left:4px;top:6px;width:calc(100% - 8px);height:calc(100% - 30px);object-fit:contain;object-position:bottom;transition:opacity .45s,transform .45s}',
+'#section-description #bro-life .ph .af{opacity:0;transform:scale(.92)}',
+'#section-description #bro-life.after .ph .bf{opacity:0;transform:scale(.92)}',
+'#section-description #bro-life.after .ph .af{opacity:1;transform:none}',
 '#section-description #bro-life .ph b{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;color:#FFE13C;font-size:12px;font-weight:900;text-align:center;padding:3px 0}',
 '#section-description #bro-life .tx{flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 12px 12px}',
 '#section-description #bro-life .wish{font-size:13px;color:#777;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;gap:6px}',
@@ -68,7 +70,7 @@ function mount(){
   ROOT=el('<div id="bro-life"><p class="h">你想要的生活<br><em>不該永遠只是想想而已</em></p>'+
     '<p class="s">切換看看，上課前後差在哪</p>'+
     '<div class="sw"><i></i><button type="button" class="on">沒上課</button><button type="button">上完課</button></div>'+
-    P.map(function(p,i){ return '<div class="card" style="transition-delay:'+(i*0.1)+'s"><div class="ph"><img src="'+IMG+p.img+'" alt="'+p.who+'" loading="lazy"><b>'+p.who+'</b></div>'+
+    P.map(function(p,i){ return '<div class="card" style="transition-delay:'+(i*0.1)+'s"><div class="ph"><img class="bf" src="'+IMG+p.img+'_no.png" alt="'+p.who+' 沒上課" loading="lazy"><img class="af" src="'+IMG+p.img+'_yes.png" alt="'+p.who+' 上完課" loading="lazy"><b>'+p.who+'</b></div>'+
       '<div class="tx"><p class="wish">'+p.wish+'<span>●●●</span></p><div class="st"><p class="no">'+p.no+'</p><p class="yes">'+p.yes+'</p></div></div></div>'; }).join('')+
     '<p class="tip">點卡片也可以切換</p></div>');
   host.parentNode.replaceChild(ROOT, host);
