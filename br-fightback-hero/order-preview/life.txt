@@ -18,11 +18,12 @@ var P = [
     yes:'AI 員工先整理客戶資料、擬好提案初稿，你專心談客戶' }
 ];
 
+if(!document.querySelector('link[href*="Dela+Gothic"]')){ var dl=document.createElement('link'); dl.rel='stylesheet'; dl.href='https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap'; document.head.appendChild(dl); }
 var css = [
 '#section-description #bro-life{margin:0;padding:34px 16px 30px;background:#FFE13C;color:#1a1a1a;font-family:"Noto Sans TC",system-ui,sans-serif;text-align:left;line-height:normal;letter-spacing:normal}',
 '#section-description #bro-life *{box-sizing:border-box;margin:0;padding:0}',
 '#section-description #bro-life p,#section-description #bro-life li,#section-description #bro-life span,#section-description #bro-life b{color:inherit;font-family:inherit}',
-'#section-description #bro-life .h{color:#1a1a1a!important;font-weight:900;font-size:min(7.6vw,30px);line-height:1.4;text-align:center}',
+'#section-description #bro-life .h{color:#1a1a1a!important;font-family:"Dela Gothic One","Noto Sans TC",sans-serif!important;font-weight:400!important;transform:skewX(-14deg);font-weight:900;font-size:min(7.6vw,30px);line-height:1.4;text-align:center}',
 '#section-description #bro-life .h em{font-style:normal;display:inline-block;background:#1a1a1a;color:#FFE13C!important;padding:2px 10px;border-radius:6px;margin-top:6px;white-space:nowrap;font-size:min(6.2vw,25px)}',
 '#section-description #bro-life .s{text-align:center;font-size:14px;font-weight:700;color:#5a4d10;margin:12px 0 14px}',
 '#section-description #bro-life .sw{display:flex;margin:0 auto 20px;width:232px;background:#fff;border:2.5px solid #1a1a1a;border-radius:999px;padding:3px;position:relative;box-shadow:0 3px 0 #1a1a1a}',
