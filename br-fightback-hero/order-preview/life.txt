@@ -2,52 +2,54 @@
 if (!window.BRO_ORDER && !/\/courses\/solo-marketing-team/.test(location.pathname)) return;
 if (document.getElementById('bro-life')) return;
 
-var IMG = 'https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@bc5a822/br-fightback-hero/order-preview/life/';
+var IMG = 'https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@f8a9a44/br-fightback-hero/order-preview/ui/';
 var P = [
-  { img:'office.jpg', who:'上班族', wish:'想準時下班，把時間留給家人',
+  { img:'office.png', who:'上班族', wish:'想準時下班，把時間留給家人',
     no:'報表、回信、會議紀錄，做到天黑才下班',
     yes:'例行工作交給 AI 員工，你負責確認就好' },
-  { img:'brand.jpg', who:'小品牌', wish:'想增加收入，讓生活多一點選擇',
+  { img:'brand.png', who:'小品牌', wish:'想增加收入，讓生活多一點選擇',
     no:'拍片、寫文、回訊息全自己來，沒空想新商品',
     yes:'內容和回覆交給 AI 員工，時間拿來顧產品、接客人' },
-  { img:'boss.jpg', who:'老闆', wish:'想讓團隊少加班',
+  { img:'boss.png', who:'老闆', wish:'想讓團隊少加班',
     no:'大家各用各的 AI，最後還是你在檢查',
     yes:'做法寫成說明書，AI 照同一套做，換人也不用重教' },
-  { img:'sales.jpg', who:'業務', wish:'想突破業績，不再每天為客戶煩惱',
+  { img:'sales.png', who:'業務', wish:'想突破業績，不再每天為客戶煩惱',
     no:'整理資料、追進度，見客戶的時間被瑣事吃掉',
     yes:'AI 員工先整理客戶資料、擬好提案初稿，你專心談客戶' }
 ];
 
 var css = [
-'#bro-life{margin:0;padding:34px 16px 30px;background:#F8F5EF;color:#161616;font-family:"Noto Sans TC",system-ui,sans-serif;text-align:left;line-height:normal;letter-spacing:normal}',
+'#bro-life{margin:0;padding:34px 16px 30px;background:#FFE13C;color:#1a1a1a;font-family:"Noto Sans TC",system-ui,sans-serif;text-align:left;line-height:normal;letter-spacing:normal}',
 '#bro-life *{box-sizing:border-box;margin:0;padding:0}',
-'#bro-life .h{font-weight:900;font-size:min(7.4vw,30px);line-height:1.35;text-align:center}',
-'#bro-life .h em{font-style:normal;background:linear-gradient(transparent 58%,#FFD52E 58%)}',
-'#bro-life .s{text-align:center;font-size:14px;color:#666;margin:8px 0 18px}',
-'#bro-life .sw{display:flex;margin:0 auto 18px;width:220px;background:#e6e1d6;border-radius:999px;padding:4px;position:relative}',
-'#bro-life .sw button{flex:1;border:0;background:none;font:900 14px "Noto Sans TC",sans-serif;padding:8px 0;border-radius:999px;cursor:pointer;color:#777;position:relative;z-index:1;transition:color .3s}',
-'#bro-life .sw i{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);border-radius:999px;background:#2a2a2a;transition:transform .45s cubic-bezier(.3,1.4,.5,1),background .3s}',
-'#bro-life.after .sw i{transform:translateX(100%);background:#FFD52E}',
+'#bro-life .h{font-weight:900;font-size:min(7.6vw,30px);line-height:1.4;text-align:center}',
+'#bro-life .h em{font-style:normal;display:inline-block;background:#1a1a1a;color:#FFE13C;padding:0 8px;border-radius:6px;margin-top:4px}',
+'#bro-life .s{text-align:center;font-size:14px;font-weight:700;color:#5a4d10;margin:12px 0 14px}',
+'#bro-life .sw{display:flex;margin:0 auto 20px;width:232px;background:#fff;border:2.5px solid #1a1a1a;border-radius:999px;padding:3px;position:relative;box-shadow:0 3px 0 #1a1a1a}',
+'#bro-life .sw button{flex:1;border:0;background:none;font:900 15px "Noto Sans TC",sans-serif;padding:8px 0;border-radius:999px;cursor:pointer;color:#888;position:relative;z-index:1;transition:color .3s}',
+'#bro-life .sw i{position:absolute;top:3px;left:3px;width:calc(50% - 3px);height:calc(100% - 6px);border-radius:999px;background:#bdb7aa;transition:transform .45s cubic-bezier(.3,1.4,.5,1),background .3s}',
+'#bro-life.after .sw i{transform:translateX(100%);background:#1a1a1a}',
 '#bro-life .sw button.on{color:#fff}',
-'#bro-life.after .sw button.on{color:#161616}',
-'#bro-life .card{display:flex;gap:12px;align-items:stretch;background:#fff;border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 2px 0 #e6e1d6;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}',
+'#bro-life.after .sw button.on{color:#FFE13C}',
+'#bro-life .card{display:flex;gap:0;align-items:stretch;background:#fff;border:2.5px solid #1a1a1a;border-radius:16px;margin-bottom:12px;overflow:hidden;cursor:pointer;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}',
 '#bro-life.seen .card{opacity:1;transform:none}',
-'#bro-life .ph{flex:none;width:92px;height:92px;border-radius:14px;overflow:hidden;background:#FFD52E;position:relative}',
-'#bro-life .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .5s}',
-'#bro-life:not(.after) .ph img{filter:grayscale(1) brightness(.92)}',
-'#bro-life .ph b{position:absolute;left:0;right:0;bottom:0;background:#161616;color:#FFD52E;font-size:11px;font-weight:900;text-align:center;padding:2px 0}',
-'#bro-life .tx{flex:1;min-width:0;display:flex;flex-direction:column}',
-'#bro-life .wish{font-size:13px;color:#888;font-weight:700;margin-bottom:6px}',
+'#bro-life .ph{flex:none;width:104px;background:#ece8df;border-right:2.5px solid #1a1a1a;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-top:8px;transition:background .4s}',
+'#bro-life.after .ph{background:#FFF1A0}',
+'#bro-life .ph img{display:block;width:96%;height:auto;max-height:112px;object-fit:contain;object-position:bottom;transition:filter .5s;margin-bottom:22px}',
+'#bro-life:not(.after) .ph img{filter:grayscale(1) brightness(.95)}',
+'#bro-life .ph b{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;color:#FFE13C;font-size:12px;font-weight:900;text-align:center;padding:3px 0}',
+'#bro-life .tx{flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 12px 12px}',
+'#bro-life .wish{font-size:13px;color:#777;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;gap:6px}',
+'#bro-life .wish span{flex:none;font-size:10px;letter-spacing:2px;color:#FFE13C;-webkit-text-stroke:1px #1a1a1a}',
 '#bro-life .st{display:grid;flex:1}',
-'#bro-life .st p{grid-area:1/1;position:relative;border-radius:10px;padding:8px 10px 8px 32px;font-size:14px;line-height:1.5;transition:opacity .4s,transform .4s}',
-'#bro-life .st p::before{position:absolute;left:8px;top:9px;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:900;line-height:18px;text-align:center}',
-'#bro-life .st .no{background:#ece8df;color:#555}',
-'#bro-life .st .no::before{content:"✕";background:#9b968c;color:#fff}',
-'#bro-life .st .yes{background:#FFD52E;color:#161616;font-weight:700;opacity:0;transform:translateX(14px)}',
-'#bro-life .st .yes::before{content:"✓";background:#161616;color:#FFD52E}',
+'#bro-life .st p{grid-area:1/1;position:relative;border-radius:10px;padding:8px 10px 8px 34px;font-size:14px;line-height:1.55;transition:opacity .4s,transform .4s}',
+'#bro-life .st p::before{position:absolute;left:8px;top:9px;width:19px;height:19px;border-radius:50%;font-size:11px;font-weight:900;line-height:16px;text-align:center;box-sizing:border-box}',
+'#bro-life .st .no{background:#f1eee7;color:#666;border:2px dashed #c9c3b6}',
+'#bro-life .st .no::before{content:"✕";border:2px solid #9b968c;color:#9b968c}',
+'#bro-life .st .yes{background:#FFE13C;color:#1a1a1a;font-weight:700;border:2px solid #1a1a1a;opacity:0;transform:translateX(14px)}',
+'#bro-life .st .yes::before{content:"✓";background:#fff;border:2px solid #1a1a1a;color:#1a1a1a}',
 '#bro-life.after .st .no{opacity:0;transform:translateX(-14px)}',
 '#bro-life.after .st .yes{opacity:1;transform:none}',
-'#bro-life .tip{text-align:center;font-size:13px;color:#888;margin-top:4px}'
+'#bro-life .tip{text-align:center;font-size:13px;font-weight:700;color:#5a4d10;margin-top:6px}'
 ].join('\n');
 
 function el(h){ var d=document.createElement('div'); d.innerHTML=h; return d.firstChild; }
@@ -65,7 +67,7 @@ function mount(){
     '<p class="s">切換看看，上課前後差在哪</p>'+
     '<div class="sw"><i></i><button type="button" class="on">沒上課</button><button type="button">上完課</button></div>'+
     P.map(function(p,i){ return '<div class="card" style="transition-delay:'+(i*0.1)+'s"><div class="ph"><img src="'+IMG+p.img+'" alt="'+p.who+'" loading="lazy"><b>'+p.who+'</b></div>'+
-      '<div class="tx"><p class="wish">'+p.wish+'</p><div class="st"><p class="no">'+p.no+'</p><p class="yes">'+p.yes+'</p></div></div></div>'; }).join('')+
+      '<div class="tx"><p class="wish">'+p.wish+'<span>●●●</span></p><div class="st"><p class="no">'+p.no+'</p><p class="yes">'+p.yes+'</p></div></div></div>'; }).join('')+
     '<p class="tip">點卡片也可以切換</p></div>');
   host.parentNode.replaceChild(ROOT, host);
   var b=ROOT.querySelectorAll('.sw button');
