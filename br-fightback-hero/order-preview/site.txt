@@ -1,0 +1,958 @@
+<script>
+/* 只有「免費線上說明會」報名完成後，倒數 5 秒自動跳到 LINE 官方帳號加好友 */
+(function () {
+  var LINE_URL = 'https://line.me/R/ti/p/@260ceivv'; // LINE 官方帳號加好友連結
+  var DELAY = 5;                  // 倒數秒數，留時間看留言地圖的說明，也讓廣告追蹤碼記錄轉換
+  var KEYWORD = '免費線上說明會';  // 結帳頁或完成頁出現這幾個字才會跳轉
+  var FLAG = 'brec_line_redirect';
+  var started = false;
+
+  function setFlag(on) {
+    try { on ? sessionStorage.setItem(FLAG, '1') : sessionStorage.removeItem(FLAG); } catch (e) {}
+  }
+  function hasFlag() {
+    try { return sessionStorage.getItem(FLAG) === '1'; } catch (e) { return false; }
+  }
+
+  function check() {
+    if (started) return;
+    var path = location.pathname;
+    var main = document.querySelector('main');
+    if (!main) return;
+    var text = main.innerText || '';
+
+    // 結帳頁：記下這次結帳是不是說明會
+    if (/\/checkout\/?$/.test(path)) {
+      if (text.indexOf('訂單摘要') > -1 || text.indexOf('報名場次') > -1) setFlag(text.indexOf(KEYWORD) > -1);
+      return;
+    }
+
+    // 完成頁：是說明會才跳轉
+    if (!/\/checkout-complete\/?$/.test(path)) return;
+    if (!text.trim() || /^\s*(Loading|載入中)/i.test(text)) return;   // 頁面還在載入
+    if (text.indexOf('付款資訊不存在') > -1) return;
+    if (!hasFlag() && text.indexOf(KEYWORD) === -1) return;
+    started = true;
+    setFlag(false);
+
+    if (DELAY <= 0) {             // 不倒數，直接跳轉
+      location.href = LINE_URL;
+      return;
+    }
+
+    var Y = '#FFF42C';                    // 品牌黃，跟課程封面同色
+    // 載入跟封面一樣的粗黑體（Noto Sans TC 900），只抓倒數框用到的字，檔案很小
+    var FONT = "'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&text=' +
+      encodeURIComponent('報名成功！加入LINE後留言「地圖」領取AI變現立即秒自動帶你過去0123456789 ');
+    document.head.appendChild(link);
+    var SLANT = 'display:inline-block;transform:skewX(-10deg);';   // 封面那種往右斜的字
+    var dot = '<span style="width:9px;height:9px;border-radius:50%;background:' + Y + '"></span>';
+    var overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.75);' +
+      'display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
+    overlay.innerHTML =
+      '<div style="position:relative;width:100%;max-width:360px;box-sizing:border-box;padding:40px 22px 22px;' +
+        'border:1.5px solid rgba(255,255,255,.8);border-radius:18px;text-align:center;color:#fff;line-height:1.5;font-family:' + FONT + ';' +
+        'background:radial-gradient(circle at 12% 8%,rgba(124,58,237,.6),transparent 45%),' +
+        'radial-gradient(circle at 92% 30%,rgba(6,182,212,.4),transparent 42%),' +
+        'radial-gradient(circle at 50% 115%,rgba(255,244,44,.22),transparent 55%),#07070d;' +
+        'box-shadow:0 20px 60px rgba(0,0,0,.6)">' +
+        '<div style="position:absolute;top:14px;left:16px;display:flex;gap:6px">' + dot + dot + dot + '</div>' +
+        '<div style="font-size:30px;font-weight:900;letter-spacing:1px"><span style="' + SLANT + '">報名成功！</span></div>' +
+        '<div style="margin-top:14px;font-size:17px;font-weight:900">加入 LINE 後留言</div>' +
+        '<div style="font-size:44px;font-weight:900;color:' + Y + ';line-height:1.25;' +
+          'text-shadow:0 0 20px rgba(255,244,44,.45)"><span style="' + SLANT + '">「地圖」</span></div>' +
+        '<div style="font-size:17px;font-weight:900">領取 <span style="color:' + Y + '">AI 變現地圖</span></div>' +
+        '<a href="' + LINE_URL + '" style="display:block;margin-top:22px;padding:13px 0;border-radius:10px;' +
+          'background:' + Y + ';color:#111;font-weight:900;font-size:17px;text-decoration:none">立即加入 LINE</a>' +
+        '<div style="margin-top:10px;font-size:13px;font-weight:500;color:rgba(255,255,255,.7)">' +
+          '<span data-left>' + DELAY + '</span> 秒後自動帶你過去</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    var leftEl = overlay.querySelector('[data-left]');
+    var left = DELAY;
+    var timer = setInterval(function () {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(timer);
+        location.href = LINE_URL;
+      } else {
+        leftEl.textContent = left;
+      }
+    }, 1000);
+  }
+
+  setInterval(check, 500);
+})();
+</script>
+
+<script>
+/* 只在免費說明會頁面，把「立即購買／立即選購」改成「免費報名」，正式課程不受影響 */
+(function () {
+  var PAGE = /^\/courses\/aibusiness\/?$/;   // 只有這個網址會改
+  var MAP = { '立即購買': '免費報名', '立即選購': '免費報名' };
+  function fix() {
+    if (!PAGE.test(location.pathname)) return;
+    document.querySelectorAll('button, a').forEach(function (el) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) {
+        var t = n.nodeValue.trim();
+        if (MAP[t]) n.nodeValue = n.nodeValue.replace(t, MAP[t]);
+      }
+    });
+  }
+  setInterval(fix, 500);
+})();
+</script>
+
+<script>
+/* 只在免費說明會頁面和說明會的結帳頁：改成報名用語、藏掉優惠代碼和分機欄位，正式課程不受影響 */
+(function () {
+  var KEYWORD = '免費線上說明會';                // 結帳頁出現這幾個字才會改
+  var COURSE_PAGE = /^\/courses\/aibusiness\/?$/; // 說明會頁面網址
+  var CHECKOUT = /^\/checkout\/?$/;
+
+  function replaceText(root, map) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var v = n.nodeValue, t = v.trim();
+      for (var i = 0; i < map.length; i++) {
+        var from = map[i][0], to = map[i][1];
+        if (from instanceof RegExp ? from.test(t) : t === from) {
+          n.nodeValue = v.replace(t, t.replace(from, to));
+          break;
+        }
+      }
+    }
+  }
+  function hide(el) { if (el && el.style.display !== 'none') el.style.display = 'none'; }
+
+  function fix() {
+    var main = document.querySelector('main');
+    if (!main) return;
+    var path = location.pathname;
+
+    // 說明會頁面
+    if (COURSE_PAGE.test(path)) {
+      document.querySelectorAll('[data-slot="badge"]').forEach(function (b) {
+        if (b.textContent.trim() === '暢銷課程') hide(b);
+      });
+      replaceText(main, [
+        [/^共有\s*(\d+)\s*位學員參與此課程$/, '已有 $1 人報名'],
+        ['本課程包含以下內容：', '直播資訊'],
+        [/^課程長度約\s*(.+)$/, '直播約 $1']
+      ]);
+    }
+
+    // 說明會的結帳頁
+    if (CHECKOUT.test(path) && main.innerText.indexOf(KEYWORD) > -1) {
+      replaceText(main, [
+        ['訂單摘要', '報名場次'],
+        ['會員購買', '填寫報名資料'],
+        ['非會員購買', '填寫報名資料'],
+        ['總計', '費用'],
+        ['NT$0', '免費'],
+        ['確認送出', '完成報名']
+      ]);
+      var coupon = document.querySelector('input[placeholder="輸入優惠代碼"]');
+      if (coupon) hide(coupon.parentElement.parentElement);
+      hide(document.querySelector('input[placeholder="分機"]'));
+    }
+  }
+  setInterval(fix, 300);
+})();
+</script>
+
+<script>
+/* 免費說明會：網址帶 ?cal=1210 或 ?cal=1217 時，跳出「加入 iPhone 行事曆」視窗，當場產生行事曆檔 */
+(function () {
+  var EVENTS = {
+    '1210': { label: '12/10', week: '四', date: '20261210', live: 'https://www.youtube.com/live/AcKApjJqa5k' },
+    '1217': { label: '12/17', week: '四', date: '20261217', live: 'https://www.youtube.com/live/KEKp9yJ2Gzg' }
+  };
+  var TITLE = '【平凡人創業學院】AI反擊計畫-免費線上說明會';
+  var LINE_URL = 'https://line.me/R/ti/p/@260ceivv';
+  var Y = '#FFF42C';
+  var shown = false;
+
+  function googleUrl(ev) {
+    var details = '直播連結：' + ev.live + '\n建議開始前 10 分鐘點進來，確認畫面和聲音。';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent(TITLE) +
+      '&dates=' + ev.date + 'T200000%2F' + ev.date + 'T210000&ctz=Asia%2FTaipei' +
+      '&details=' + encodeURIComponent(details) + '&location=' + encodeURIComponent(ev.live);
+  }
+
+  function buildIcs(key, ev) {
+    var desc = '直播連結：' + ev.live + '\\n建議開始前 10 分鐘點進來，確認畫面和聲音。\\n有問題請到 LINE 官方帳號詢問：' + LINE_URL;
+    return [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AI Ordinary People//Webinar//ZH-TW', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VTIMEZONE', 'TZID:Asia/Taipei', 'BEGIN:STANDARD', 'DTSTART:19700101T000000',
+      'TZOFFSETFROM:+0800', 'TZOFFSETTO:+0800', 'TZNAME:CST', 'END:STANDARD', 'END:VTIMEZONE',
+      'BEGIN:VEVENT', 'UID:webinar-' + key + '@brec.kaik.io', 'DTSTAMP:20261201T000000Z',
+      'DTSTART;TZID=Asia/Taipei:' + ev.date + 'T200000', 'DTEND;TZID=Asia/Taipei:' + ev.date + 'T210000',
+      'SUMMARY:' + TITLE, 'DESCRIPTION:' + desc, 'LOCATION:' + ev.live, 'URL:' + ev.live,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:明天晚上 8 點免費說明會', 'TRIGGER:-P1D', 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:說明會 30 分鐘後開始', 'TRIGGER:-PT30M', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR', ''
+    ].join('\r\n');
+  }
+
+  function isIOS() {
+    return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function addToCalendar(key, ev) {
+    var blob = new Blob([buildIcs(key, ev)], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    if (isIOS()) {
+      location.href = url;            // iPhone：交給 Safari 開啟行事曆檔
+    } else {
+      var a = document.createElement('a');
+      a.href = url; a.download = '說明會-' + key + '.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  }
+
+  function show(key, ev) {
+    shown = true;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&text=' +
+      encodeURIComponent('加入iPhone行事曆晚上免費說明會沒反應？改用Google日曆關閉跳出來按這裡0123456789/:～（）四 ');
+    document.head.appendChild(link);
+    var FONT = "'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+    var SLANT = 'display:inline-block;transform:skewX(-10deg);';
+    var dot = '<span style="width:9px;height:9px;border-radius:50%;background:' + Y + '"></span>';
+    var overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#050509;' +   // 全黑蓋住課程頁
+      'display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
+    overlay.innerHTML =
+      '<div style="position:relative;width:100%;max-width:360px;box-sizing:border-box;padding:40px 22px 22px;' +
+        'border:1.5px solid rgba(255,255,255,.8);border-radius:18px;text-align:center;color:#fff;line-height:1.5;font-family:' + FONT + ';' +
+        'background:radial-gradient(circle at 12% 8%,rgba(124,58,237,.6),transparent 45%),' +
+        'radial-gradient(circle at 92% 30%,rgba(6,182,212,.4),transparent 42%),' +
+        'radial-gradient(circle at 50% 115%,rgba(255,244,44,.22),transparent 55%),#07070d;' +
+        'box-shadow:0 20px 60px rgba(0,0,0,.6)">' +
+        '<div style="position:absolute;top:14px;left:16px;display:flex;gap:6px">' + dot + dot + dot + '</div>' +
+        '<button data-close aria-label="關閉" style="position:absolute;top:6px;right:10px;background:none;border:0;' +
+          'color:rgba(255,255,255,.7);font-size:26px;line-height:1;cursor:pointer;padding:6px">×</button>' +
+        '<div style="font-size:15px;font-weight:900;color:' + Y + '">免費線上說明會</div>' +
+        '<div style="font-size:52px;font-weight:900;color:' + Y + ';line-height:1.15;text-shadow:0 0 20px rgba(255,244,44,.4)">' +
+          '<span style="' + SLANT + '">' + ev.label + '</span>' +
+          '<span style="' + SLANT + 'font-size:24px;color:#fff;margin-left:4px">（' + ev.week + '）</span></div>' +
+        '<div style="font-size:18px;font-weight:900">晚上 8:00～9:00</div>' +
+        '<button data-add style="display:block;width:100%;margin-top:22px;padding:14px 0;border:0;border-radius:10px;' +
+          'background:' + Y + ';color:#111;font-weight:900;font-size:17px;font-family:inherit;cursor:pointer">' + (isIOS() ? '沒跳出來？按這裡加入' : '加入 iPhone 行事曆') + '</button>' +
+        '<a href="' + googleUrl(ev) + '" style="display:inline-block;margin-top:12px;font-size:13px;font-weight:500;' +
+          'color:rgba(255,255,255,.75);text-decoration:underline">沒反應？改用 Google 日曆</a>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    document.documentElement.style.overflow = 'hidden';   // 背後的課程頁不能捲動
+    overlay.id = 'brec-cal';
+    var hideStyle = document.createElement('style');   // 藏起課程頁所有東西，包含底部浮動按鈕
+    hideStyle.textContent = 'body *:not(#brec-cal):not(#brec-cal *){visibility:hidden !important}';
+    document.head.appendChild(hideStyle);
+    overlay.querySelector('[data-add]').addEventListener('click', function () { addToCalendar(key, ev); });
+    overlay.querySelector('[data-close]').addEventListener('click', function () { overlay.remove(); hideStyle.remove(); document.documentElement.style.overflow = ''; });
+  }
+
+  function check() {
+    if (shown || !document.body) return;
+    var key = new URLSearchParams(location.search).get('cal');
+    if (key && EVENTS[key]) {
+      show(key, EVENTS[key]);
+      // iPhone：一打開就自動跳出「加入行事曆」，視窗只當備案
+      if (isIOS()) setTimeout(function () { addToCalendar(key, EVENTS[key]); }, 400);
+    }
+  }
+  setInterval(check, 500);
+})();
+</script>
+
+<script>
+/* 說明會頁：點身分卡片 → 卡片下方打開「你的 AI 員工小組」結果卡；按「看你的完整方案」才捲到該身分的圖卡 */
+(function () {
+  var Y = '#FFD52E';
+  function navOffset() {
+    /* 算出所有釘在畫面上方的列（網站選單＋課程簡介／課程要點那條）總共多高 */
+    var all = document.querySelectorAll('body *'), bottom = 0;
+    for (var i = 0; i < all.length; i++) {
+      var cs = getComputedStyle(all[i]);
+      if (!/fixed|sticky/.test(cs.position) || cs.top === 'auto') continue;
+      var h = all[i].getBoundingClientRect().height, t = parseFloat(cs.top) || 0;
+      if (h > 0 && h < 200 && t < 200 && all[i].getBoundingClientRect().width > 200) bottom = Math.max(bottom, t + h);
+    }
+    return 14 + (bottom || 70);
+  }
+  function scrollToEl(el, extra) {
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - navOffset() - (extra || 0), behavior: 'smooth' });
+  }
+  /* Teachify 有時會把 style 的空格拿掉（outline-offset:21px），頁面上的 CSS 動畫和這段程式都是認「有空格」的寫法，
+     這裡統一改回有空格的寫法，讓整頁的動畫和身分卡片都能對到 */
+  function normalizeStyles() {
+    var els = document.querySelectorAll('main [style]');
+    for (var i = 0; i < els.length; i++) {
+      var s = els[i].getAttribute('style') || '';
+      if (/:[^ \/]/.test(s.replace(/https?:\/\//g, ''))) els[i].setAttribute('style', els[i].style.cssText);
+    }
+  }
+  function setup() {
+    if (!window.BRO_ORDER && !/\/courses\/(aibusiness|solo-marketing-team)/.test(location.pathname)) return;
+    normalizeStyles();
+    var root = document.querySelector('div[style*="outline-offset: 26px"]');
+    if (!root || root.getAttribute('data-aud2')) return;
+    var cards = Array.prototype.slice.call(root.querySelectorAll('div[style*="outline-offset: 21px"]'));
+    var results = Array.prototype.slice.call(root.querySelectorAll('div[style*="outline-offset: 22px"]'));
+    if (cards.length < 3 || results.length < 3) return;
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('img[alt^="族群："]'));
+    function panelFor(card) {
+      var t = card.textContent, key = /個人品牌|小品牌/.test(t) ? '個人品牌' : (/企業老闆/.test(t) ? '企業老闆' : '上班族');
+      for (var i = 0; i < imgs.length; i++) {
+        if (imgs[i].alt.indexOf('族群：' + key) === 0 || (key === '個人品牌' && imgs[i].alt.indexOf('族群：小型品牌') === 0)) {
+          return imgs[i].closest('div[style*="1080px"]') || imgs[i];
+        }
+      }
+      return null;
+    }
+    root.setAttribute('data-aud2', '1');
+    var tap = root.querySelector('div[style*="outline-offset: 25px"]');
+    function goCircle(card) {
+      var kids = card.children;
+      for (var i = kids.length - 1; i >= 0; i--) { if (/[›✓]/.test(kids[i].textContent)) return kids[i]; }
+      return null;
+    }
+    function paint(card, on) {
+      card.style.borderColor = on ? Y : '#3a3a40';
+      card.style.background = on ? '#2a2716' : '#1d1d21';
+      var g = goCircle(card);
+      if (g) { g.style.background = on ? Y : 'transparent'; g.style.color = on ? '#111111' : Y; g.innerHTML = on ? '✓' : '›'; }
+    }
+    function closeAll() {
+      for (var i = 0; i < cards.length; i++) { paint(cards[i], false); results[i].style.display = 'none'; }
+    }
+    cards.forEach(function (card, i) {
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      function open() {
+        var wasOpen = results[i].style.display === 'block';
+        closeAll();
+        if (tap) tap.style.display = 'none';
+        if (wasOpen) return;
+        results[i].style.display = 'block';
+        paint(card, true);
+        scrollToEl(card, 4);
+      }
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      var btn = results[i].querySelector('div[style*="outline-offset: 23px"]');
+      var sw = results[i].querySelector('div[style*="outline-offset: 24px"]');
+      if (btn) btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var p = panelFor(card);
+        if (!p) return;
+        scrollToEl(p, 0);
+        /* 到了之後，圖卡外框黃光閃兩下 */
+        var img = p.querySelector('img') || p;
+        img.style.outlineOffset = '-5px';
+        [700, 1050, 1400, 1750].forEach(function (t, k) {
+          setTimeout(function () { img.style.outline = k % 2 === 0 ? '5px solid #FFD52E' : 'none'; }, t);
+        });
+      });
+      if (sw) sw.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeAll();
+        scrollToEl(root, 0);
+      });
+    });
+  }
+  setup();
+  var n = 0, iv = setInterval(function () { setup(); if (++n > 40) clearInterval(iv); }, 500);
+})();
+</script>
+
+<script>
+/* 說明會頁：「你是哪一種人？」上面放「AI 員工辦公室」入口卡，點了全螢幕彈出辦公室（打卡上班 → 升職當老闆 → 收交件 → 做決定 → 下班證明），關掉回原本的課程介紹（原內容不動） v3：入口卡改放在課程簡介 HTML 裡（outline-offset 31px 當記號），跟頁面一起出現；簡介裡的影片改成滑到才播放 */
+(function () {
+  /* 下單頁（AI 反擊計畫正課）也放這間辦公室，結尾改成「立即購買」 */
+  var ORDER = !!window.BRO_ORDER || /\/courses\/solo-marketing-team/.test(location.pathname);
+  var IMG = 'https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@9d9857e/br-fightback-hero/office/';
+  var POS = {OWEN:[18,11.7],PRO:[41.7,17.4],NOVA:[27,23],VERA:[53.6,28.8],RINGO:[3,35.1],ZOE:[43,35],PENNY:[65,39.6],BRUNO:[24,43],FELIX:[54.7,46.8],HUGO:[42.5,53.5]};
+  var ROLE = {OWEN:'行銷總監',PRO:'右腦市場顧問',NOVA:'IG流量優化師',VERA:'市場情報員',RINGO:'私域專員',ZOE:'社群經理',PENNY:'SEO專員',BRUNO:'廣告投放顧問',FELIX:'設計總監',HUGO:'開隊教練'};
+  var TIMES = ['10:30', '12:40', '14:50', '16:40'];
+  var AUD = {
+    work: {label:'上班族', icon:'💼', desc:'簡報、報表、回信做不完', team:['ZOE','FELIX','NOVA','OWEN'],
+      msg:{ZOE:'早安，下週要發的 3 篇公司貼文，<mark>草稿排好了</mark>。你只要挑一篇改語氣，其他照排程走。',
+        FELIX:'明天開會的簡報，我把 12 頁整理成<mark>同一套版型</mark>，圖表也換成一眼看得懂的樣子。',
+        NOVA:'你下班經營的副業帳號，這週 3 篇的開頭寫好了，<mark>發布前我會逐句再看一次</mark>。',
+        OWEN:'這個月的報表我先整理成三個重點，<mark>主管可能會問的地方都標起來了</mark>。'},
+      decide:[['Z','下週三篇貼文照排程發'],['F','簡報改用這套版型']]},
+    brand: {label:'個人品牌・小品牌', icon:'📣', desc:'房仲、保險、自媒體、小店老闆', team:['ZOE','NOVA','RINGO','BRUNO'],
+      msg:{ZOE:'這週要發什麼我排好了：<mark>週一知識、週三案例、週五生活</mark>，三篇草稿都在這。',
+        NOVA:'明天那篇 IG 的開頭我改過了，<mark>發布前逐句幫你把關</mark>，確認沒問題再發。',
+        RINGO:'<mark>3 位問完就沒回的客人</mark>，追蹤訊息幫你寫好了。我改成<mark>直接回數字就好</mark>，對方不用打字。你看過再送，不會自己發出去。',
+        BRUNO:'三組廣告我比過了，<mark>B 組花最多、來問的人最少</mark>，建議先停掉，等你決定。'},
+      decide:[['Z','本週三篇貼文照排程發'],['B','B 組廣告先停掉']]},
+    boss: {label:'企業老闆', icon:'📊', desc:'想導入 AI，團隊卻各做各的', team:['OWEN','PRO','VERA','HUGO'],
+      msg:{OWEN:'下季的行銷方向我整理成<mark>一頁</mark>，三個選項的優缺點都寫上了。',
+        PRO:'這三個方向我從客人的角度看過，<mark>第二個最容易被記住</mark>，理由寫在下面。',
+        VERA:'三家同業這個月的動作整理好了，<mark>有一家開始經營 LINE 會員</mark>，值得注意。',
+        HUGO:'團隊的 AI 工作流程，我先寫成<mark>一份大家照著做的步驟</mark>，可以先挑一個部門試。'},
+      decide:[['O','下季行銷方向選第二個'],['H','先從行銷部試新流程']]}
+  };
+
+  /* 下班後的夜班接力：[時間, 誰, 交給誰（BOX＝你的交件箱）, 接力紀錄, 證明上的短句] */
+  var NIGHT = {
+    work: [['20:30','OWEN','FELIX','把明天開會要用的數字整理好，交給 FELIX','整理開會數字'],
+      ['23:10','FELIX','ZOE','把數字做成圖表放進簡報，交給 ZOE','數字做成圖表'],
+      ['02:40','ZOE','NOVA','寫好下週公司貼文的開頭，交給 NOVA','寫好貼文開頭'],
+      ['06:50','NOVA','BOX','逐句檢查完，放進你的交件箱','逐句檢查完成']],
+    brand: [['20:40','BRUNO','ZOE','看完今天的廣告，把最多人問的角度交給 ZOE','挑出最多人問的角度'],
+      ['23:20','ZOE','NOVA','照這個角度寫好三篇草稿，交給 NOVA','寫好三篇草稿'],
+      ['02:30','NOVA','RINGO','逐句修好開頭，交給 RINGO','逐句修好開頭'],
+      ['07:00','RINGO','BOX','排好今天要回的客人訊息，放進你的交件箱','排好客人回覆']],
+    boss: [['20:20','VERA','PRO','整理三家同業今天的新動作，交給 PRO','整理同業動態'],
+      ['23:00','PRO','OWEN','從客人的角度挑出值得跟進的一個，交給 OWEN','挑出值得跟進的'],
+      ['02:10','OWEN','HUGO','寫成明天早會的一頁重點，交給 HUGO','寫成一頁重點'],
+      ['06:40','HUGO','BOX','排好團隊今天的分工，放進你的交件箱','排好團隊分工']]
+  };
+  /* 白天交件時，標出這份是接手誰的工作 */
+  var WITH = { work: {FELIX:'OWEN', NOVA:'ZOE'}, brand: {ZOE:'BRUNO', NOVA:'ZOE'}, boss: {PRO:'VERA', OWEN:'PRO'} };
+
+  var CSS = '' +
+  '#bro-entry,#bro-modal,#bro-modal *{box-sizing:border-box;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}' +
+  '#bro-modal button,#bro-modal input{font-family:inherit;margin:0;line-height:normal}' +
+  '.bro-hd{font-weight:900;letter-spacing:.01em}' +
+  '.bro-hl{background:linear-gradient(transparent 60%,#FFD52E 60%,#FFD52E 92%,transparent 92%);padding:0 2px}' +
+  /* 入口卡 */
+  '#bro-entry{position:relative;max-width:640px;margin:0 auto 18px;border-radius:18px;overflow:hidden;cursor:pointer;background:#ecebe8;box-shadow:0 8px 24px rgba(0,0,0,.35);color:#1a1a1a;text-align:left}' +
+  '#bro-entry img{display:block;width:100%;height:200px;object-fit:cover;object-position:60% 40%;margin:0}' +
+  '#bro-entry .bro-et{position:absolute;inset:0;padding:16px 18px;background:linear-gradient(90deg,rgba(239,238,235,.97) 0%,rgba(239,238,235,.86) 50%,rgba(239,238,235,0) 78%)}' +
+  '.bro-ek{font-size:11px;font-weight:700;color:#8a8780;letter-spacing:.12em}' +
+  '.bro-eh{font-size:23px;line-height:1.3;margin-top:4px;color:#1a1a1a}' +
+  '.bro-eb{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#1a1a1a;color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:7px 8px 7px 15px}' +
+  '.bro-eb i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#FFD52E;color:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:12px;animation:broNudge 1.2s infinite}' +
+  '@keyframes broNudge{50%{transform:translateX(3px)}}' +
+  /* 彈窗外框 */
+  '#bro-modal{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#cfcdc8;transform:translateY(100%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;color:#1a1a1a;text-align:left}' +
+  '#bro-modal.bro-show{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}' +
+  '.bro-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:430px;margin:0 auto -54px;padding:10px 10px}' +
+  '.bro-status{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15);opacity:0;transform:translateY(-6px);transition:all .4s}' +
+  '.bro-status.bro-show{opacity:1;transform:none}' +
+  '.bro-status b{font-variant-numeric:tabular-nums;font-size:13.5px}' +
+  '.bro-status .bro-sep{width:1px;height:12px;background:#ddd}' +
+  '.bro-status.bro-bump{animation:broBump .45s}@keyframes broBump{50%{transform:scale(1.12)}}' +
+  '.bro-close{margin-left:auto!important;background:#1a1a1a;color:#fff;border:none;border-radius:999px;padding:8px 13px;font-weight:700;font-size:12.5px;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer;white-space:nowrap}' +
+  '.bro-page{max-width:430px;margin:0 auto;background:linear-gradient(#efeeeb,#e6e5e1);min-height:100%;overflow:hidden;padding-bottom:30px}' +
+  '.bro-pad{padding:0 18px}' +
+  '.bro-sec{padding:66px 0 10px}' +
+  '.bro-hide{display:none!important}' +
+  '.bro-in{animation:broRise .55s both}@keyframes broRise{from{opacity:0;transform:translateY(18px)}}' +
+  '.bro-h1{font-size:29px;line-height:1.3;text-align:center;margin:4px 0 0;color:#1a1a1a}' +
+  '.bro-sub{font-size:13.5px;color:#6b6862;text-align:center;margin-top:8px;line-height:1.6}' +
+  '.bro-blk{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 0;width:fit-content;background:#1a1a1a;color:#fff;font-weight:900;font-size:15.5px;border-radius:999px;padding:10px 10px 10px 22px;box-shadow:0 6px 16px rgba(0,0,0,.18);cursor:pointer;border:none}' +
+  '.bro-blk i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#FFD52E;color:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:13px}' +
+  '.bro-blk.bro-big{font-size:17px;padding:13px 12px 13px 26px}' +
+  '.bro-blk.bro-w{background:#fff;color:#1a1a1a;box-shadow:0 4px 12px rgba(0,0,0,.1)}' +
+  '.bro-blk.bro-y{background:#FFD52E;color:#1a1a1a}.bro-blk.bro-y i{background:#1a1a1a;color:#FFD52E}' +
+  '#bro-modal .bro-blk{margin:16px auto 0}#bro-modal .bro-link{margin:12px auto 0}' +
+  '.bro-link{font-size:12.5px;color:#6b6862;text-decoration:underline;cursor:pointer;text-align:center;margin-top:12px;background:none;border:none;display:block;margin-left:auto;margin-right:auto}' +
+  /* 打卡 */
+  '.bro-office{position:relative;margin-top:14px}' +
+  '.bro-office img{display:block;width:100%;margin:0;transition:filter 1s}' +
+  '.bro-dark img{filter:brightness(.42) saturate(.6)}' +
+  '.bro-eve img{filter:sepia(.35) saturate(1.2) brightness(.88) hue-rotate(-12deg)}' +
+  '.bro-clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#1a1a1a;color:#FFD52E;border:3px solid #FFD52E;border-radius:16px;padding:8px 22px 6px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}' +
+  '.bro-clock small{display:block;font-size:11px;color:#c9c9cf;font-weight:700;letter-spacing:.1em}' +
+  '.bro-clock b{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}' +
+  '.bro-stamp{position:absolute;right:12%;top:18%;border:4px solid #e0453a;color:#e0453a;font-weight:900;font-size:20px;padding:4px 12px;border-radius:8px;background:rgba(255,255,255,.85);transform:rotate(-12deg) scale(2.2);opacity:0;transition:all .35s cubic-bezier(.3,1.6,.5,1)}' +
+  '.bro-stamp.bro-show{opacity:1;transform:rotate(-12deg) scale(1)}' +
+  /* 升職 */
+  '.bro-promo{margin:0 18px;background:#fff;border-radius:20px;padding:22px 18px 18px;box-shadow:0 10px 30px rgba(0,0,0,.1);text-align:center;position:relative;overflow:hidden}' +
+  '.bro-promo:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,#FFD52E 0 18px,#1a1a1a 18px 36px)}' +
+  '.bro-rib{display:inline-block;background:#1a1a1a;color:#FFD52E;font-weight:900;font-size:13px;border-radius:999px;padding:3px 14px;margin-top:4px}' +
+  '.bro-promo .bro-h1{font-size:25px;margin-top:10px}' +
+  '.bro-name{display:block;width:100%;margin-top:14px!important;border:2px solid #e5e3de;border-radius:12px;padding:11px 14px;font-size:15px;text-align:center;outline:none;background:#faf9f7;color:#1a1a1a}' +
+  '.bro-name:focus{border-color:#FFD52E;background:#fff}' +
+  '#bro-modal .bro-name::placeholder{color:#a8a49c!important;opacity:1!important;-webkit-text-fill-color:#a8a49c}' +
+  '.bro-q{font-size:14px;font-weight:900;margin-top:16px}' +
+  '.bro-types{display:grid;gap:8px;margin-top:10px}' +
+  '.bro-type{display:flex;align-items:center;gap:12px;background:#f7f6f3;border:2px solid #f7f6f3;border-radius:14px;padding:10px 12px;cursor:pointer;text-align:left;color:#1a1a1a;transition:all .2s}' +
+  '.bro-type .bro-ti{flex:none;width:40px;height:40px;border-radius:12px;background:#FFD52E;display:flex;align-items:center;justify-content:center;font-size:20px}' +
+  '.bro-type b{font-size:15.5px;display:block}.bro-type small{font-size:11.5px;color:#888}' +
+  '.bro-type .bro-go{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;background:#1a1a1a;color:#FFD52E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}' +
+  '.bro-type:active{transform:scale(.98)}' +
+  '.bro-type.bro-on{border-color:#1a1a1a;background:#fff}' +
+  /* 名牌 */
+  '.bro-lb{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:2px 7px 2px 6px;font-size:9.5px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:all .35s;border:none;color:#1a1a1a}' +
+  '.bro-lb .bro-d{width:6px;height:6px;border-radius:50%;background:#7bc47f}' +
+  '.bro-lb small{font-size:8px;color:#999;font-weight:500;letter-spacing:.04em}' +
+  '.bro-lb.bro-off{opacity:.35}' +
+  '.bro-lb.bro-on{background:#1a1a1a;color:#fff;font-size:10.5px;padding:3px 8px 3px 7px;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:2;cursor:pointer;animation:broPop .5s}' +
+  '.bro-lb.bro-on .bro-d{background:#FFD52E;animation:broBlink 1.4s infinite}' +
+  '.bro-lb.bro-on small{color:#FFD52E}' +
+  '.bro-lb.bro-on.bro-done .bro-d{background:#7bc47f;animation:none}' +
+  '@keyframes broPop{0%{transform:translateY(-50%) scale(.6)}70%{transform:translateY(-50%) scale(1.12)}100%{transform:translateY(-50%) scale(1)}}' +
+  '@keyframes broBlink{50%{opacity:.25}}' +
+  '.bro-hint{text-align:center;font-size:12.5px;color:#6b6862;margin-top:10px}' +
+  '.bro-hint b{background:#FFD52E;color:#1a1a1a;border-radius:999px;padding:1px 9px;font-size:12px}' +
+  '.bro-team{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 18px 0}' +
+  '.bro-mem{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:9px 10px;box-shadow:0 2px 8px rgba(0,0,0,.07);cursor:pointer;border:2px solid transparent;text-align:left;color:#1a1a1a}' +
+  '.bro-mem b{flex:none;width:30px;height:30px;border-radius:50%;background:#FFD52E;display:flex;align-items:center;justify-content:center;font-size:13px}' +
+  '.bro-mem>div{min-width:0}.bro-mem .bro-n{font-size:13px;font-weight:900;line-height:1.2}.bro-mem .bro-r{font-size:10px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+  '.bro-mem .bro-s{margin-left:auto;flex:none;font-size:9.5px;font-weight:900;border-radius:999px;padding:1px 7px;background:#1a1a1a;color:#FFD52E;white-space:nowrap}' +
+  '.bro-mem.bro-done{border-color:#e3e1dc}.bro-mem.bro-done .bro-s{background:#e8f4e8;color:#3d8a42}' +
+  /* 對話面板 */
+  '.bro-dim{position:absolute;inset:0;background:rgba(239,238,235,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}' +
+  '.bro-dim.bro-show{opacity:1;pointer-events:auto}' +
+  '.bro-panel{position:absolute;z-index:4;left:50%;top:6px;width:calc(100% - 40px);max-width:330px;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.2);padding:12px 14px 10px;transform:translate(-50%,12px) scale(.96);opacity:0;pointer-events:none;transition:all .28s}' +
+  '.bro-panel.bro-show{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}' +
+  '.bro-ph{display:flex;align-items:center;gap:9px}' +
+  '.bro-av{width:36px;height:36px;border-radius:50%;background:#FFD52E;font-weight:900;display:flex;align-items:center;justify-content:center;position:relative}' +
+  '.bro-av:after{content:"";position:absolute;right:0;bottom:1px;width:9px;height:9px;border-radius:50%;background:#7bc47f;border:2px solid #fff}' +
+  '.bro-ph b{font-size:14px;display:block;line-height:1.2}.bro-ph small{font-size:10.5px;color:#999}' +
+  '.bro-x{margin-left:auto!important;color:#999;font-size:16px;cursor:pointer;padding:4px 6px;background:none;border:none}' +
+  '.bro-st{display:flex;gap:6px;margin-top:7px;font-size:10px;color:#888}' +
+  '.bro-st span{background:#f3f2ef;border-radius:999px;padding:1px 8px}' +
+  '.bro-st span.bro-y:before{content:"● ";color:#FFD52E}' +
+  '.bro-msg{margin-top:9px;background:#f7f6f3;border-radius:10px;padding:10px 11px;font-size:13px;line-height:1.65;min-height:96px;color:#1a1a1a}' +
+  '.bro-msg mark{background:#FFE45C;padding:0 1px;color:inherit}' +
+  '.bro-typing{display:inline-flex;gap:4px;padding:6px 0}' +
+  '.bro-typing i{width:6px;height:6px;border-radius:50%;background:#bbb;animation:broTy 1s infinite}' +
+  '.bro-typing i:nth-child(2){animation-delay:.15s}.bro-typing i:nth-child(3){animation-delay:.3s}' +
+  '@keyframes broTy{50%{transform:translateY(-4px);background:#888}}' +
+  '.bro-acts{display:flex;gap:6px;margin-top:8px}' +
+  '.bro-acts button{flex:1;text-align:center;font-size:12.5px;font-weight:900;border-radius:999px;padding:9px 0;background:#f3f2ef;border:none;cursor:pointer;color:#1a1a1a}' +
+  '.bro-acts button.bro-g{background:#1a1a1a;color:#FFD52E}' +
+  '.bro-note{font-size:10.5px;color:#999;text-align:center;margin-top:6px}' +
+  /* 決定 */
+  '.bro-boxpic{height:200px;object-fit:cover;object-position:50% 62%;display:block;width:100%;margin:0}' +
+  '.bro-rv{margin:-24px 18px 0;position:relative;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.08)}' +
+  '.bro-rv .bro-t{font-size:12px;font-weight:900;background:#FFD52E;border-radius:999px;padding:1px 10px;display:inline-block}' +
+  '.bro-rv .bro-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px}' +
+  '.bro-rv .bro-row b{flex:none;width:26px;height:26px;border-radius:50%;background:#1a1a1a;color:#FFD52E;display:flex;align-items:center;justify-content:center;font-size:11px}' +
+  '.bro-yn{margin-left:auto;display:flex;gap:6px;flex:none}' +
+  '.bro-yn button{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;border:none;cursor:pointer;background:#f3f2ef;color:#999;padding:0}' +
+  '.bro-yn button.bro-ok.bro-sel{background:#7bc47f;color:#fff}.bro-yn button.bro-no.bro-sel{background:#e0453a;color:#fff}' +
+  /* 下班 */
+  '.bro-off18{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}' +
+  '.bro-off18 b{display:block;font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}' +
+  '.bro-off18 span{display:inline-block;margin-top:8px;background:#1a1a1a;color:#FFD52E;font-weight:900;font-size:15px;border-radius:999px;padding:4px 16px;text-shadow:none}' +
+  /* 夜班 */
+  '#bro-s5{background:#0e1220;color:#fff}' +
+  '#bro-s5 .bro-h1{color:#fff}#bro-s5 .bro-sub{color:#a9aec2}' +
+  '.bro-night img{filter:brightness(.34) saturate(.6) hue-rotate(200deg)}' +
+  '.bro-lamp{position:absolute;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,213,46,.42),rgba(255,213,46,0) 65%);pointer-events:none;animation:broLamp 2.4s ease-in-out infinite}' +
+  '@keyframes broLamp{50%{opacity:.55}}' +
+  '#bro-nSvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}' +
+  '#bro-nSvg path{fill:none;stroke:#FFD52E;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.1s ease;filter:drop-shadow(0 0 4px rgba(255,213,46,.8))}' +
+  '.bro-doc{position:absolute;font-size:22px;line-height:1;transform:translate(-50%,-50%);transition:left 1.1s ease,top 1.1s ease,opacity .3s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));pointer-events:none}' +
+  '.bro-moon{position:absolute;left:12px;bottom:12px;background:rgba(10,14,30,.8);color:#FFD52E;border-radius:999px;padding:5px 12px;font-weight:900;font-size:13px}' +
+  '.bro-moon b{font-variant-numeric:tabular-nums;font-size:17px;margin-left:4px}' +
+  '#bro-nLabels .bro-lb{cursor:default}' +
+  '#bro-nLabels .bro-lb.bro-act{outline:3px solid #FFD52E;outline-offset:2px;animation:none}' +
+  '.bro-box{position:absolute;transform:translate(-50%,-50%);background:#FFD52E;color:#1a1a1a;font-weight:900;font-size:11px;border-radius:999px;padding:4px 10px;white-space:nowrap;box-shadow:0 0 14px rgba(255,213,46,.6)}' +
+  '.bro-relay{margin:12px 18px 0;background:#161b2c;border-radius:16px;padding:4px 14px;min-height:60px}' +
+  '.bro-rl{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);animation:broRise .45s both}' +
+  '.bro-rl:last-child{border-bottom:none}' +
+  '.bro-rl time{flex:none;width:44px;font-weight:900;color:#FFD52E;font-variant-numeric:tabular-nums;font-size:13.5px}' +
+  '.bro-rl div{font-size:13px;line-height:1.55;color:#e6e8ef}.bro-rl b{color:#FFD52E}' +
+  '#bro-s5 .bro-link{color:#a9aec2}' +
+  '.bro-morn{margin:0 18px;background:#fff;border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.1)}' +
+  '.bro-morn small{display:inline-block;background:#FFD52E;border-radius:999px;padding:2px 12px;font-weight:900;font-size:12.5px}' +
+  '.bro-morn .bro-h1{font-size:23px;margin-top:10px}' +
+  '.bro-st span.bro-w2{background:#fff6cc;color:#1a1a1a;font-weight:700}' +
+  '.bro-cert{display:block;width:calc(100% - 36px);margin:16px auto 0;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);background:#f4f2ed;min-height:200px}' +
+  '.bro-save{font-size:11.5px;color:#8a8780;text-align:center;margin-top:8px}' +
+  '.bro-btns{display:flex;flex-direction:column;align-items:center;gap:0}' +
+  /* 報名 */
+  '.bro-sess{display:flex;gap:8px;margin:14px 18px 0}' +
+  '.bro-sess button{flex:1;background:#fff;border-radius:12px;padding:10px 12px;font-size:12px;color:#6b6862;box-shadow:0 2px 6px rgba(0,0,0,.06);border:2px solid #fff;text-align:left;cursor:pointer}' +
+  '.bro-sess button b{display:block;color:#1a1a1a;font-size:16px}' +
+  '.bro-sess button span{display:inline-block;margin-top:6px;background:#1a1a1a;color:#FFD52E;font-weight:900;border-radius:999px;padding:3px 10px;font-size:12px}';
+
+  var HTML = '' +
+  '<div class="bro-top"><div class="bro-status" id="bro-status">🕘 <b id="bro-clockS">09:00</b><span class="bro-sep"></span>今日交件 <b id="bro-cnt">0／4</b></div>' +
+  '<button class="bro-close" id="bro-closeBtn" aria-label="關閉">✕ 回課程介紹</button></div>' +
+  '<div class="bro-page">' +
+  /* 0 打卡 */
+  '<div class="bro-sec" id="bro-s0"><div class="bro-pad"><div class="bro-ek" style="text-align:center">AI 員工辦公室</div>' +
+  '<div class="bro-h1 bro-hd">早安，<br><span class="bro-hl">準備上班了</span></div>' +
+  '<div class="bro-sub">10 位 AI 員工已經坐好，等你打卡。</div></div>' +
+  '<div class="bro-office bro-dark" id="bro-o0"><img src="' + IMG + 'o_office.jpg" alt="AI 員工辦公室">' +
+  '<div class="bro-clock"><small id="bro-clockL">還沒打卡</small><b id="bro-clock">08:59</b></div><div class="bro-stamp" id="bro-stamp">已打卡</div></div>' +
+  '<button class="bro-blk bro-big bro-y" id="bro-punch">打卡上班<i>⏎</i></button>' +
+  '<button class="bro-link" id="bro-skip0">' + (ORDER ? '先不玩了，直接看課程方案' : '先不玩了，直接看說明會') + '</button></div>' +
+  /* 1 升職 */
+  '<div class="bro-sec bro-hide" id="bro-s1" style="padding-top:20px"><div class="bro-promo">' +
+  '<span class="bro-rib">🎉 恭喜升職</span>' +
+  '<div class="bro-h1 bro-hd">今天起，你是這間<br>AI 公司的<span class="bro-hl">老闆</span></div>' +
+  '<input class="bro-name" id="bro-name" maxlength="8" placeholder="填上你的名字" autocomplete="off">' +
+  '<div class="bro-q">你經營的是哪一種公司？</div><div class="bro-types" id="bro-types"></div></div></div>' +
+  /* 2 上班 */
+  '<div class="bro-sec bro-hide" id="bro-s2" style="padding-top:20px">' +
+  '<div class="bro-office" id="bro-office"><img src="' + IMG + 'o_office.jpg" alt=""><div id="bro-labels"></div><div class="bro-dim" id="bro-dim"></div>' +
+  '<div class="bro-panel" id="bro-panel"><div class="bro-ph"><div class="bro-av" id="bro-pAv"></div><div><b id="bro-pRole"></b><small id="bro-pName"></small></div><button class="bro-x" id="bro-pX" aria-label="關閉">✕</button></div>' +
+  '<div class="bro-st"><span class="bro-y">剛交件</span><span id="bro-pTime"></span><span class="bro-w2" id="bro-pWith"></span></div><div class="bro-msg" id="bro-pMsg"></div>' +
+  '<div class="bro-acts"><button class="bro-g" id="bro-pOk">收下</button><button id="bro-pLater">先放著</button></div>' +
+  '</div></div>' +
+  '<div class="bro-hint" id="bro-hint"><b>點名牌</b>　看他今天交了什麼給你</div><div class="bro-team" id="bro-team"></div>' +
+  '<button class="bro-link" id="bro-skip2">' + (ORDER ? '先不玩了，直接看課程方案' : '先不玩了，直接看說明會') + '</button></div>' +
+  /* 3 決定 */
+  '<div class="bro-sec bro-hide" id="bro-s3" style="padding-top:10px"><img class="bro-boxpic" src="' + IMG + 'o_submit.jpg" alt="交件箱">' +
+  '<div class="bro-rv"><span class="bro-t">下班前，有 2 件要你決定</span><div id="bro-rvList"></div></div></div>' +
+  /* 4 下班 */
+  '<div class="bro-sec bro-hide" id="bro-s4" style="padding-top:20px"><div class="bro-pad"><div class="bro-h1 bro-hd">辛苦了，<span class="bro-hl">下班囉</span></div>' +
+  '<div class="bro-sub">今天的事都交出去了，你可以先走了。</div></div>' +
+  '<div class="bro-office bro-eve"><img src="' + IMG + 'o_office.jpg" alt=""><div class="bro-off18"><b>18:00</b><span>準時下班</span></div></div></div>' +
+  /* 5 夜班接力 */
+  '<div class="bro-sec bro-hide" id="bro-s5" style="padding-top:26px;padding-bottom:20px"><div class="bro-pad"><div class="bro-h1 bro-hd" style="font-size:26px">你下班了，<br><span style="color:#FFD52E">他們還在上班</span></div>' +
+  '<div class="bro-sub">下班後，員工會互相接力，把工作交給下一位。</div></div>' +
+  '<div class="bro-office bro-night" id="bro-nOffice" style="margin-top:14px"><img src="' + IMG + 'o_office.jpg" alt="夜晚的 AI 員工辦公室"><svg id="bro-nSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div id="bro-nLabels"></div><div class="bro-moon">🌙<b id="bro-nClock">18:00</b></div></div>' +
+  '<div class="bro-relay" id="bro-relay"></div>' +
+  '<button class="bro-link" id="bro-nSkip">跳過，直接看早上</button></div>' +
+  /* 6 隔天早上＋下班證明 */
+  '<div class="bro-sec bro-hide" id="bro-s6" style="padding-top:24px"><div class="bro-morn"><small>☀️ 隔天 08:59</small>' +
+  '<div class="bro-h1 bro-hd">早安，你睡覺的時候<br>又完成了 <span class="bro-hl">4 件事情</span></div>' +
+  '<div class="bro-sub">這是你昨天的下班證明，可以存下來。</div></div>' +
+  '<img class="bro-cert" id="bro-cert" alt="AI 老闆第一天下班證明">' +
+  '<div class="bro-save">iPhone 長按圖片就能存；電腦按下面的按鈕</div>' +
+  '<div class="bro-btns"><button class="bro-blk bro-w" id="bro-dl">存成圖片<i>↓</i></button></div></div>' +
+  /* 5 說明會（一直都在） */
+  '<div class="bro-sec" id="bro-cta" style="padding-top:34px"><div class="bro-pad">' +
+  (ORDER ?
+  '<div class="bro-h1 bro-hd" style="font-size:27px">把這間辦公室<br><span class="bro-hl">裝進你的電腦</span></div>' +
+  '<div class="bro-sub">10 位 AI 員工、6 個步驟，跟著做完，團隊就是你的。</div></div>' +
+  '<div class="bro-btns"><button class="bro-blk bro-y" id="bro-buy">加入 AI 反擊計畫<span id="bro-price"></span><i>→</i></button></div>'
+  :
+  '<div class="bro-h1 bro-hd" style="font-size:27px"><span class="bro-hl">免費線上說明會</span></div>' +
+  '<div class="bro-sub">直播示範這間辦公室怎麼運作。</div></div>' +
+  '<div class="bro-sess"><button data-s="12/10"><b>12/10（四）</b>晚上 8:00・線上<br><span>免費報名</span></button><button data-s="12/17"><b>12/17（四）</b>晚上 8:00・線上<br><span>免費報名</span></button></div>') +
+  '<div class="bro-btns"><button class="bro-blk bro-y bro-hide" id="bro-again">換一種身分再玩一次<i>↻</i></button>' +
+  '<button class="bro-blk bro-w" id="bro-back">回去看完整課程介紹<i>↩</i></button></div></div>' +
+  '</div>';
+
+  var entryEl = null, openFn = null, vio = null;
+  /* 課程簡介 HTML 裡的入口卡（Teachify 會刪 class，用 outline-offset 31px 當記號） */
+  function findStatic(host) { return host.querySelector('div[style*="outline-offset: 31px"],div[style*="outline-offset:31px"]'); }
+  function makeCard() {
+    var entry = document.createElement('div');
+    entry.id = 'bro-entry';
+    entry.innerHTML = '<img src="' + IMG + 'o_office.jpg" alt="AI 員工辦公室">' +
+      '<div class="bro-et"><div class="bro-ek">AI 員工辦公室</div><div class="bro-eh bro-hd">當一天 AI 公司老闆<br><span class="bro-hl">10 位員工等你上班</span></div>' +
+      '<div class="bro-eb">打卡進辦公室 <i>→</i></div></div>';
+    return entry;
+  }
+  function bindEntry(el) {
+    el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+    el.onclick = function (e) { e.preventDefault(); if (openFn) openFn(); };
+    el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (openFn) openFn(); } };
+  }
+  function ensureEntry(host) {
+    var stc = findStatic(host);
+    if (stc) {
+      if (entryEl !== stc) { if (entryEl && entryEl.id === 'bro-entry' && entryEl.parentNode) entryEl.parentNode.removeChild(entryEl); entryEl = stc; bindEntry(stc); }
+      return;
+    }
+    if (!entryEl || entryEl.id !== 'bro-entry') { entryEl = makeCard(); bindEntry(entryEl); }
+    if (!host.contains(entryEl)) host.insertBefore(entryEl, firstBlock(host));
+  }
+  /* 簡介裡的影片：不再一打開頁面就下載（會拖慢整頁），滑到附近才開始播 */
+  function lazyVideos(host) {
+    var vs = host.querySelectorAll('video');
+    if (!vs.length) return;
+    if (!vio && 'IntersectionObserver' in window) {
+      vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { if (v.controls && v.__broPlayed) return; v.__broPlayed = 1; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          else if (!v.controls) v.pause();
+        });
+      }, { rootMargin: '300px 0px' });
+    }
+    Array.prototype.forEach.call(vs, function (v) {
+      if (v.__bro || v.hasAttribute('autoplay')) return;
+      v.__bro = 1; v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.playsInline = true;
+      if (vio) vio.observe(v); else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
+  }
+  /* 放在「你是哪一種人？」選身分區塊的正上方；找不到就放課程簡介最上面 */
+  function firstBlock(host) {
+    var aud = host.querySelector('div[style*="outline-offset: 26px"],div[style*="outline-offset:26px"]');
+    if (aud) { var p = aud; while (p.parentElement && p.parentElement !== host) p = p.parentElement; if (p.parentElement === host) return p; }
+    for (var i = 0; i < host.children.length; i++) { if (host.children[i].tagName !== 'STYLE') return host.children[i]; }
+    return null;
+  }
+  function setup() {
+    if (!window.BRO_TEST && !ORDER && !/\/courses\/aibusiness/.test(location.pathname)) return;
+    var host = document.querySelector('#section-description .ck-content');
+    if (!host) return;
+    lazyVideos(host);
+    if (openFn) { ensureEntry(host); return; }
+
+    if (!document.getElementById('bro-font')) {
+      var lk = document.createElement('link'); lk.id = 'bro-font'; lk.rel = 'stylesheet';
+      lk.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap';
+      document.head.appendChild(lk);
+    }
+    var st = document.createElement('style'); st.id = 'bro-css'; st.textContent = CSS; document.head.appendChild(st);
+
+    var M = document.createElement('div');
+    M.id = 'bro-modal'; M.setAttribute('role', 'dialog'); M.setAttribute('aria-modal', 'true');
+    M.innerHTML = HTML; document.body.appendChild(M);
+
+    var $ = function (id) { return document.getElementById('bro-' + id); };
+    var all = function (sel) { return Array.prototype.slice.call(M.querySelectorAll(sel)); };
+    var cur = null, done = {}, order = [], open = null, t = null, bodyOv = '', punched = false, picks = {};
+    function goTo(el, off) { M.scrollTo({ top: el.getBoundingClientRect().top - M.getBoundingClientRect().top + M.scrollTop - (off || 10), behavior: 'smooth' }); }
+    function showSec(id) { var s = $(id); if (s.classList.contains('bro-hide')) { s.classList.remove('bro-hide'); s.classList.remove('bro-in'); void s.offsetWidth; s.classList.add('bro-in'); } return s; }
+    function hideSec(id) { $(id).classList.add('bro-hide'); }
+    function setClock(v) { $('clockS').textContent = v; var s = $('status'); s.classList.remove('bro-bump'); void s.offsetWidth; s.classList.add('bro-bump'); }
+    function nm() { var v = ($('name').value || '').replace(/[<>&"]/g, '').trim(); return v ? v + ' 老闆' : '老闆'; }
+
+    /* 公司類型按鈕 */
+    var th = '';
+    for (var k in AUD) th += '<button class="bro-type" data-aud="' + k + '"><span class="bro-ti">' + AUD[k].icon + '</span><span><b>' + AUD[k].label + '</b><small>' + AUD[k].desc + '</small></span><span class="bro-go">›</span></button>';
+    $('types').innerHTML = th;
+
+    function renderLabels() {
+      var h = '';
+      for (var k in POS) {
+        var a = cur && AUD[cur].team.indexOf(k) > -1;
+        h += '<button class="bro-lb ' + (cur ? (a ? 'bro-on' : 'bro-off') : '') + (done[k] ? ' bro-done' : '') + '" data-e="' + k + '" style="left:' + POS[k][0] + '%;top:' + POS[k][1] + '%"' + (a ? '' : ' tabindex="-1"') + '><i class="bro-d"></i>' + ROLE[k] + '<small>' + k + '</small></button>';
+      }
+      $('labels').innerHTML = h;
+      all('.bro-lb.bro-on').forEach(function (b) { b.onclick = function () { openPanel(b.getAttribute('data-e')); }; });
+    }
+    function renderTeam() {
+      var A = AUD[cur], h = '';
+      A.team.forEach(function (k) { h += '<button class="bro-mem' + (done[k] ? ' bro-done' : '') + '" data-e="' + k + '"><b>' + k[0] + '</b><div><div class="bro-n">' + k + '</div><div class="bro-r">' + ROLE[k] + '</div></div><span class="bro-s">' + (done[k] ? '已收' : '交件') + '</span></button>'; });
+      $('team').innerHTML = h;
+      all('.bro-mem').forEach(function (b) { b.onclick = function () { openPanel(b.getAttribute('data-e')); goTo($('office'), 60); }; });
+      $('cnt').textContent = order.length + '／4';
+      $('hint').style.display = order.length ? 'none' : 'block';
+    }
+    function choose(a) {
+      cur = a; done = {}; order = []; picks = {}; closePanel();
+      all('.bro-type').forEach(function (b) { b.classList.toggle('bro-on', b.getAttribute('data-aud') === a); });
+      setClock('09:00');
+      clearNight(); hideSec('s3'); hideSec('s4'); hideSec('s5'); hideSec('s6'); $('again').classList.add('bro-hide');
+      renderLabels(); renderTeam();
+      var h = '';
+      AUD[a].decide.forEach(function (d, i) { h += '<div class="bro-row"><b>' + d[0] + '</b>' + d[1] + '<span class="bro-yn"><button class="bro-ok" data-i="' + i + '" aria-label="同意">✓</button><button class="bro-no" data-i="' + i + '" aria-label="先不要">✕</button></span></div>'; });
+      $('rvList').innerHTML = h;
+      all('.bro-yn button').forEach(function (b) {
+        b.onclick = function () {
+          Array.prototype.forEach.call(b.parentNode.children, function (c) { c.classList.remove('bro-sel'); });
+          b.classList.add('bro-sel');
+          picks[b.getAttribute('data-i')] = b.classList.contains('bro-ok');
+          if (Object.keys(picks).length === 2) setTimeout(clockOut, 600);
+        };
+      });
+      setTimeout(function () { showSec('s2'); goTo($('s2'), 56); }, 250);
+    }
+    function openPanel(k) {
+      open = k; var A = AUD[cur];
+      $('pAv').textContent = k[0]; $('pRole').textContent = ROLE[k]; $('pName').textContent = k;
+      $('pTime').textContent = '今天 ' + (done[k] ? TIMES[order.indexOf(k)] : (TIMES[order.length] || '16:40'));
+      var w = WITH[cur] && WITH[cur][k]; $('pWith').textContent = w ? '🤝 接手 ' + w + ' 的工作' : ''; $('pWith').style.display = w ? '' : 'none';
+      $('pMsg').innerHTML = '<span class="bro-typing"><i></i><i></i><i></i></span>';
+      $('dim').classList.add('bro-show'); $('panel').classList.add('bro-show');
+      clearTimeout(t); t = setTimeout(function () { $('pMsg').innerHTML = (nm() === '老闆' ? '老闆，' : nm() + '，') + A.msg[k]; }, 650);
+    }
+    function closePanel(mark) {
+      if (open && mark && !done[open]) {
+        done[open] = true; order.push(open); setClock(TIMES[order.length - 1]); renderLabels(); renderTeam();
+        if (order.length === 4) setTimeout(function () { setClock('17:30'); showSec('s3'); goTo($('s3'), 56); }, 450);
+      }
+      open = null; $('dim').classList.remove('bro-show'); $('panel').classList.remove('bro-show');
+    }
+    function clockOut() {
+      setClock('18:00');
+      showSec('s4');
+      setTimeout(function () { goTo($('s4'), 56); }, 150);
+      nightT.push(setTimeout(runNight, 2600));
+    }
+    /* 夜班接力動畫 */
+    var nightT = [], nightN = 0;
+    function clearNight() { nightT.forEach(clearTimeout); nightT = []; }
+    function renderNight() {
+      var h = '';
+      AUD[cur].team.forEach(function (k) {
+        h += '<i class="bro-lamp" style="left:' + (POS[k][0] + 12) + '%;top:' + POS[k][1] + '%"></i>' +
+          '<span class="bro-lb bro-on" data-n="' + k + '" style="left:' + POS[k][0] + '%;top:' + POS[k][1] + '%"><i class="bro-d"></i>' + ROLE[k] + '<small>' + k + '</small></span>';
+      });
+      h += '<span class="bro-box" data-n="BOX" style="left:50%;top:80%">📥 你的交件箱</span><span class="bro-doc" id="bro-doc" style="opacity:0">📄</span>';
+      $('nLabels').innerHTML = h; $('nSvg').innerHTML = ''; $('relay').innerHTML = ''; $('nClock').textContent = '18:00'; nightN = 0;
+    }
+    function cen(k) {
+      var o = $('nOffice').getBoundingClientRect(), e = $('nLabels').querySelector('[data-n="' + k + '"]').getBoundingClientRect();
+      return [e.left + e.width / 2 - o.left, e.top + e.height / 2 - o.top, o.width, o.height];
+    }
+    function relayRow(s) { $('relay').insertAdjacentHTML('beforeend', '<div class="bro-rl"><time>' + s[0] + '</time><div><b>' + s[1] + '</b> ' + s[3] + '</div></div>'); }
+    function step(i) {
+      var s = NIGHT[cur][i], a = cen(s[1]), b = cen(s[2]);
+      setClock(s[0]); $('nClock').textContent = s[0];
+      all('#bro-nLabels .bro-act').forEach(function (e) { e.classList.remove('bro-act'); });
+      $('nLabels').querySelector('[data-n="' + s[1] + '"]').classList.add('bro-act');
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      $('nSvg').setAttribute('viewBox', '0 0 ' + a[2].toFixed(1) + ' ' + a[3].toFixed(1));
+      p.setAttribute('d', 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1)); p.setAttribute('pathLength', '100');
+      $('nSvg').appendChild(p);
+      var d = $('doc'), pc = function (q, i) { return q[i] / q[i + 2] * 100 + '%'; };
+      d.style.transition = 'none'; d.style.left = pc(a, 0); d.style.top = pc(a, 1); d.style.opacity = '1'; void d.offsetWidth; d.style.transition = '';
+      nightT.push(setTimeout(function () { p.style.strokeDashoffset = '0'; d.style.left = pc(b, 0); d.style.top = pc(b, 1); }, 60));
+      nightT.push(setTimeout(function () { var t2 = $('nLabels').querySelector('[data-n="' + s[2] + '"]'); if (s[2] === 'BOX') d.style.opacity = '0'; if (t2 && s[2] !== 'BOX') { all('#bro-nLabels .bro-act').forEach(function (e) { e.classList.remove('bro-act'); }); t2.classList.add('bro-act'); } }, 1150));
+      relayRow(s); nightN = i + 1;
+    }
+    function runNight() {
+      clearNight(); renderNight(); showSec('s5');
+      goTo($('s5'), 56);
+      for (var i = 0; i < 4; i++) nightT.push(setTimeout(step.bind(null, i), 1100 + i * 2400));
+      nightT.push(setTimeout(morning, 1100 + 4 * 2400 + 500));
+    }
+    function morning() {
+      clearNight();
+      if ($('s5').classList.contains('bro-hide')) { renderNight(); showSec('s5'); }
+      for (var i = nightN; i < 4; i++) relayRow(NIGHT[cur][i]);
+      nightN = 4; $('nClock').textContent = '08:59'; $('doc').style.opacity = '0';
+      setClock('08:59');
+      showSec('s6'); $('again').classList.remove('bro-hide');
+      drawCert();
+      setTimeout(function () { goTo($('s6'), 56); }, 150);
+    }
+    /* 下班證明：畫成圖片，手機可以長按存 */
+    var certURL = '';
+    function drawCert() {
+      var A = AUD[cur], W = 1080, H = 1680, c = document.createElement('canvas'); c.width = W; c.height = H;
+      var x = c.getContext('2d'), F = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+      function paint(img) {
+        x.fillStyle = '#F4F2ED'; x.fillRect(0, 0, W, H);
+        if (img) { x.save(); x.beginPath(); x.rect(0, 0, W, 270); x.clip(); x.drawImage(img, 0, -150, W, W * 1000 / 1080); x.restore();
+          var g = x.createLinearGradient(0, 160, 0, 270); g.addColorStop(0, 'rgba(244,242,237,0)'); g.addColorStop(1, '#F4F2ED'); x.fillStyle = g; x.fillRect(0, 160, W, 110); }
+        x.fillStyle = '#1a1a1a'; for (var i = 0; i < W; i += 72) { x.fillStyle = (i / 72) % 2 ? '#1a1a1a' : '#FFD52E'; x.fillRect(i, 0, 36, 16); x.fillRect(i + 36, 0, 36, 16); }
+        x.textAlign = 'center'; x.fillStyle = '#8a8780'; x.font = '700 30px ' + F; x.fillText('AI 員工辦公室', W / 2, 325);
+        x.fillStyle = '#1a1a1a'; x.font = '900 76px ' + F; x.fillText('AI 老闆第一天', W / 2, 415);
+        x.fillStyle = '#FFD52E'; x.fillRect(W / 2 - 170, 468, 340, 30);
+        x.fillStyle = '#1a1a1a'; x.font = '900 76px ' + F; x.fillText('下班證明', W / 2, 498);
+        var d = new Date(), ds = d.getFullYear() + ' / ' + (d.getMonth() + 1) + ' / ' + d.getDate();
+        x.textAlign = 'left'; x.font = '500 30px ' + F; x.fillStyle = '#6b6862';
+        var L = 120, R = W - 120, y = 585;
+        [['老闆', nm()], ['公司類型', A.label], ['日期', ds + '　09:00 – 18:00']].forEach(function (r) {
+          x.fillStyle = '#8a8780'; x.font = '500 30px ' + F; x.fillText(r[0], L, y);
+          x.fillStyle = '#1a1a1a'; x.font = '900 34px ' + F; x.fillText(r[1], L + 170, y); y += 54;
+        });
+        y += 6; x.strokeStyle = '#dcd9d2'; x.lineWidth = 2; x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke(); y += 56;
+        x.fillStyle = '#1a1a1a'; x.font = '900 32px ' + F; x.fillText('今天收到的交件', L, y); y += 52;
+        order.forEach(function (k, i) {
+          x.fillStyle = '#FFD52E'; x.beginPath(); x.arc(L + 18, y - 11, 18, 0, 7); x.fill();
+          x.fillStyle = '#1a1a1a'; x.font = '900 22px ' + F; x.textAlign = 'center'; x.fillText('✓', L + 18, y - 3); x.textAlign = 'left';
+          x.font = '700 30px ' + F; x.fillText(k + '　' + ROLE[k], L + 52, y);
+          x.fillStyle = '#8a8780'; x.font = '500 26px ' + F; x.textAlign = 'right'; x.fillText(TIMES[i], R, y); x.textAlign = 'left'; y += 50;
+        });
+        y += 22; x.fillStyle = '#1a1a1a'; x.font = '900 32px ' + F; x.fillText('你做的決定', L, y); y += 52;
+        A.decide.forEach(function (dd, i) {
+          var ok = picks[i];
+          x.fillStyle = ok ? '#7bc47f' : '#e0453a'; x.beginPath(); x.arc(L + 18, y - 11, 18, 0, 7); x.fill();
+          x.fillStyle = '#fff'; x.font = '900 22px ' + F; x.textAlign = 'center'; x.fillText(ok ? '✓' : '✕', L + 18, y - 3); x.textAlign = 'left';
+          x.fillStyle = '#1a1a1a'; x.font = '700 30px ' + F; x.fillText(dd[1], L + 52, y);
+          x.fillStyle = '#8a8780'; x.font = '500 26px ' + F; x.textAlign = 'right'; x.fillText(ok ? '同意' : '先不要', R, y); x.textAlign = 'left'; y += 50;
+        });
+        y += 22; x.fillStyle = '#1a1a1a'; x.font = '900 32px ' + F; x.fillText('下班後還在做的事', L, y); y += 52;
+        NIGHT[cur].forEach(function (s) {
+          x.fillStyle = '#1a2036'; x.beginPath(); x.arc(L + 18, y - 11, 18, 0, 7); x.fill();
+          x.fillStyle = '#FFD52E'; x.font = '900 20px ' + F; x.textAlign = 'center'; x.fillText('☾', L + 18, y - 3); x.textAlign = 'left';
+          x.fillStyle = '#1a1a1a'; x.font = '700 30px ' + F; x.fillText(s[1] + ' → ' + (s[2] === 'BOX' ? '交件箱' : s[2]) + '　' + s[4], L + 52, y);
+          x.fillStyle = '#8a8780'; x.font = '500 26px ' + F; x.textAlign = 'right'; x.fillText(s[0], R, y); x.textAlign = 'left'; y += 50;
+        });
+        /* 印章 */
+        x.save(); x.translate(W - 205, 640); x.rotate(-0.22); x.strokeStyle = '#e0453a'; x.lineWidth = 8;
+        x.beginPath(); x.arc(0, 0, 96, 0, 7); x.stroke(); x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 82, 0, 7); x.stroke();
+        x.fillStyle = '#e0453a'; x.textAlign = 'center'; x.font = '900 38px ' + F; x.fillText('準時', 0, -6); x.fillText('下班', 0, 40); x.restore();
+        x.strokeStyle = '#dcd9d2'; x.lineWidth = 2; x.beginPath(); x.moveTo(L, H - 150); x.lineTo(R, H - 150); x.stroke();
+        x.textAlign = 'left'; x.fillStyle = '#8a8780'; x.font = '500 24px ' + F; x.fillText('平凡人創業學院・AI 反擊計畫', L, H - 100);
+        x.fillStyle = '#1a1a1a'; x.font = '700 26px ' + F; x.fillText(ORDER ? 'AI 反擊計畫正課・10 位 AI 員工帶回家' : '免費線上說明會 12/10、12/17 晚上 8:00', L, H - 58);
+        try { certURL = c.toDataURL('image/png'); $('cert').src = certURL; } catch (e) { certURL = ''; }
+      }
+      var go = function () {
+        var im = new Image(); im.crossOrigin = 'anonymous';
+        im.onload = function () { paint(im); }; im.onerror = function () { paint(null); };
+        im.src = IMG + 'o_office.jpg';
+      };
+      if (document.fonts && document.fonts.load) {
+        Promise.all([document.fonts.load('900 40px "Noto Sans TC"'), document.fonts.load('700 30px "Noto Sans TC"'), document.fonts.load('500 30px "Noto Sans TC"')]).then(go, go);
+      } else go();
+    }
+
+    function punch() {
+      if (punched) { showSec('s1'); goTo($('s1'), 56); return; }
+      punched = true;
+      $('clock').textContent = '09:00'; $('clockL').textContent = '打卡成功';
+      $('stamp').classList.add('bro-show'); $('o0').classList.remove('bro-dark');
+      $('status').classList.add('bro-show'); setClock('09:00');
+      $('punch').innerHTML = '已打卡，往下看<i>↓</i>';
+      setTimeout(function () { showSec('s1'); goTo($('s1'), 56); }, 1000);
+    }
+    function show() { bodyOv = document.body.style.overflow; document.body.style.overflow = 'hidden'; M.classList.add('bro-show'); M.scrollTop = 0; }
+    function shut() { closePanel(); M.classList.remove('bro-show'); document.body.style.overflow = bodyOv; }
+    function buyBtn() {
+      return Array.prototype.slice.call(document.querySelectorAll('button')).filter(function (b) { return /立即購買/.test(b.innerText) && b.getBoundingClientRect().width > 0 && !M.contains(b); })[0];
+    }
+    function buy() { shut(); var b = buyBtn(); if (b) b.click(); }
+    function enroll(s) {
+      /* 關掉彈窗，按頁面上原本那場的「免費報名」 */
+      shut();
+      var btns = Array.prototype.slice.call(document.querySelectorAll('button')).filter(function (b) { return /NT\$0/.test(b.innerText) && b.getBoundingClientRect().width > 0; });
+      for (var i = 0; i < btns.length; i++) {
+        var p = btns[i];
+        for (var j = 0; j < 6 && p; j++) { p = p.parentElement; if (p && /12\/(10|17)/.test(p.innerText)) break; }
+        if (p && p.innerText.indexOf(s) > -1) { btns[i].click(); return; }
+      }
+      if (btns[0]) btns[0].click();
+    }
+    function again() {
+      cur = null; done = {}; order = []; picks = {};
+      clearNight(); hideSec('s2'); hideSec('s3'); hideSec('s4'); hideSec('s5'); hideSec('s6'); $('again').classList.add('bro-hide');
+      all('.bro-type').forEach(function (b) { b.classList.remove('bro-on'); });
+      setClock('09:00'); $('cnt').textContent = '0／4';
+      showSec('s1'); goTo($('s1'), 56);
+    }
+    $('punch').onclick = punch;
+    all('.bro-type').forEach(function (b) { b.onclick = function () { choose(b.getAttribute('data-aud')); }; });
+    $('name').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } };
+    $('pOk').onclick = function () { closePanel(true); };
+    $('pLater').onclick = function () { closePanel(true); };
+    $('pX').onclick = function () { closePanel(false); };
+    $('dim').onclick = function () { closePanel(false); };
+    all('.bro-sess button').forEach(function (b) { b.onclick = function () { enroll(b.getAttribute('data-s')); }; });
+    if (ORDER) {
+      $('buy').onclick = buy;
+      var pb = buyBtn(), pm = pb && pb.innerText.match(/NT\$\s?[\d,]+/);
+      if (pm) $('price').textContent = '　' + pm[0].replace(/\s/g, '');
+    }
+    $('skip0').onclick = $('skip2').onclick = function () { goTo($('cta'), 56); };
+    $('again').onclick = again;
+    $('nSkip').onclick = morning;
+    $('dl').onclick = function () {
+      if (!certURL) return;
+      var a = document.createElement('a'); a.href = certURL; a.download = 'AI老闆下班證明.png'; document.body.appendChild(a); a.click(); a.remove();
+    };
+    $('back').onclick = shut;
+    $('closeBtn').onclick = shut;
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && M.classList.contains('bro-show')) shut(); });
+    renderLabels();
+    openFn = show;
+    ensureEntry(host);
+    /* JS 還沒跑完就先點了入口卡的人：網址會是 #bro-office，這時直接打開 */
+    function fromHash() { if (location.hash === '#bro-office') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} show(); } }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+  setup();
+  var n = 0, iv = setInterval(function () { setup(); if (++n > 40) clearInterval(iv); }, 500);
+})();
+</script>
