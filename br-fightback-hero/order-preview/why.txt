@@ -66,9 +66,9 @@ var css = [
 '#section-description #bro-why *{box-sizing:border-box;margin:0;padding:0}',
 '#section-description #bro-why p,#section-description #bro-why li,#section-description #bro-why span,#section-description #bro-why b{color:inherit;font-family:inherit}',
 '#section-description #bro-why .top{position:relative;padding-right:96px;margin-bottom:18px}',
-'#section-description #bro-why .top img{position:absolute;right:-6px;top:-8px;width:104px;height:auto}',
+'#section-description #bro-why .top img{position:absolute;right:-6px;top:-12px;width:84px;height:auto}',
 '#section-description #bro-why .k{display:inline-block;background:#1a1a1a;color:#FFE13C;font-weight:900;font-size:12px;letter-spacing:.06em;border-radius:6px;padding:3px 9px;margin-bottom:10px}',
-'#section-description #bro-why .h{color:#1a1a1a!important;font-family:"Dela Gothic One","Noto Sans TC",sans-serif!important;font-weight:400!important;transform:skewX(-14deg);transform-origin:left bottom;font-weight:900;font-size:min(7.6vw,30px);line-height:1.35}',
+'#section-description #bro-why .h{color:#1a1a1a!important;font-family:"Dela Gothic One","Noto Sans TC",sans-serif!important;font-weight:400!important;transform:skewX(-14deg);transform-origin:left bottom;font-weight:900;font-size:min(8.3vw,38px);line-height:1.35;white-space:nowrap;margin-right:-96px;margin-top:30px}',
 '#section-description #bro-why .h em{color:#1a1a1a!important;font-style:normal;background:linear-gradient(transparent 55%,#FFE13C 55%);padding:0 2px}',
 '#section-description #bro-why .s{color:#666!important;font-size:14px;margin-top:8px;line-height:1.6}',
 '#section-description #bro-why .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}',
@@ -135,7 +135,7 @@ function mount(){
   var host=[].slice.call(document.querySelectorAll('#section-description [style*="outline-offset"]')).filter(function(e){ return /outline-offset:\s*35px/.test(e.getAttribute('style')); })[0];
   if(!host) return false;
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
-  ROOT=el('<div id="bro-why"><div class="top"><img src="'+IMG+'robot.png" alt=""><p class="k">選你的身分</p><p class="h">這門課，<br><em>適合你嗎？</em></p><p class="s">點你的身分，看 AI 員工會幫你做什麼。</p></div><div class="tabs">'+
+  ROOT=el('<div id="bro-why"><div class="top"><img src="'+IMG+'robot.png" alt=""><p class="k">選你的身分</p><p class="h">這門課，<em>適合你嗎？</em></p><p class="s">點你的身分，看 AI 員工會幫你做什麼。</p></div><div class="tabs">'+
     ORDER.map(function(k){ return '<button type="button" class="tab" data-id="'+k+'"><span class="av"><img src="'+IMG+AV[k]+'" alt=""></span>'+LB[k]+'</button>'; }).join('')+'</div><div class="body"></div></div>');
   host.parentNode.replaceChild(ROOT, host);
   ROOT.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ render(t.getAttribute('data-id')); }; });
