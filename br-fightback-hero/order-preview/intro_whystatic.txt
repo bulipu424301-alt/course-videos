@@ -1,0 +1,482 @@
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap");
+div[style*="1080px"]{width:100%!important;max-width:1080px!important;margin-left:auto!important;margin-right:auto!important;line-height:0!important;}
+div[style*="1080px"] a{display:block!important;}
+div[style*="1080px"] figure{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;}
+div[style*="1080px"] img{display:block!important;width:100%!important;max-width:100%!important;min-width:100%!important;height:auto!important;margin:0!important;}
+div[style*="absolute"] > video{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;}
+/* 報名按鈕掃光 */
+@keyframes brShine{0%{transform:translateX(-150%) skewX(-20deg)}55%,100%{transform:translateX(450%) skewX(-20deg)}}
+div[style*="z-index: 4"]{pointer-events:none!important;}
+div[style*="z-index: 7"],div[style*="z-index: 8"]{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0))!important;animation:brShine 3.2s ease-in-out .8s infinite!important;}
+div[style*="z-index: 8"]{animation-delay:.3s!important;}
+/* 每張圖滑進畫面時往上淡入 */
+@keyframes brRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+div[style*="1080px"]{animation:brRise linear both!important;animation-timeline:view()!important;animation-range:entry 0% entry 30%!important;}
+}
+@media (prefers-reduced-motion: reduce){div[style*="z-index: 7"],div[style*="z-index: 8"],div[style*="1080px"]{animation:none!important;}}
+/* 去看 BR 的 IG 點擊感 */
+@keyframes brPulse{0%{box-shadow:0 0 0 0 rgba(255,228,59,.9)}70%{box-shadow:0 0 0 14px rgba(255,228,59,0)}100%{box-shadow:0 0 0 0 rgba(255,228,59,0)}}
+@keyframes brTap{0%,100%{transform:translate(0,0) scale(1)}45%{transform:translate(-6px,-8px) scale(1.05)}60%{transform:translate(-2px,-2px) scale(.88)}}
+div[style*="z-index: 5"],div[style*="z-index: 6"]{pointer-events:none!important;}
+div[style*="z-index: 6"]{animation:brPulse 1.6s ease-out infinite!important;}
+div[style*="z-index: 5"]{font-size:min(8vw,56px)!important;line-height:1!important;animation:brTap 1.6s ease-in-out infinite!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));}
+@media (prefers-reduced-motion: reduce){div[style*="z-index: 5"],div[style*="z-index: 6"]{animation:none!important;}}
+/* ===== 第 2 張「AI 一人公司創業項目」動態 ===== */
+div[style*="z-index: 11"],div[style*="z-index: 12"],div[style*="z-index: 13"],div[style*="z-index: 14"],div[style*="z-index: 15"],div[style*="z-index: 16"],div[style*="z-index: 18"]{pointer-events:none!important;will-change:transform;}
+@keyframes br2Twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.72) rotate(45deg);opacity:.55}}
+@keyframes br2Spin{to{transform:rotate(360deg)}}
+@keyframes br2Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+@keyframes br2Bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3%) rotate(-1.5deg)}}
+@keyframes br2Hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-2%)}}
+@keyframes br2Ring{0%{opacity:0}6%{opacity:1}18%{opacity:0}100%{opacity:0}}
+div[style*="z-index: 11"]{animation:br2Twinkle 2.4s ease-in-out infinite!important;}
+div[style*="z-index: 12"]{animation:br2Spin 9s linear infinite!important;}
+div[style*="z-index: 13"]{animation:br2Float 2.6s ease-in-out infinite!important;}
+div[style*="z-index: 14"]{transform-origin:50% 100%;animation:br2Bob 3.4s ease-in-out infinite!important;}
+div[style*="z-index: 15"]{animation:br2Hover 4s ease-in-out infinite!important;}
+div[style*="z-index: 16"]{transform-origin:40% 100%;animation:br2Bob 3s ease-in-out .6s infinite!important;}
+div[style*="z-index: 18"] > div{position:absolute!important;border:2px solid #FFE13C!important;box-shadow:0 0 14px rgba(255,225,60,.55),inset 0 0 10px rgba(255,225,60,.25)!important;opacity:0;animation:br2Ring 6s ease-in-out infinite!important;}
+div[style*="z-index: 18"] > div:nth-child(2){animation-delay:1s!important;}
+div[style*="z-index: 18"] > div:nth-child(3){animation-delay:2s!important;}
+div[style*="z-index: 18"] > div:nth-child(4){animation-delay:3s!important;}
+div[style*="z-index: 18"] > div:nth-child(5){animation-delay:4s!important;}
+div[style*="z-index: 18"] > div:nth-child(6){animation-delay:5s!important;}
+@media (prefers-reduced-motion: reduce){div[style*="z-index: 11"],div[style*="z-index: 12"],div[style*="z-index: 13"],div[style*="z-index: 14"],div[style*="z-index: 15"],div[style*="z-index: 16"],div[style*="z-index: 18"] > div{animation:none!important;}}
+/* ===== 全頁動態 v2（第 1、4、5、6、7、8 張）===== */
+div[style*="z-index: 21"],div[style*="z-index: 22"],div[style*="z-index: 23"],div[style*="z-index: 24"],div[style*="z-index: 25"],div[style*="z-index: 26"],div[style*="z-index: 27"],div[style*="z-index: 28"],div[style*="z-index: 29"],div[style*="z-index: 31"],div[style*="z-index: 32"],div[style*="z-index: 33"],div[style*="z-index: 36"]{pointer-events:none!important;}
+@keyframes br3Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5%)}}
+@keyframes br3Bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3%) rotate(-2deg)}}
+@keyframes br3Twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.7) rotate(45deg);opacity:.5}}
+@keyframes br3Wiggle{0%,60%,100%{transform:rotate(0)}12%{transform:rotate(-14deg)}24%{transform:rotate(11deg)}36%{transform:rotate(-7deg)}48%{transform:rotate(3deg)}}
+@keyframes br3Dizzy{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(14deg) scale(1.08)}}
+@keyframes br3Drip{0%{transform:translateY(-10%);opacity:0}20%{opacity:1}70%{transform:translateY(16%);opacity:1}100%{transform:translateY(26%);opacity:0}}
+@keyframes br3Ring{0%{box-shadow:0 0 0 0 rgba(255,214,0,.85)}70%{box-shadow:0 0 0 16px rgba(255,214,0,0)}100%{box-shadow:0 0 0 0 rgba(255,214,0,0)}}
+@keyframes br3Pop{0%,62%,100%{transform:scale(1) rotate(0)}70%{transform:scale(1.09) rotate(-1.5deg)}78%{transform:scale(.97) rotate(.5deg)}86%{transform:scale(1.02)}}
+@keyframes br3Swing{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-7deg) translateY(-4%)}}
+@keyframes br3Glow{0%,100%{opacity:0}50%{opacity:.8}}
+@keyframes br3Hop{0%,40%,100%{transform:translateY(0)}48%{transform:translateY(-14%)}56%{transform:translateY(0)}61%{transform:translateY(-4%)}66%{transform:translateY(0)}}
+div[style*="z-index: 21"]{animation:br3Float 3.2s ease-in-out infinite!important;}
+div[style*="z-index: 22"]{animation:br3Float 3.8s ease-in-out 1.1s infinite!important;}
+div[style*="z-index: 23"]{transform-origin:50% 100%;animation:br3Bob 3s ease-in-out infinite!important;}
+div[style*="z-index: 24"]{animation:br3Twinkle 2.4s ease-in-out infinite!important;}
+div[style*="z-index: 25"]{animation:br3Twinkle 2.4s ease-in-out 1.2s infinite!important;}
+div[style*="z-index: 26"]{transform-origin:50% 90%;animation:br3Wiggle 2.4s ease-in-out infinite!important;}
+div[style*="z-index: 27"]{animation:br3Dizzy 1.6s ease-in-out infinite!important;}
+div[style*="z-index: 28"]{animation:br3Drip 1.8s ease-in infinite!important;}
+div[style*="z-index: 29"]{animation:br3Ring 2s ease-out infinite!important;}
+div[style*="z-index: 31"]{transform-origin:50% 50%;animation:br3Pop 3.2s ease-in-out infinite!important;}
+div[style*="z-index: 32"]{transform-origin:50% 100%;animation:br3Swing 2.8s ease-in-out infinite!important;}
+div[style*="z-index: 33"]{mix-blend-mode:screen;animation:br3Glow 4.5s ease-in-out infinite!important;}
+div[style*="z-index: 36"] > div{animation:br3Hop 5s ease-in-out infinite!important;}
+div[style*="z-index: 36"] > div:nth-child(2){animation-delay:.25s!important;}
+div[style*="z-index: 36"] > div:nth-child(3){animation-delay:.5s!important;}
+div[style*="z-index: 36"] > div:nth-child(4){animation-delay:.75s!important;}
+div[style*="z-index: 36"] > div:nth-child(5){animation-delay:1s!important;}
+div[style*="z-index: 36"] > div:nth-child(6){animation-delay:1.25s!important;}
+div[style*="z-index: 36"] > div:nth-child(7){animation-delay:1.5s!important;}
+div[style*="z-index: 36"] > div:nth-child(8){animation-delay:1.75s!important;}
+div[style*="z-index: 36"] > div:nth-child(9){animation-delay:2s!important;}
+div[style*="z-index: 36"] > div:nth-child(10){animation-delay:2.25s!important;}
+@media (prefers-reduced-motion: reduce){div[style*="z-index: 21"],div[style*="z-index: 22"],div[style*="z-index: 23"],div[style*="z-index: 24"],div[style*="z-index: 25"],div[style*="z-index: 26"],div[style*="z-index: 27"],div[style*="z-index: 28"],div[style*="z-index: 29"],div[style*="z-index: 31"],div[style*="z-index: 32"],div[style*="z-index: 33"],div[style*="z-index: 36"] > div{animation:none!important;}div[style*="z-index: 33"]{opacity:0!important;}}
+/* ===== 「學會之後，你的技能賣多少」價目表輪流亮起 ===== */
+div[style*="z-index: 93"]{pointer-events:none!important;}
+@keyframes br4Seq{0%,100%{opacity:0}5%,13%{opacity:1}22%{opacity:0}}
+div[style*="z-index: 93"] > div{position:absolute!important;opacity:0;border:3px solid #FFE13C!important;box-shadow:0 0 16px rgba(255,225,60,.75),inset 0 0 12px rgba(255,225,60,.35)!important;animation:br4Seq 6s ease-in-out infinite!important;}
+div[style*="z-index: 93"] > div:nth-child(2){animation-delay:1s!important;}
+div[style*="z-index: 93"] > div:nth-child(3){animation-delay:2s!important;}
+div[style*="z-index: 93"] > div:nth-child(4){animation-delay:3s!important;}
+div[style*="z-index: 93"] > div:nth-child(5){animation-delay:4s!important;}
+div[style*="z-index: 93"] > div:nth-child(6){animation-delay:5s!important;}
+@media (prefers-reduced-motion: reduce){div[style*="z-index: 93"] > div{animation:none!important;}}
+/* ===== 上班族 6 件事（影片卡片） ===== */
+div[style*="720px"] p{margin:0!important;padding:0!important;line-height:inherit!important;font-size:inherit!important;}
+div[style*="720px"] strong,div[style*="720px"] b{font-weight:inherit!important;}
+div[style*="56.25%"] > video{position:absolute!important;top:0!important;left:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;}
+/* ===== 「這堂課教你什麼」6 步驟動態 ===== */
+div[style*="z-index: 44"] > div{position:absolute!important;opacity:0;box-shadow:0 0 0 4px #FFD52E,0 0 22px rgba(255,213,46,.85)!important;}
+div[style*="z-index: 45"] > div{position:absolute!important;background:#FFD52E!important;border-radius:999px;transform-origin:50% 0;transform:scaleY(0);}
+div[style*="z-index: 46"] > div{position:absolute!important;border-radius:50%;}
+@keyframes br5Card1{0%{opacity:0}2.14%,12.14%{opacity:1}14.29%,100%{opacity:0}}
+div[style*="z-index: 44"] > div:nth-child(1){animation:br5Card1 7.0s linear infinite!important;}
+@keyframes br5Card2{0%,14.27%{opacity:0}16.43%,26.43%{opacity:1}28.57%,100%{opacity:0}}
+div[style*="z-index: 44"] > div:nth-child(2){animation:br5Card2 7.0s linear infinite!important;}
+@keyframes br5Card3{0%,28.56%{opacity:0}30.71%,40.71%{opacity:1}42.86%,100%{opacity:0}}
+div[style*="z-index: 44"] > div:nth-child(3){animation:br5Card3 7.0s linear infinite!important;}
+@keyframes br5Card4{0%,42.84%{opacity:0}45.00%,55.00%{opacity:1}57.14%,100%{opacity:0}}
+div[style*="z-index: 44"] > div:nth-child(4){animation:br5Card4 7.0s linear infinite!important;}
+@keyframes br5Card5{0%,57.13%{opacity:0}59.29%,69.29%{opacity:1}71.43%,100%{opacity:0}}
+div[style*="z-index: 44"] > div:nth-child(5){animation:br5Card5 7.0s linear infinite!important;}
+@keyframes br5Card6{0%,71.41%{opacity:0}73.57%,83.57%{opacity:1}85.71%,100%{opacity:0}}
+div[style*="z-index: 44"] > div:nth-child(6){animation:br5Card6 7.0s linear infinite!important;}
+@keyframes br5Line1{0%,8.57%{transform:scaleY(0);opacity:1}14.29%,92.86%{transform:scaleY(1);opacity:1}98.57%{transform:scaleY(1);opacity:0}100%{transform:scaleY(0);opacity:0}}
+div[style*="z-index: 45"] > div:nth-child(1){animation:br5Line1 7.0s linear infinite!important;}
+@keyframes br5Line2{0%,22.86%{transform:scaleY(0);opacity:1}28.57%,92.86%{transform:scaleY(1);opacity:1}98.57%{transform:scaleY(1);opacity:0}100%{transform:scaleY(0);opacity:0}}
+div[style*="z-index: 45"] > div:nth-child(2){animation:br5Line2 7.0s linear infinite!important;}
+@keyframes br5Line3{0%,37.14%{transform:scaleY(0);opacity:1}42.86%,92.86%{transform:scaleY(1);opacity:1}98.57%{transform:scaleY(1);opacity:0}100%{transform:scaleY(0);opacity:0}}
+div[style*="z-index: 45"] > div:nth-child(3){animation:br5Line3 7.0s linear infinite!important;}
+@keyframes br5Line4{0%,51.43%{transform:scaleY(0);opacity:1}57.14%,92.86%{transform:scaleY(1);opacity:1}98.57%{transform:scaleY(1);opacity:0}100%{transform:scaleY(0);opacity:0}}
+div[style*="z-index: 45"] > div:nth-child(4){animation:br5Line4 7.0s linear infinite!important;}
+@keyframes br5Line5{0%,65.71%{transform:scaleY(0);opacity:1}71.43%,92.86%{transform:scaleY(1);opacity:1}98.57%{transform:scaleY(1);opacity:0}100%{transform:scaleY(0);opacity:0}}
+div[style*="z-index: 45"] > div:nth-child(5){animation:br5Line5 7.0s linear infinite!important;}
+@keyframes br5Dot1{0%,0.00%{box-shadow:0 0 0 0 rgba(255,213,46,0)}0.71%{box-shadow:0 0 0 0 rgba(255,213,46,.95)}11.43%,100%{box-shadow:0 0 0 18px rgba(255,213,46,0)}}
+div[style*="z-index: 46"] > div:nth-child(1){animation:br5Dot1 7.0s ease-out infinite!important;}
+@keyframes br5Dot2{0%,14.29%{box-shadow:0 0 0 0 rgba(255,213,46,0)}15.00%{box-shadow:0 0 0 0 rgba(255,213,46,.95)}25.71%,100%{box-shadow:0 0 0 18px rgba(255,213,46,0)}}
+div[style*="z-index: 46"] > div:nth-child(2){animation:br5Dot2 7.0s ease-out infinite!important;}
+@keyframes br5Dot3{0%,28.57%{box-shadow:0 0 0 0 rgba(255,213,46,0)}29.29%{box-shadow:0 0 0 0 rgba(255,213,46,.95)}40.00%,100%{box-shadow:0 0 0 18px rgba(255,213,46,0)}}
+div[style*="z-index: 46"] > div:nth-child(3){animation:br5Dot3 7.0s ease-out infinite!important;}
+@keyframes br5Dot4{0%,42.86%{box-shadow:0 0 0 0 rgba(255,213,46,0)}43.57%{box-shadow:0 0 0 0 rgba(255,213,46,.95)}54.29%,100%{box-shadow:0 0 0 18px rgba(255,213,46,0)}}
+div[style*="z-index: 46"] > div:nth-child(4){animation:br5Dot4 7.0s ease-out infinite!important;}
+@keyframes br5Dot5{0%,57.14%{box-shadow:0 0 0 0 rgba(255,213,46,0)}57.86%{box-shadow:0 0 0 0 rgba(255,213,46,.95)}68.57%,100%{box-shadow:0 0 0 18px rgba(255,213,46,0)}}
+div[style*="z-index: 46"] > div:nth-child(5){animation:br5Dot5 7.0s ease-out infinite!important;}
+@keyframes br5Dot6{0%,71.43%{box-shadow:0 0 0 0 rgba(255,213,46,0)}72.14%{box-shadow:0 0 0 0 rgba(255,213,46,.95)}82.86%,100%{box-shadow:0 0 0 18px rgba(255,213,46,0)}}
+div[style*="z-index: 46"] > div:nth-child(6){animation:br5Dot6 7.0s ease-out infinite!important;}
+@media (prefers-reduced-motion: reduce){div[style*="z-index: 44"] > div,div[style*="z-index: 45"] > div,div[style*="z-index: 46"] > div{animation:none!important;}div[style*="z-index: 45"] > div{transform:scaleY(1);}}
+/* ===== 「課程直接交付」三項輪流亮起 ===== */
+div[style*="z-index: 47"] > div{position:absolute!important;opacity:0;box-shadow:0 0 0 4px #FFD52E,0 0 26px rgba(255,213,46,.8)!important;}
+div[style*="z-index: 48"] > div{position:absolute!important;}
+@keyframes br6Card1{0%{opacity:0}3.33%,24.44%{opacity:1}28.89%,100%{opacity:0}}
+div[style*="z-index: 47"] > div:nth-child(1){animation:br6Card1 4.5s linear infinite!important;}
+@keyframes br6Sq1{0%,0.00%{box-shadow:0 0 0 0 rgba(255,213,46,0)}1.11%{box-shadow:0 0 0 0 rgba(255,213,46,.95)}20.00%,100%{box-shadow:0 0 0 18px rgba(255,213,46,0)}}
+div[style*="z-index: 48"] > div:nth-child(1){animation:br6Sq1 4.5s ease-out infinite!important;}
+@keyframes br6Card2{0%,28.89%{opacity:0}32.22%,53.33%{opacity:1}57.78%,100%{opacity:0}}
+div[style*="z-index: 47"] > div:nth-child(2){animation:br6Card2 4.5s linear infinite!important;}
+@keyframes br6Sq2{0%,28.89%{box-shadow:0 0 0 0 rgba(255,213,46,0)}30.00%{box-shadow:0 0 0 0 rgba(255,213,46,.95)}48.89%,100%{box-shadow:0 0 0 18px rgba(255,213,46,0)}}
+div[style*="z-index: 48"] > div:nth-child(2){animation:br6Sq2 4.5s ease-out infinite!important;}
+@keyframes br6Card3{0%,57.78%{opacity:0}61.11%,82.22%{opacity:1}86.67%,100%{opacity:0}}
+div[style*="z-index: 47"] > div:nth-child(3){animation:br6Card3 4.5s linear infinite!important;}
+@keyframes br6Sq3{0%,57.78%{box-shadow:0 0 0 0 rgba(255,213,46,0)}58.89%{box-shadow:0 0 0 0 rgba(255,213,46,.95)}77.78%,100%{box-shadow:0 0 0 18px rgba(255,213,46,0)}}
+div[style*="z-index: 48"] > div:nth-child(3){animation:br6Sq3 4.5s ease-out infinite!important;}
+@media (prefers-reduced-motion: reduce){div[style*="z-index: 47"] > div,div[style*="z-index: 48"] > div{animation:none!important;}}
+/* ===== 「同一套技能」接案行情輪流亮起 ===== */
+@keyframes br7Row{0%,100%{background:rgba(255,255,255,0);box-shadow:none}4%,14%{background:rgba(255,255,255,.65);box-shadow:0 0 0 3px #111111}20%{background:rgba(255,255,255,0);box-shadow:none}}
+div[style*="z-index: 49"] > div{animation:br7Row 7.2s ease-in-out infinite!important;}
+div[style*="z-index: 49"] > div:nth-child(2){animation-delay:1.2s!important;}
+div[style*="z-index: 49"] > div:nth-child(3){animation-delay:2.4s!important;}
+div[style*="z-index: 49"] > div:nth-child(4){animation-delay:3.6s!important;}
+div[style*="z-index: 49"] > div:nth-child(5){animation-delay:4.8s!important;}
+div[style*="z-index: 49"] > div:nth-child(6){animation-delay:6s!important;}
+@media (prefers-reduced-motion: reduce){div[style*="z-index: 49"] > div{animation:none!important;}}
+
+/* ===== 選身分卡片：手指點擊提示 ===== */
+@keyframes brAudTap{0%,100%{transform:translate(0,0) scale(1)}45%{transform:translate(-5px,-7px) scale(1.05)}60%{transform:translate(-2px,-2px) scale(.88)}}
+div[style*="outline-offset: 25px"]{animation:brAudTap 1.6s ease-in-out infinite!important;}
+div[style*="outline-offset: 21px"]{transition:transform .15s,box-shadow .15s,border-color .15s,background .15s;-webkit-tap-highlight-color:transparent;}
+div[style*="outline-offset: 21px"]:active{transform:translateY(3px);box-shadow:0 1px 0 #000!important;}
+@keyframes brAudFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,213,46,0)}20%,60%{box-shadow:0 0 0 6px rgba(255,213,46,.95)}}
+@media (prefers-reduced-motion: reduce){div[style*="outline-offset: 25px"]{animation:none!important;}}
+
+/* ===== AI 員工辦公室入口卡（點了由自訂 JS 第 6 段打開辦公室） ===== */
+div[style*="outline-offset: 31px"],div[style*="outline-offset:31px"]{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+div[style*="outline-offset: 31px"] figure,div[style*="outline-offset:31px"] figure{display:block!important;margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;}
+div[style*="outline-offset: 31px"] img,div[style*="outline-offset:31px"] img{display:block!important;width:100%!important;max-width:100%!important;height:min(52vw,320px)!important;object-fit:cover!important;object-position:45% 30%!important;margin:0!important;}
+div[style*="outline-offset: 31px"] a,div[style*="outline-offset:31px"] a{display:inline-flex!important;align-items:center;gap:8px;background:#1a1a1a!important;color:#fff!important;font-weight:900!important;font-size:15px!important;text-decoration:none!important;border-radius:999px;padding:9px 18px!important;box-shadow:0 4px 12px rgba(0,0,0,.18);animation:broNudge2 1.4s ease-in-out infinite;}
+@keyframes broNudge2{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion: reduce){div[style*="outline-offset: 31px"] a{animation:none!important;}}
+
+/* Teachify 的課程介紹會顯示原始碼排版的換行，關掉以免多出空行 */
+#section-description .ck-content{white-space:normal!important;}
+
+/* Teachify 的課程介紹會顯示原始碼排版的換行，關掉以免多出空行 */
+#section-description .ck-content{white-space:normal!important;}
+
+div[style*="outline-offset: 33px"]{position:relative!important;cursor:pointer;animation:brStoryIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes brStoryIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+div[style*="outline-offset: 33px"] a[href="#bro-story0"]{background-image:linear-gradient(100deg,transparent 0%,rgba(255,225,60,.5) 50%,transparent 100%)!important;background-size:40% 100%!important;background-repeat:no-repeat!important;background-position:-80% 0;animation:brStorySweep 2.6s ease-in-out infinite;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+@keyframes brStorySweep{0%{background-position:-80% 0}55%,100%{background-position:180% 0}}
+div[style*="outline-offset: 33px"] a[href="#bro-story0"]::after{content:"";position:absolute;inset:0;z-index:2;border-radius:18px}
+div[style*="outline-offset: 33px"]:active div[style*="outline-offset: 33px"] a[href="#bro-story0"]{transform:scale(.97)}
+div[style*="outline-offset: 33px"] a[href="#bro-story0"] span{animation:brStoryArrow 1.3s ease-in-out infinite}
+@keyframes brStoryArrow{50%{transform:translateX(5px)}}
+div[style*="outline-offset: 33px"] img{animation:brStoryBob 2.6s ease-in-out infinite}
+div[style*="outline-offset: 33px"] > div > p > span:nth-child(2) img{animation-delay:-1.3s}
+@keyframes brStoryBob{50%{transform:translateY(-6px)}}
+html:not(.brs-ready) div[style*="outline-offset: 33px"] a[href="#bro-story0"]:active::after,html:not(.brs-ready) div[style*="outline-offset: 33px"] a[href="#bro-story0"]:focus::after{content:"故事準備中…";display:flex;align-items:center;justify-content:center;background:rgba(26,26,26,.72);color:#FFE13C;font-weight:900;font-size:20px;animation:brStoryWait 1s ease-in-out infinite}
+@keyframes brStoryWait{50%{color:#fff}}
+@media (prefers-reduced-motion:reduce){div[style*="outline-offset: 33px"],div[style*="outline-offset: 33px"] *{animation:none!important}}
+
+/* ===== 小安故事整段先顯示（不用等自訂 JS） ===== */
+#bro-story0{--y:#FFD52E;--y2:#FFE993;--k:#161616;--k2:#262626;--w:#FFFFFF;--g:#9a9690;--paper:#F7F3EA}
+#bro-story0,#bro-story0 *{box-sizing:border-box;margin:0;padding:0}
+#bro-story0{background:var(--k);color:var(--w);font-family:"Noto Sans TC",system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;position:fixed;inset:0;z-index:2147483600;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;text-align:left;line-height:normal;letter-spacing:normal}
+#bro-story0 .app{max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:16px 16px 24px;position:relative}
+#bro-story0 .top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--g);margin-bottom:12px}
+#bro-story0 .tag{white-space:nowrap;border:1.5px solid var(--y);color:var(--y);font-weight:900;font-size:12px;letter-spacing:.08em;padding:3px 10px}
+#bro-story0 .prog{display:flex;gap:3px;margin-left:10px}
+#bro-story0 .prog i{width:12px;height:4px;border-radius:2px;background:#3a3a3a}
+#bro-story0 .prog i.on{background:var(--y)}
+#bro-story0 .scene{flex:1;display:flex;flex-direction:column;animation:brsIn .35s ease both}
+@keyframes brsIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#bro-story0 h1{font-size:28px;line-height:1.3;font-weight:900;margin:6px 0 14px}
+#bro-story0 h1 em{font-style:normal;color:var(--y)}
+#bro-story0 .lead{font-size:16px;line-height:1.7;color:#e8e4dc;margin-bottom:14px}
+#bro-story0 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}
+#bro-story0 .pick{background:var(--w);color:var(--k);border-radius:16px;overflow:hidden;border:0;text-align:left;font:inherit;cursor:pointer;transition:transform .15s}
+#bro-story0 .pick:active{transform:scale(.97)}
+#bro-story0 .pick img{display:block;width:100%;height:170px;object-fit:contain;object-position:bottom;background:var(--y);padding-top:10px}
+#bro-story0 .pick b{display:block;font-size:16px;font-weight:900;padding:10px 12px 2px}
+#bro-story0 .pick span{display:block;font-size:13px;line-height:1.5;color:#555;padding:0 12px 12px}
+#bro-story0 .pick .go{display:block;margin:0 12px 12px;background:var(--k);color:var(--y);text-align:center;border-radius:999px;font-weight:900;font-size:14px;padding:8px}
+#bro-story0 .ask{font-size:15px;color:var(--y);font-weight:700;margin-bottom:8px}
+#bro-story0 .card{background:var(--paper);color:var(--k);border-radius:18px;padding:18px;margin-bottom:12px;position:relative}
+#bro-story0 .card .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#bro-story0 .card .who img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:var(--y);border:2px solid var(--k)}
+#bro-story0 .card .who b{font-weight:900;font-size:16px}
+#bro-story0 .card .who small{display:block;color:#777;font-size:12px}
+#bro-story0 .card p{font-size:16px;line-height:1.7}
+#bro-story0 .step{display:inline-block;background:var(--k);color:var(--y);font-size:12px;font-weight:900;border-radius:6px;padding:3px 8px;margin-bottom:8px}
+#bro-story0 .clock{font-size:54px;font-weight:900;color:var(--y);letter-spacing:.02em;line-height:1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+#bro-story0 .clock small{font-size:14px;color:var(--g);font-weight:700;margin-left:8px;letter-spacing:0}
+#bro-story0 .phone{background:#0e0e0e;border:1.5px solid #333;border-radius:22px;padding:14px;margin:12px 0 14px;min-height:230px;display:flex;flex-direction:column;gap:8px}
+#bro-story0 .msg{max-width:82%;font-size:15px;line-height:1.55;padding:9px 12px;border-radius:14px;animation:brsPop .3s ease both}
+@keyframes brsPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+#bro-story0 .msg.them{background:#2b2b2b;align-self:flex-start;border-bottom-left-radius:4px}
+#bro-story0 .msg.ai{background:var(--y);color:var(--k);align-self:flex-end;border-bottom-right-radius:4px}
+#bro-story0 .msg.ai:not(.nolabel)::before{content:"AI 員工";display:block;font-size:11px;font-weight:900;opacity:.6}
+#bro-story0 .msg.sys{align-self:center;background:none;color:var(--g);font-size:12px;padding:2px}
+#bro-story0 .note{font-size:14px;color:#cfcac0;line-height:1.6}
+#bro-story0 .note b{color:var(--y)}
+#bro-story0 .btn{display:block;width:100%;border:0;border-radius:999px;background:var(--y);color:var(--k);font:900 17px "Noto Sans TC",sans-serif;padding:15px;cursor:pointer;margin-top:auto;box-shadow:0 4px 0 #b8940f}
+#bro-story0 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b8940f}
+#bro-story0 .btn.ghost{background:none;color:var(--w);box-shadow:none;border:1.5px solid #444;font-size:15px;padding:12px;margin-top:10px}
+#bro-story0 .gain{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}
+#bro-story0 .gain .card{padding:14px;margin:0}
+#bro-story0 .gain h3{font-size:15px;font-weight:900;background:var(--k);color:var(--y);display:inline-block;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+#bro-story0 .gain li{list-style:none;font-size:14px;line-height:1.5;padding-left:20px;position:relative;margin-bottom:6px}
+#bro-story0 .gain li::before{content:"✓";position:absolute;left:0;font-weight:900}
+#bro-story0 .opts{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+#bro-story0 .opt{display:flex;align-items:center;gap:12px;background:var(--w);color:var(--k);border:0;border-radius:16px;padding:12px 14px;font:inherit;text-align:left;cursor:pointer}
+#bro-story0 .opt img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:var(--y);flex:none}
+#bro-story0 .opt .em{width:54px;height:54px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:26px;flex:none}
+#bro-story0 .opt b{display:block;font-weight:900;font-size:16px}
+#bro-story0 .opt span{font-size:13px;color:#555;line-height:1.45}
+#bro-story0 .price{background:var(--paper);color:var(--k);border-radius:18px;padding:18px;margin-bottom:14px}
+#bro-story0 .price .k{font-size:13px;font-weight:900;color:#8a6d00}
+#bro-story0 .price .n{font-size:40px;font-weight:900;line-height:1.1;margin:4px 0}
+#bro-story0 .price .n s{font-size:16px;color:#999;font-weight:700;margin-left:6px}
+#bro-story0 .price ul{margin-top:10px}
+#bro-story0 .price li{list-style:none;font-size:14px;line-height:1.5;padding-left:20px;position:relative;margin-bottom:5px}
+#bro-story0 .price li::before{content:"✓";position:absolute;left:0;font-weight:900}
+#bro-story0 .fine{font-size:12px;color:var(--g);text-align:center;margin-top:10px;line-height:1.5}
+#bro-story0 .tap{font-size:12px;color:var(--g);text-align:center;margin-top:8px}
+#bro-story0 .day{font-size:13px;font-weight:900;color:var(--k);background:var(--y);display:inline-block;border-radius:6px;padding:3px 10px;margin-bottom:6px;align-self:flex-start}
+#bro-story0 .team{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px}
+#bro-story0 .mate{display:flex;gap:12px;align-items:flex-start;background:var(--paper);color:var(--k);border-radius:16px;padding:12px 14px;animation:brsPop .35s ease both}
+#bro-story0 .mate .av{width:46px;height:46px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:12px;flex:none}
+#bro-story0 .mate b{font-weight:900;font-size:15px}
+#bro-story0 .mate small{color:#777;font-size:12px;margin-left:4px}
+#bro-story0 .mate p{font-size:14px;line-height:1.55;margin-top:2px}
+#bro-story0 .done{display:inline-block;margin-top:6px;font-size:12px;font-weight:900;background:var(--k);color:var(--y);border-radius:999px;padding:2px 10px}
+#bro-story0 .skip{display:block;text-align:center;color:var(--g);font-size:13px;margin-top:12px;text-decoration:underline;cursor:pointer;background:none;border:0;width:100%;font-family:inherit}
+#bro-story0 .link{display:block;background:rgba(0,0,0,.08);border-radius:8px;padding:6px 8px;font-size:13px;font-weight:700}
+#bro-story0.on{display:block}
+#bro-story0 .x{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:0;background:#2b2b2b;color:#fff;font-size:20px;line-height:36px;text-align:center;cursor:pointer;z-index:2}
+#bro-story0 button{font-family:inherit}
+#bro-story0 h1{color:#fff}
+#bro-story0 .price h1,#bro-story0 .card h1{color:inherit}
+
+#bro-story0 .viz{background:#0e0e0e;border:1.5px solid #333;border-radius:20px;padding:14px;margin:6px 0 12px;position:relative;overflow:hidden}
+#bro-story0 .vt{font-size:12px;font-weight:900;color:#9a9690;margin:2px 0 8px;letter-spacing:.04em}
+#bro-story0 .v1 .bars{display:flex;align-items:flex-end;gap:10px;height:90px;padding:0 4px 4px;border-bottom:1px solid #333;margin-bottom:12px}
+#bro-story0 .v1 .bars span{flex:1;height:var(--h);background:#3a3a3a;border-radius:6px 6px 0 0;transform-origin:bottom;transform:scaleY(0);animation:brsGrow .6s cubic-bezier(.2,.8,.2,1) var(--d) forwards}
+#bro-story0 .v1 .bars span.me{background:#FFD52E;position:relative}
+#bro-story0 .v1 .bars span.me::after{content:"阿明的物件";position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:900;color:#FFD52E;white-space:nowrap}
+@keyframes brsGrow{to{transform:scaleY(1)}}
+#bro-story0 .rivals{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#bro-story0 .rivals span,#bro-story0 .qs li,#bro-story0 .v2 .row,#bro-story0 .v3 .script p{opacity:0;animation:brsUp .4s ease var(--d) forwards}
+#bro-story0 .rivals span{background:#262626;color:#fff;border-radius:999px;padding:5px 10px;font-size:13px}
+#bro-story0 .qs{list-style:none;counter-reset:q}
+#bro-story0 .qs li{counter-increment:q;font-size:14px;color:#fff;padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed #333}
+#bro-story0 .qs li::before{content:counter(q);position:absolute;left:0;top:5px;width:22px;height:22px;border-radius:50%;background:#FFD52E;color:#161616;font-weight:900;font-size:12px;display:grid;place-items:center}
+@keyframes brsUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#bro-story0 .v2 .search{background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;color:#161616;margin-bottom:10px}
+#bro-story0 .v2 .search::before{content:"🔍 "}
+#bro-story0 .v2 .q{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;animation:brsType 1.2s steps(9) 1.8s forwards;border-right:2px solid #161616}
+@keyframes brsType{to{width:9.2em}}
+#bro-story0 .v2 .page{background:#F7F3EA;border-radius:14px;padding:10px;color:#161616}
+#bro-story0 .v2 .hero{height:64px;border-radius:10px;background:linear-gradient(135deg,#FFE993,#FFD52E);display:grid;place-items:center;font-size:30px;opacity:0;animation:brsUp .4s ease .2s forwards}
+#bro-story0 .v2 .ttl{font-weight:900;font-size:15px;margin:8px 0 6px;opacity:0;animation:brsUp .4s ease .6s forwards}
+#bro-story0 .v2 .row{background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;margin-top:6px}
+#bro-story0 .v2 .rank{margin-top:10px;background:#FFD52E;color:#161616;border-radius:10px;padding:8px 12px;font-size:13px;opacity:0;animation:brsUp .4s ease 3.1s forwards}
+#bro-story0 .v2 .rank span{display:block;font-size:11px;font-weight:700;opacity:.7}
+#bro-story0 .v2 .rank b{font-weight:900}
+#bro-story0 .v3{display:grid;grid-template-columns:1fr 118px;gap:12px;align-items:start}
+#bro-story0 .v3 .script p{font-size:13px;line-height:1.5;color:#fff;margin-bottom:8px}
+#bro-story0 .v3 .script b{display:block;color:#FFD52E;font-size:11px}
+#bro-story0 .phone9{position:relative;height:200px;border-radius:16px;border:2px solid #444;background:linear-gradient(180deg,#3a3326,#14110b);overflow:hidden}
+#bro-story0 .phone9 .cap{position:absolute;left:8px;right:8px;bottom:58px;text-align:center;background:#FFD52E;color:#161616;font-weight:900;font-size:12px;border-radius:6px;padding:4px 2px;opacity:0}
+#bro-story0 .phone9 .c1{animation:brsCap 4.5s ease 1.6s infinite}
+#bro-story0 .phone9 .c2{animation:brsCap 4.5s ease 3.1s infinite}
+#bro-story0 .phone9 .c3{animation:brsCap 4.5s ease 4.6s infinite}
+@keyframes brsCap{0%{opacity:0;transform:scale(.8)}6%{opacity:1;transform:scale(1.05)}10%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+#bro-story0 .phone9 .play{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85);color:#161616;display:grid;place-items:center;font-size:16px;animation:brsPulse 1.6s ease infinite}
+@keyframes brsPulse{50%{transform:translate(-50%,-50%) scale(1.12)}}
+#bro-story0 .phone9 .pub{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-size:11px;font-weight:900;color:#FFD52E;opacity:0;animation:brsUp .4s ease 2s forwards}
+#bro-story0 .v4{padding:16px 14px 6px}
+#bro-story0 .v4 .node{position:relative;background:#262626;color:#9a9690;border-radius:12px;padding:9px 12px;font-size:14px;margin:0 0 18px;animation:brsLit .4s ease var(--d) forwards}
+#bro-story0 .v4 .node:not(:last-child)::after{content:"";position:absolute;left:24px;top:100%;width:2px;height:18px;background:#333;background-image:linear-gradient(#FFD52E,#FFD52E);background-size:2px 0;background-repeat:no-repeat;animation:brsLine .4s ease calc(var(--d) + .35s) forwards}
+@keyframes brsLit{to{background:#FFD52E;color:#161616;font-weight:700}}
+@keyframes brsLine{to{background-size:2px 100%}}
+#bro-story0 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#bro-story0 .chip{background:#F7F3EA;color:#161616;border-radius:999px;padding:5px 12px;font-size:12px}
+#bro-story0 .chip b{font-weight:900;margin-right:4px}
+#bro-story0 .chip i{font-style:normal;font-weight:900;margin-left:6px;color:#8a6d00}
+
+
+#bro-story0{background:radial-gradient(120% 60% at 50% -10%,#3a300a 0%,#161616 55%) fixed,#161616}
+#bro-story0 .app::before{content:"";position:absolute;left:-30%;top:-80px;width:160%;height:320px;background:radial-gradient(closest-side,rgba(255,213,46,.16),transparent);animation:brsGlow 6s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+#bro-story0 .app>*{position:relative;z-index:1}
+@keyframes brsGlow{from{transform:translateX(-12%) scale(1)}to{transform:translateX(12%) scale(1.15)}}
+#bro-story0 .scene{animation:brsIn2 .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes brsIn2{from{opacity:0;transform:translateY(22px) scale(.98);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+#bro-story0 .prog i{transition:background .3s,transform .3s}
+#bro-story0 .prog i.cur{background:#fff;box-shadow:0 0 8px #FFD52E;animation:brsDot 1.2s ease-in-out infinite}
+@keyframes brsDot{50%{transform:scaleX(1.5)}}
+#bro-story0 .btn,#bro-story0 .pick,#bro-story0 .price,#bro-story0 .gain .card{position:relative;overflow:hidden}
+#bro-story0 .btn::after,#bro-story0 .pick::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-160%) skewX(-18deg);animation:brsSweep 2.8s ease-in-out infinite;pointer-events:none}
+#bro-story0 .pick::after{animation-delay:.9s;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent)}
+#bro-story0 .duo .pick:nth-child(2)::after{animation-delay:1.5s}
+#bro-story0 .btn.ghost::after{display:none}
+@keyframes brsSweep{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(330%) skewX(-18deg)}}
+#bro-story0 .btn{animation:brsBtn .5s cubic-bezier(.3,1.5,.5,1) .35s both}
+@keyframes brsBtn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+#bro-story0 .pick img{animation:brsBob 2.6s ease-in-out infinite}
+#bro-story0 .duo .pick:nth-child(2) img{animation-delay:-1.3s}
+@keyframes brsBob{50%{transform:translateY(-6px)}}
+#bro-story0 .pick{animation:brsPop .45s cubic-bezier(.3,1.4,.5,1) both}
+#bro-story0 .duo .pick:nth-child(2){animation-delay:.12s}
+#bro-story0 h1 em{position:relative;display:inline-block}
+#bro-story0 h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:6px;border-radius:3px;background:#FFD52E;opacity:.35;transform:scaleX(0);transform-origin:left;animation:brsLine2 .6s cubic-bezier(.2,.8,.2,1) .35s forwards}
+@keyframes brsLine2{to{transform:scaleX(1)}}
+#bro-story0 .clock{animation:brsClock .55s cubic-bezier(.3,1.5,.5,1) both;text-shadow:0 0 18px rgba(255,213,46,.45)}
+@keyframes brsClock{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+#bro-story0 .day{animation:brsBtn .4s ease both}
+#bro-story0 .chip{opacity:0;animation:brsPop .4s cubic-bezier(.3,1.4,.5,1) forwards}
+#bro-story0 .chip:nth-child(1){animation-delay:.5s}#bro-story0 .chip:nth-child(2){animation-delay:.7s}
+#bro-story0 .card{animation:brsPop .45s ease both}
+#bro-story0 .gain .card{opacity:0;animation:brsPop .5s cubic-bezier(.3,1.4,.5,1) forwards}
+#bro-story0 .gain .card:nth-child(2){animation-delay:.18s}
+#bro-story0 .gain li{opacity:0;animation:brsUp .35s ease forwards}
+#bro-story0 .gain li:nth-child(1){animation-delay:.45s}#bro-story0 .gain li:nth-child(2){animation-delay:.6s}#bro-story0 .gain li:nth-child(3){animation-delay:.75s}
+#bro-story0 .gain .card::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%);transform:translateX(-100%);animation:brsShine 1s ease .6s forwards;pointer-events:none}
+@keyframes brsShine{to{transform:translateX(100%)}}
+#bro-story0 .spark{position:absolute;width:8px;height:8px;border-radius:2px;background:#FFD52E;pointer-events:none;z-index:3;animation:brsSpark 1.1s ease-out forwards}
+@keyframes brsSpark{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(260deg)}}
+#bro-story0 .ask.end{margin-top:4px}
+#bro-story0 .mate{position:relative;overflow:hidden}
+#bro-why.brs-hi .tab{animation:brsTab 1.2s ease-in-out 3}
+#bro-why.brs-hi .tab:nth-child(2){animation-delay:.15s}#bro-why.brs-hi .tab:nth-child(3){animation-delay:.3s}
+@keyframes brsTab{0%,100%{box-shadow:0 0 0 0 rgba(255,213,46,0)}40%{box-shadow:0 0 0 6px rgba(255,213,46,.95);transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#bro-story0 *,#bro-story0 *::before,#bro-story0 *::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+#bro-story0 > span{position:fixed;top:0;left:0;width:1px;height:1px}
+#bro-story0 .sc{display:none}
+#bro-story0 .sc-intro{display:block}
+#bro-story0:has(#bro-story-x:target) .sc-intro,#bro-story0:has(#bro-story-a:target) .sc-intro,#bro-story0:has(#brs-d1:target) .sc-intro,#bro-story0:has(#brs-d2:target) .sc-intro,#bro-story0:has(#brs-d3:target) .sc-intro,#bro-story0:has(#brs-d4:target) .sc-intro,#bro-story0:has(#brs-t1:target) .sc-intro,#bro-story0:has(#brs-t2:target) .sc-intro,#bro-story0:has(#brs-t3:target) .sc-intro,#bro-story0:has(#brs-t4:target) .sc-intro,#bro-story0:has(#brs-gain:target) .sc-intro{display:none}
+#bro-story0:has(#bro-story-x:target) .sc-x1,#bro-story0:has(#bro-story-a:target) .sc-a1,#bro-story0:has(#brs-d1:target) .sc-d1,#bro-story0:has(#brs-d2:target) .sc-d2,#bro-story0:has(#brs-d3:target) .sc-d3,#bro-story0:has(#brs-d4:target) .sc-d4,#bro-story0:has(#brs-t1:target) .sc-t1,#bro-story0:has(#brs-t2:target) .sc-t2,#bro-story0:has(#brs-t3:target) .sc-t3,#bro-story0:has(#brs-t4:target) .sc-t4,#bro-story0:has(#brs-gain:target) .sc-gain{display:block}
+#bro-story0 a.pick,#bro-story0 a.x,#bro-story0 a.btn,#bro-story0 a.skip{display:block;text-decoration:none}
+#bro-story0 a.btn{text-align:center;box-sizing:border-box}
+#bro-story0 a.skip{text-decoration:underline}
+#bro-story0 .app{position:relative}
+#bro-story0:target,#bro-story0:has(:target){display:block}
+html:not(.brs-ready):has(#bro-story0:target),html:not(.brs-ready):has(#bro-story0 :target){overflow:hidden}
+html.brs-ready #bro-story0{display:none!important}
+#bro-why0{scroll-margin-top:120px}
+@media (prefers-reduced-motion:reduce){#bro-story0 *,#bro-story0 *::before,#bro-story0 *::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+#bro-story0 :is(h1,h2){font-family:"Noto Sans TC",system-ui,sans-serif!important;font-size:28px!important;line-height:1.3!important;font-weight:900!important;margin:6px 0 14px!important;padding:0!important;color:#fff!important;letter-spacing:normal!important}
+#bro-story0 :is(h1,h2) em{font-style:normal!important;color:#FFD52E!important}
+/* ===== 這門課適合你嗎 整段先顯示（不用等自訂 JS） ===== */
+#bro-why0{margin:0;padding:30px 16px 28px;background:#F8F5EF;color:#1a1a1a;font-family:"Noto Sans TC",system-ui,sans-serif;text-align:left;line-height:normal;letter-spacing:normal;position:relative;overflow:hidden}
+#bro-why0 *{box-sizing:border-box;margin:0;padding:0}
+#bro-why0 p,#bro-why0 li,#bro-why0 span,#bro-why0 b{color:inherit;font-family:inherit}
+#bro-why0 .top{position:relative;padding-right:96px;margin-bottom:18px}
+#bro-why0 .top img{position:absolute;right:-6px;top:-12px;width:84px;height:auto}
+#bro-why0 .k{display:inline-block;background:#1a1a1a;color:#FFE13C;font-weight:900;font-size:12px;letter-spacing:.06em;border-radius:6px;padding:3px 9px;margin-bottom:10px}
+#bro-why0 .h{color:#1a1a1a!important;font-family:"Dela Gothic One","Noto Sans TC",sans-serif!important;font-weight:400!important;transform:skewX(-14deg);transform-origin:left bottom;font-weight:900;font-size:min(8.3vw,38px);line-height:1.35;white-space:nowrap;margin-right:-96px;margin-top:30px}
+#bro-why0 .h em{color:#1a1a1a!important;font-style:normal;background:linear-gradient(transparent 55%,#FFE13C 55%);padding:0 2px}
+#bro-why0 .s{color:#666!important;font-size:14px;margin-top:8px;line-height:1.6}
+#bro-why0 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+#bro-why0 .tab{border:2.5px solid #1a1a1a;background:#fff;color:#1a1a1a;border-radius:16px;padding:0 0 8px;font:900 13px/1.3 "Noto Sans TC",sans-serif;cursor:pointer;text-align:center;overflow:hidden;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+#bro-why0 .tab .av{display:block;flex:none;height:78px;background:#ece8df;border-bottom:2.5px solid #1a1a1a;margin-bottom:7px;overflow:hidden;transition:background .2s}
+#bro-why0 .tab .av img{display:block;height:88px;width:auto;margin:4px auto 0;filter:grayscale(.35);transition:filter .2s}
+#bro-why0 .tab.on{transform:translateY(-3px);box-shadow:0 4px 0 #1a1a1a}
+#bro-why0 .tab.on .av{background:#FFE13C}
+#bro-why0 .tab.on .av img{filter:none}
+#bro-why0 .c{background:#fff;border:2.5px solid #1a1a1a;border-radius:16px;margin-bottom:14px;overflow:hidden;animation:brwIn .35s ease both}
+#bro-why0 .c:nth-child(2){animation-delay:.08s}#bro-why0 .c:nth-child(3){animation-delay:.16s}#bro-why0 .c:nth-child(4){animation-delay:.24s}
+@keyframes brwIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#bro-why0 .bar{display:flex;align-items:center;justify-content:space-between;border-bottom:2.5px solid #1a1a1a;padding:8px 12px;background:#fff}
+#bro-why0 .bar b{font-size:15px;font-weight:900}
+#bro-why0 .bar b i{font-style:normal;display:inline-block;background:#1a1a1a;color:#FFE13C;border-radius:5px;font-size:12px;padding:1px 7px;margin-right:7px;vertical-align:2px}
+#bro-why0 .bar span{font-size:11px;letter-spacing:3px;color:#FFE13C;-webkit-text-stroke:1px #1a1a1a}
+#bro-why0 .bd{padding:14px 14px 15px}
+#bro-why0 .bd>p{font-size:16px;line-height:1.75}
+#bro-why0 .row{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+#bro-why0 .row:first-child{margin-top:0}
+#bro-why0 .row b{flex:none;background:#FFE13C;border:2px solid #1a1a1a;color:#1a1a1a;font-size:12px;font-weight:900;border-radius:7px;padding:2px 7px;margin-top:2px;white-space:nowrap}
+#bro-why0 .row span{font-size:15px;line-height:1.65}
+#bro-why0 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2.5px solid #1a1a1a;border-radius:12px;overflow:hidden}
+#bro-why0 .cmp .hd{font-weight:900;font-size:14px;padding:8px 6px;text-align:center;border-bottom:2.5px solid #1a1a1a}
+#bro-why0 .cmp .hy{background:#FFE13C;color:#1a1a1a;border-right:2.5px solid #1a1a1a}
+#bro-why0 .cmp .hn{background:#2a2a2a;color:#fff}
+#bro-why0 .cmp .y,#bro-why0 .cmp .x{position:relative;padding:9px 8px 9px 33px;font-size:13.5px;line-height:1.5;animation:brwIn .35s ease both}
+#bro-why0 .cmp .y{background:#FFF6C7;font-weight:700;border-right:2.5px solid #1a1a1a;border-bottom:1.5px dashed #d8c56a}
+#bro-why0 .cmp .x{background:#2a2a2a;color:#d6d1c6;border-bottom:1.5px dashed #444}
+#bro-why0 .cmp .y::before,#bro-why0 .cmp .x::before{position:absolute;left:8px;top:9px;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:900;line-height:16px;text-align:center;box-sizing:border-box}
+#bro-why0 .cmp .y::before{content:"✓";border:2px solid #1a1a1a;color:#1a1a1a;background:#fff}
+#bro-why0 .cmp .x::before{content:"✕";border:2px solid #e0525f;color:#e0525f}
+#bro-why0 ul{list-style:none}
+#bro-why0 li{position:relative;padding-left:30px;font-size:15px;line-height:1.6;margin-bottom:8px}
+#bro-why0 li:last-child{margin-bottom:0}
+#bro-why0 li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#FFE13C;border:2px solid #1a1a1a;font-size:11px;font-weight:900;line-height:17px;text-align:center;box-sizing:border-box}
+#bro-why0 .sl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start;overflow-y:hidden;transition:height .3s ease}
+#bro-why0 .sl::-webkit-scrollbar{display:none}
+#bro-why0 .sl .c{flex:0 0 86%;scroll-snap-align:center;margin-bottom:0}
+#bro-why0 .nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 18px}
+#bro-why0 .dots{display:flex;gap:6px}
+#bro-why0 .dots i{display:block;width:9px;height:9px;border-radius:5px;background:#d9d4c8;border:1.5px solid #1a1a1a;cursor:pointer;transition:width .25s,background .25s}
+#bro-why0 .dots i.on{width:24px;background:#FFE13C}
+#bro-why0 .hint{font-size:12px;color:#888;font-weight:700}
+#bro-why0 .buy{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:0;border-radius:999px;background:#1a1a1a;color:#fff;font:900 17px "Noto Sans TC",sans-serif;padding:12px 12px 12px 22px;cursor:pointer;margin-top:4px}
+#bro-why0 .buy i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#FFE13C;color:#1a1a1a;font-size:18px}
+#bro-why0 .see{display:block;text-align:center;color:#666;font-size:14px;margin-top:12px;text-decoration:underline;cursor:pointer;background:none;border:0;width:100%;font-family:inherit}
+#bro-why0 > span{display:block;height:0;scroll-margin-top:120px}
+#bro-why0 a.tab{display:block;text-decoration:none}
+#bro-why0 a.buy{text-decoration:none;color:#fff}
+#bro-why0 a.see{text-decoration:underline}
+#bro-why0 .sl{height:auto;align-items:stretch}
+#bro-why0 .body{display:none}
+#bro-why0 .bw-work{display:block}
+#bro-why0:has(#brw-brand:target) .bw-work,#bro-why0:has(#brw-boss:target) .bw-work{display:none}
+#bro-why0:has(#brw-brand:target) .bw-brand,#bro-why0:has(#brw-boss:target) .bw-boss{display:block}
+#bro-why0 .tb-work{transform:translateY(-3px);box-shadow:0 4px 0 #1a1a1a}#bro-why0 .tb-work .av{background:#FFE13C}#bro-why0 .tb-work .av img{filter:none}
+#bro-why0:has(#brw-brand:target) .tb-work,#bro-why0:has(#brw-boss:target) .tb-work{transform:none;box-shadow:none}#bro-why0:has(#brw-brand:target) .tb-work .av,#bro-why0:has(#brw-boss:target) .tb-work .av{background:#ece8df}#bro-why0:has(#brw-brand:target) .tb-work .av img,#bro-why0:has(#brw-boss:target) .tb-work .av img{filter:grayscale(.35)}
+#bro-why0:has(#brw-brand:target) .tb-brand,#bro-why0:has(#brw-boss:target) .tb-boss{transform:translateY(-3px);box-shadow:0 4px 0 #1a1a1a}#bro-why0:has(#brw-brand:target) .tb-brand .av,#bro-why0:has(#brw-boss:target) .tb-boss .av{background:#FFE13C}#bro-why0:has(#brw-brand:target) .tb-brand .av img,#bro-why0:has(#brw-boss:target) .tb-boss .av img{filter:none}
+#bro-price0{scroll-margin-top:110px}
+</style>
+<img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@baac597/br-fightback-hero/order-preview/n_lp06.jpg" alt="AI 反擊計畫 給平凡人的 AI 員工團隊課" style="display:block;width:100%;height:auto">
+<div style="outline-offset: 33px; margin: 28px 16px; background: #F8F5EF; border: 2.5px solid #1a1a1a; border-radius: 20px; overflow: hidden; color: #1a1a1a; text-align: left;"><p style="margin: 0; display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 2.5px solid #1a1a1a; padding: 9px 14px;"><span style="background: #1a1a1a; color: #FFE13C; font-weight: 900; font-size: 12px; letter-spacing: .08em; border-radius: 6px; padding: 3px 9px;">DEMO STORY</span><span style="font-size: 12px; letter-spacing: 3px; color: #FFE13C; -webkit-text-stroke: 1px #1a1a1a;">●●●</span></p><div style="padding: 20px 16px 18px;"><p style="margin: 0 0 6px; font-weight: 900; font-size: 14px; color: #777;">1 分鐘互動故事</p><p style="margin: 0 0 12px; font-weight: 900; font-size: min(6.6vw, 32px); line-height: 1.35; white-space: nowrap; transform: skewX(-14deg); transform-origin: left bottom; font-family: 'Dela Gothic One', 'Noto Sans TC', sans-serif; font-weight: 400;">小安，接到了<span style="background: linear-gradient(transparent 55%, #FFE13C 55%); padding: 0 2px;">第一個案子</span></p><p style="margin: 0 0 16px; font-size: 15px; line-height: 1.75; color: #444;">一個不會寫程式的上班族媽媽，帶著 10 位 AI 員工，花一週幫房仲阿明把生意顧好。</p><p style="margin: 0 0 18px; display: flex; gap: 10px;"><span style="flex: 1; display: block; background: #fff; border: 2.5px solid #1a1a1a; border-radius: 16px; overflow: hidden;"><span style="display: block; background: #FFE13C; border-bottom: 2.5px solid #1a1a1a; padding: 10px 8px 0; height: 138px;"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/xiaoan.png" alt="小安" style="display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom;"></span><span style="display: block; text-align: center; padding: 8px 4px 9px; font-weight: 900; font-size: 16px; color: #1a1a1a;">小安<span style="display: block; font-weight: 700; font-size: 12px; color: #777; margin-top: 2px;">上班族媽媽</span></span></span><span style="flex: 1; display: block; background: #fff; border: 2.5px solid #1a1a1a; border-radius: 16px; overflow: hidden;"><span style="display: block; background: #FFE13C; border-bottom: 2.5px solid #1a1a1a; padding: 10px 8px 0; height: 138px;"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/aming.png" alt="阿明" style="display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom;"></span><span style="display: block; text-align: center; padding: 8px 4px 9px; font-weight: 900; font-size: 16px; color: #1a1a1a;">阿明<span style="display: block; font-weight: 700; font-size: 12px; color: #777; margin-top: 2px;">房仲</span></span></span></p><p style="margin: 0;"><a href="#bro-story0" style="display: flex; align-items: center; justify-content: center; gap: 12px; background: #1a1a1a; color: #fff; font-weight: 900; font-size: 18px; border-radius: 999px; padding: 13px 14px 13px 24px; text-decoration: none;">點我看小安<br>怎麼用AI賺錢<span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #FFE13C; color: #1a1a1a; font-size: 18px; font-weight: 900;">→</span></a></p></div></div>
+<div id="bro-why0" style="outline-offset: 35px; margin: 0; padding: 30px 16px 28px; background: #F8F5EF; color: #1a1a1a; text-align: left; position: relative; overflow: hidden;"><span id="brw-work"></span><span id="brw-brand"></span><span id="brw-boss"></span><div class="top"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/robot.png" alt=""><p class="k">選你的身分</p><p class="h">這門課，<em>適合你嗎？</em></p><p class="s">點你的身分，看 AI 員工會幫你做什麼。</p></div><div class="tabs"><a class="tab tb-work" href="#brw-work"><span class="av"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/office.png" alt=""></span>上班族</a><a class="tab tb-brand" href="#brw-brand"><span class="av"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/brand.png" alt=""></span>個人品牌<br>小品牌</a><a class="tab tb-boss" href="#brw-boss"><span class="av"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/boss.png" alt=""></span>企業老闆</a></div><div class="body bw-work"><div class="sl"><div class="c"><div class="bar"><b><i>1</i>你現在卡在哪</b><span>●●●</span></div><div class="bd"><p>每天的報表、回信、會議紀錄，就吃掉大半天。真正重要的工作，只能留到下班後再做。</p></div></div><div class="c"><div class="bar"><b><i>2</i>這門課怎麼解決</b><span>●●●</span></div><div class="bd"><div class="row"><b>第 1 步</b><span>裝好 10 位 AI 員工，跟著畫面一步一步做，不用寫程式。</span></div><div class="row"><b>第 2 步</b><span>把你的工作格式和語氣寫成說明書，AI 員工每次照同一套做。</span></div><div class="row"><b>第 3 步</b><span>交代一句話：OWEN 整理數字寫成重點、FELIX 把數字做成圖表放進簡報、ZOE 幫你擬好回信。</span></div></div></div><div class="c"><div class="bar"><b><i>3</i>上完課 vs 自己摸索</b><span>●●●</span></div><div class="bd"><div class="cmp"><div class="hd hy">上完課</div><div class="hd hn">自己摸索</div><div class="y">報表、會議紀錄交給 AI 員工整理</div><div class="x">每天手動整理，吃掉大半天</div><div class="y">回信照你的語氣，AI 先擬好</div><div class="x">每封信都從頭寫</div><div class="y">說明書寫一次，每次照同一套做</div><div class="x">每次重下指令，做出來時好時壞</div><div class="y">6 個步驟照順序做，每步都有成品</div><div class="x">看教學東拼西湊，不知道下一步</div><div class="y">學會之後，也能幫同事設定</div><div class="x">只有自己會一招半式</div></div></div></div><div class="c"><div class="bar"><b><i>4</i>你會帶走什麼</b><span>●●●</span></div><div class="bd"><ul><li>一個能交辦工作的 AI 團隊</li><li>一份照你習慣寫好的工作說明書</li><li>一條每天照表做的工作流程</li><li>學會之後，也能幫同事設定</li></ul></div></div></div><div class="nav"><span class="hint">左右滑看下一張 →</span></div><a class="buy" href="#bro-price0">加入 AI 反擊計畫｜NT$29,800<i>→</i></a><a class="see" href="#bro-price0">先看方案與優惠 ↓</a></div><div class="body bw-brand"><div class="sl"><div class="c"><div class="bar"><b><i>1</i>你現在卡在哪</b><span>●●●</span></div><div class="bd"><p>拍片、寫文、回訊息、找客人全都自己來。半夜的詢問早上才看到，客人已經找別家了。</p></div></div><div class="c"><div class="bar"><b><i>2</i>這門課怎麼解決</b><span>●●●</span></div><div class="bd"><div class="row"><b>市場調查</b><span>VERA 整理同業和市場動態，PRO 從客人的角度挑出最常被問的問題。</span></div><div class="row"><b>網站和內容</b><span>FELIX 做圖卡和網頁、PENNY 讓網頁搜尋得到、ZOE 寫貼文和影片腳本。</span></div><div class="row"><b>接住客人</b><span>RINGO 設好留言、私訊自動回覆，詢問直接進名單。</span></div></div></div><div class="c"><div class="bar"><b><i>3</i>上完課 vs 自己摸索</b><span>●●●</span></div><div class="bd"><div class="cmp"><div class="hd hy">上完課</div><div class="hd hn">自己摸索</div><div class="y">VERA、PRO 整理同業和客人常問的問題</div><div class="x">自己逛同業，花了時間也沒整理</div><div class="y">ZOE 先寫好貼文和影片腳本</div><div class="x">每天想題目想到卡住</div><div class="y">FELIX 做網頁、PENNY 讓它搜尋得到</div><div class="x">外包一項一項找人，溝通很久</div><div class="y">RINGO 自動回覆留言和私訊</div><div class="x">半夜的詢問漏接，客人找別家</div><div class="y">10 位員工彼此交接，串成一條流程</div><div class="x">學一個工具，只解決一件事</div></div></div></div><div class="c"><div class="bar"><b><i>4</i>你會帶走什麼</b><span>●●●</span></div><div class="bd"><ul><li>每週固定產出的內容</li><li>一頁搜尋得到的網頁</li><li>不漏接的詢問名單</li><li>加贈影片製作教學</li></ul></div></div></div><div class="nav"><span class="hint">左右滑看下一張 →</span></div><a class="buy" href="#bro-price0">加入 AI 反擊計畫｜NT$29,800<i>→</i></a><a class="see" href="#bro-price0">先看方案與優惠 ↓</a></div><div class="body bw-boss"><div class="sl"><div class="c"><div class="bar"><b><i>1</i>你現在卡在哪</b><span>●●●</span></div><div class="bd"><p>想導入 AI，團隊卻各用各的，做出來品質不一，最後還是回到你身上檢查。</p></div></div><div class="c"><div class="bar"><b><i>2</i>這門課怎麼解決</b><span>●●●</span></div><div class="bd"><div class="row"><b>每天的資訊</b><span>VERA 整理同業動態、OWEN 把數字寫成早會重點，PRO 從客人的角度挑出值得跟進的。</span></div><div class="row"><b>團隊分工</b><span>HUGO 排好團隊今天的分工，每個人知道自己該接哪一段。</span></div><div class="row"><b>流程留在公司</b><span>把公司的做法寫成工作說明書，AI 員工照同一套做，換人也不用重教。</span></div></div></div><div class="c"><div class="bar"><b><i>3</i>上完課 vs 自己摸索</b><span>●●●</span></div><div class="bd"><div class="cmp"><div class="hd hy">上完課</div><div class="hd hn">自己摸索</div><div class="y">OWEN 每天把數字寫成早會重點</div><div class="x">自己翻報表抓重點</div><div class="y">VERA 固定整理同業動態</div><div class="x">想到才查，資訊零散</div><div class="y">HUGO 排好分工，每個人知道接哪段</div><div class="x">每天口頭交代，容易漏</div><div class="y">做法寫成說明書，換人也不用重教</div><div class="x">人一走，做法就跟著走</div><div class="y">自己先會，才知道怎麼要求團隊</div><div class="x">只買工具，團隊不知道怎麼用</div></div></div></div><div class="c"><div class="bar"><b><i>4</i>你會帶走什麼</b><span>●●●</span></div><div class="bd"><ul><li>一套寫好的公司流程說明書</li><li>每天整理好的早會重點和同業動態</li><li>帶團隊導入 AI 的順序</li><li>自己會用，才知道怎麼要求團隊</li></ul></div></div></div><div class="nav"><span class="hint">左右滑看下一張 →</span></div><a class="buy" href="#bro-price0">加入 AI 反擊計畫｜NT$29,800<i>→</i></a><a class="see" href="#bro-price0">先看方案與優惠 ↓</a></div></div>
+<img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@87a0009/br-fightback-hero/order-preview/dg/n_lp01.jpg" alt="想改變的人大多卡在這 4 件事" loading="lazy" style="display:block;width:100%;height:auto">
+<div style="max-width:720px;margin:0px auto;box-sizing:border-box;background:rgb(17, 17, 17);padding:min(9vw, 64.8px) min(5.4vw, 38.9px) min(8vw, 57.6px);font-family:&quot;Noto Sans TC&quot;, -apple-system, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif;color:rgb(255, 255, 255);line-height:1.5"><div style="display:inline-block;background:rgb(255, 213, 46);color:rgb(17, 17, 17);font-weight:700;font-size:min(2.9vw, 20.9px);line-height:min(6vw, 43.2px);height:min(6vw, 43.2px);padding:0px min(3.2vw, 23px);border-radius:999px;letter-spacing:0.03em"><p><strong>最多人問的一件事</strong></p></div><div style="font-family:'Dela Gothic One','Noto Sans TC',sans-serif;font-weight:400;transform:skewX(-14deg);transform-origin:left bottom;font-size:min(9vw, 64.8px);line-height:1.3;margin-top:min(3vw, 21.6px);font-feature-settings:&quot;palt&quot;"><strong>零經驗、零基礎，
+        <br></strong><span style="color:rgb(255, 213, 46)"><strong>也能上手</strong></span></div><div style="font-size:min(3.8vw, 27.4px);color:rgb(214, 214, 220);font-weight:500;line-height:1.7;margin-top:min(2.4vw, 17.3px);font-feature-settings:&quot;palt&quot;"><strong>完全沒用過 AI 也沒關係。
+        <br>你只要會打字、會講話，就能開始。</strong></div><div style="margin-top:min(4vw, 28.8px)"><div><div style="display:inline-block;background:rgba(255, 213, 46, 0.14);border:1.5px solid rgb(255, 213, 46);color:rgb(255, 213, 46);font-weight:700;font-size:min(3.2vw, 23px);padding:min(1.2vw, 8.6px) min(2.8vw, 20.2px);border-radius:999px;margin:0px min(1vw, 7.2px) min(1.6vw, 11.5px) 0px"><p><strong>✓ 不用寫程式</strong></p></div><div style="display:inline-block;background:rgba(255, 213, 46, 0.14);border:1.5px solid rgb(255, 213, 46);color:rgb(255, 213, 46);font-weight:700;font-size:min(3.2vw, 23px);padding:min(1.2vw, 8.6px) min(2.8vw, 20.2px);border-radius:999px;margin:0px min(1vw, 7.2px) min(1.6vw, 11.5px) 0px"><p><strong>✓ 不用學新軟體</strong></p></div><div style="display:inline-block;background:rgba(255, 213, 46, 0.14);border:1.5px solid rgb(255, 213, 46);color:rgb(255, 213, 46);font-weight:700;font-size:min(3.2vw, 23px);padding:min(1.2vw, 8.6px) min(2.8vw, 20.2px);border-radius:999px;margin:0px min(1vw, 7.2px) min(1.6vw, 11.5px) 0px"><p><strong>✓ 不用懂 AI 原理</strong></p></div><div style="display:inline-block;background:rgba(255, 213, 46, 0.14);border:1.5px solid rgb(255, 213, 46);color:rgb(255, 213, 46);font-weight:700;font-size:min(3.2vw, 23px);padding:min(1.2vw, 8.6px) min(2.8vw, 20.2px);border-radius:999px;margin:0px min(1vw, 7.2px) min(1.6vw, 11.5px) 0px"><p><strong>✓ 卡關有人陪你解</strong></p></div></div></div><div style="margin-top:min(3vw, 21.6px)"><div style="display:flex;align-items:center;gap:min(3.4vw, 24.5px);background:rgb(29, 29, 33);border-radius:min(3.4vw, 24.5px);padding:min(3.4vw, 24.5px) min(3.6vw, 25.9px);margin-top:min(2.4vw, 17.3px)"><div style="flex:0 0 auto;width:min(12vw, 86.4px);height:min(12vw, 86.4px);border-radius:min(3vw, 21.6px);background:rgb(255, 213, 46);color:rgb(17, 17, 17);font-weight:900;font-size:min(6.4vw, 46.1px);display:flex;align-items:center;justify-content:center"><p><strong>1</strong></p></div><div><div style="font-size:min(5vw, 36px);font-family:'Dela Gothic One','Noto Sans TC',sans-serif;font-weight:400;color:rgb(255, 255, 255);line-height:1.3"><p><strong>裝好</strong></p></div><div style="font-size:min(3.3vw, 23.8px);color:rgb(201, 201, 207);line-height:1.5;margin-top:min(0.6vw, 4.3px)"><p>跟著畫面裝好 10 位 AI 員工</p></div></div></div><div style="display:flex;align-items:center;gap:min(3.4vw, 24.5px);background:rgb(29, 29, 33);border-radius:min(3.4vw, 24.5px);padding:min(3.4vw, 24.5px) min(3.6vw, 25.9px);margin-top:min(2.4vw, 17.3px)"><div style="flex:0 0 auto;width:min(12vw, 86.4px);height:min(12vw, 86.4px);border-radius:min(3vw, 21.6px);background:rgb(255, 213, 46);color:rgb(17, 17, 17);font-weight:900;font-size:min(6.4vw, 46.1px);display:flex;align-items:center;justify-content:center"><p><strong>2</strong></p></div><div><div style="font-size:min(5vw, 36px);font-family:'Dela Gothic One','Noto Sans TC',sans-serif;font-weight:400;color:rgb(255, 255, 255);line-height:1.3"><p><strong>交代</strong></p></div><div style="font-size:min(3.3vw, 23.8px);color:rgb(201, 201, 207);line-height:1.5;margin-top:min(0.6vw, 4.3px)"><p>像跟同事講話一樣，打一句話就好</p></div></div></div><div style="display:flex;align-items:center;gap:min(3.4vw, 24.5px);background:rgb(29, 29, 33);border-radius:min(3.4vw, 24.5px);padding:min(3.4vw, 24.5px) min(3.6vw, 25.9px);margin-top:min(2.4vw, 17.3px)"><div style="flex:0 0 auto;width:min(12vw, 86.4px);height:min(12vw, 86.4px);border-radius:min(3vw, 21.6px);background:rgb(255, 213, 46);color:rgb(17, 17, 17);font-weight:900;font-size:min(6.4vw, 46.1px);display:flex;align-items:center;justify-content:center"><p><strong>3</strong></p></div><div><div style="font-size:min(5vw, 36px);font-family:'Dela Gothic One','Noto Sans TC',sans-serif;font-weight:400;color:rgb(255, 255, 255);line-height:1.3"><p><strong>拿成品</strong></p></div><div style="font-size:min(3.3vw, 23.8px);color:rgb(201, 201, 207);line-height:1.5;margin-top:min(0.6vw, 4.3px)"><p>輕鬆獲得成果！</p></div></div></div></div><div style="margin-top:min(5vw, 36px);border-top:1px solid rgb(46, 46, 51);padding-top:min(4vw, 28.8px);font-size:min(3.6vw, 25.9px);color:rgb(255, 255, 255);font-weight:700;line-height:1.7;text-align:center"><strong>從 0 開始講，</strong><span style="color:rgb(255, 213, 46)"><strong>沒碰過 AI 也聽得懂</strong></span></div></div>
+
+
+<div style="position:relative;max-width:1080px;margin:0px auto;line-height:0"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/base.png" alt="十位 AI 行銷員工，一句話交辦就分工：開隊教練、市場情報員、右腦市場顧問、行銷總監、SEO 專員、IG 流量優化師、社群經理、設計總監、廣告投放顧問、LINE 私域專員。" width="750" height="1137" loading="lazy" decoding="async" class="rich-content-image image"></figure><div style="position:absolute;z-index:22;left:62.07%;top:2.33%;width:36.2%;height:17.77%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l29.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;z-index:36;left:0%;top:0%;width:100%;height:100%"><div style="position:absolute;left:36.2%;top:21.46%;width:10.73%;height:7.61%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l28.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;left:81%;top:21.77%;width:9.4%;height:7.39%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l30.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;left:36.2%;top:36.28%;width:8.67%;height:7.7%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l26.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;left:81.07%;top:36.24%;width:9%;height:7.65%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l27.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;left:36.2%;top:51.23%;width:9.27%;height:7.34%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l25.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;left:81.6%;top:51.23%;width:8.6%;height:7.26%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l24.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;left:36.2%;top:66.58%;width:9.87%;height:7.61%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l23.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;left:80.4%;top:66.58%;width:9.6%;height:7.39%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l22.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;left:36.2%;top:81.09%;width:8.87%;height:7.65%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l21.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div><div style="position:absolute;left:80.8%;top:81.35%;width:9.53%;height:7.39%"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/grace4942/grace4942.github.io@master/br-fightback/s06/l20.webp" alt="" loading="lazy" decoding="async" class="rich-content-image image"></figure></div></div></div>
+<div style="outline-offset:31px;max-width:720px;margin:18px auto;box-sizing:border-box;background:rgb(239, 238, 235);border-radius:18px;overflow:hidden;line-height:1.3;color:rgb(26, 26, 26);font-family:&quot;Noto Sans TC&quot;, -apple-system, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif;box-shadow:rgba(0, 0, 0, 0.35) 0px 8px 24px"><div style="padding:24px 22px 8px"><div style="font-size:12px;font-weight:700;color:rgb(138, 135, 128);letter-spacing:0.12em"><p><strong>AI 員工辦公室｜買之前先上一天班</strong></p></div><div style="font-size:min(8.4vw, 40px);font-weight:900;line-height:1.3;margin-top:4px;color:rgb(26, 26, 26)"><strong>當一天 AI 公司老闆
+            <br></strong><span style="background:linear-gradient(transparent 60%, rgb(255, 213, 46) 60%, rgb(255, 213, 46) 92%, transparent 92%)"><strong>10 位員工等你上班</strong></span></div><div style="margin-top:12px"><a href="#bro-office">打卡進辦公室，看你會帶走什麼 →</a></div></div><figure class="image"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@9d9857e/br-fightback-hero/office/o_office.jpg" alt="AI 員工辦公室：10 位 AI 員工在等角視角的辦公室裡上班" width="1080" height="1000" loading="lazy" decoding="async" class="rich-content-image image"></figure></div>
+
+<img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@87a0009/br-fightback-hero/order-preview/dg/n_lp03.jpg" alt="我們教的就是我們自己在用的" loading="lazy" style="display:block;width:100%;height:auto">
+<img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@2769383/br-fightback-hero/order-preview/dg/n_lp07b.jpg" alt="4 種身分的用法" loading="lazy" style="display:block;width:100%;height:auto">
+<img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@7c8bfcb/br-fightback-hero/order-preview/dg/n_lp05note.jpg" alt="學會之後，你的技能賣多少" loading="lazy" style="display:block;width:100%;height:auto">
+<img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@87a0009/br-fightback-hero/order-preview/dg/n_lp02.jpg" alt="時間很少、人手不夠，但機會就在這裡" loading="lazy" style="display:block;width:100%;height:auto">
+<div style="position:relative;max-width:1080px;margin:0px auto;line-height:0"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@46ce384/br-fightback-hero/learn-hd.webp" alt="這堂課教你什麼：6 個步驟做出你自己的 AI 團隊。裝好 10 位 AI 員工、寫好 SKILL 工作說明書、交代一句話做出第一份成品、串成每天的工作流程、讓 AI 越用越懂你、把做得出來的東西變成服務。" width="1500" height="4348" loading="lazy" decoding="async" class="rich-content-image image"></figure><div style="position:absolute;z-index:45;left:0%;top:0%;width:100%;height:100%"><div style="left:9.47%;top:23.64%;width:0.8%;height:7.64%"></div><div style="left:9.47%;top:34.41%;width:0.8%;height:7.64%"></div><div style="left:9.47%;top:45.17%;width:0.8%;height:9.94%"></div><div style="left:9.47%;top:58.23%;width:0.8%;height:7.64%"></div><div style="left:9.47%;top:69%;width:0.8%;height:9.94%"></div></div><div style="position:absolute;z-index:44;left:0%;top:0%;width:100%;height:100%"><div style="left:15.2%;top:20.15%;width:79.73%;height:9.82%;border-radius:4.7% / 13.1%"></div><div style="left:15.2%;top:30.91%;width:79.73%;height:9.82%;border-radius:4.7% / 13.1%"></div><div style="left:15.2%;top:41.67%;width:79.73%;height:9.82%;border-radius:4.7% / 13.1%"></div><div style="left:15.2%;top:54.74%;width:79.73%;height:9.82%;border-radius:4.7% / 13.1%"></div><div style="left:15.2%;top:65.5%;width:79.73%;height:9.82%;border-radius:4.7% / 13.1%"></div><div style="left:15.2%;top:78.56%;width:79.73%;height:11.66%;border-radius:4.7% / 11%"></div></div><div style="position:absolute;z-index:46;left:0%;top:0%;width:100%;height:100%"><div style="left:5.33%;top:20.52%;width:9.07%;height:3.13%"></div><div style="left:5.33%;top:31.28%;width:9.07%;height:3.13%"></div><div style="left:5.33%;top:42.04%;width:9.07%;height:3.13%"></div><div style="left:5.33%;top:55.11%;width:9.07%;height:3.13%"></div><div style="left:5.33%;top:65.87%;width:9.07%;height:3.13%"></div><div style="left:5.33%;top:78.93%;width:9.07%;height:3.13%"></div></div></div>
+<div style="position:relative;max-width:1080px;margin:0px auto;line-height:0"><figure class="image"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@46ce384/br-fightback-hero/deliver-hd.webp" alt="課程直接交付：完整 AI 團隊技能包、SKILL 設定檔、BR 試過的做法，少走自己摸索的路，課程結束團隊直接帶回家。" width="1500" height="2040" loading="lazy" decoding="async" class="rich-content-image image"></figure><div style="position:absolute;z-index:47;left:0%;top:0%;width:100%;height:100%"><div style="left:5.33%;top:33.33%;width:89.33%;height:18.63%;border-radius:4.8% / 16.8%"></div><div style="left:5.33%;top:53.92%;width:89.33%;height:18.63%;border-radius:4.8% / 16.8%"></div><div style="left:5.33%;top:74.51%;width:89.33%;height:18.63%;border-radius:4.8% / 16.8%"></div></div><div style="position:absolute;z-index:48;left:0%;top:0%;width:100%;height:100%"><div style="left:9.6%;top:36.86%;width:13.87%;height:10.2%;border-radius:26.9%"></div><div style="left:9.6%;top:57.45%;width:13.87%;height:10.2%;border-radius:26.9%"></div><div style="left:9.6%;top:78.04%;width:13.87%;height:10.2%;border-radius:26.9%"></div></div></div>
+
+<div style="outline-offset: 36px; padding: 20px; background: #F8F5EF; color: #161616; text-align: center;"><p><strong>你想要的生活，不該永遠只是想想而已</strong></p></div>
+<img id="bro-price0" src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@87a0009/br-fightback-hero/order-preview/dg/lp09_price.jpg" alt="直播優惠 NT$29,800" loading="lazy" style="display:block;width:100%;height:auto">
+<img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@87a0009/br-fightback-hero/order-preview/dg/lp09_bot.jpg" alt="立即加入 AI 反擊計畫" loading="lazy" style="display:block;width:100%;height:auto">
+<div id="bro-story0"><span id="bro-story-x"></span><span id="bro-story-a"></span><span id="brs-d1"></span><span id="brs-d2"></span><span id="brs-d3"></span><span id="brs-d4"></span><span id="brs-t1"></span><span id="brs-t2"></span><span id="brs-t3"></span><span id="brs-t4"></span><span id="brs-gain"></span><a class="x" href="#bro-story-off" aria-label="關閉">×</a><div class="app"><div class="sc sc-intro"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><h1>小安，<br>接到了<em>第一個案子</em></h1><p class="lead">一個不會寫程式的上班族媽媽，<br>帶著 10 位 AI 員工，<br>花一週幫房仲阿明把生意顧好。</p><p class="ask">你想先跟著誰？</p><div class="duo"><a class="pick px" href="#bro-story-x"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/xiaoan.png" alt=""><b>小安｜上班族媽媽</b><span>白天上班、晚上顧小孩，只會用手機和電腦打字</span><i class="go">看小安</i></a><a class="pick pa" href="#bro-story-a"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/aming.png" alt=""><b>阿明｜房仲</b><span>想經營 IG 卻沒時間，半夜的私訊早上才看到</span><i class="go">看阿明</i></a></div></div></div></div><div class="sc sc-x1"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><div class="clock">21:30<small>小孩睡了</small></div><div class="card"><div class="who"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/xiaoan.png" alt=""><div><b>小安</b><small>上班族媽媽</small></div></div><p>朋友阿明在抱怨：「想經營 IG 沒時間拍，半夜有人問物件我又睡著了，早上回訊息客人已經找別人了。」</p></div><p class="note">小安上過課，電腦裡已經裝好 <b>10 位 AI 員工</b>。她決定接下這個案子，每天晚上花一點時間，帶著團隊做。</p><a class="btn" href="#brs-d1">開始這一週</a></div></div></div><div class="sc sc-a1"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><div class="clock">週一<small>阿明的煩惱</small></div><div class="card"><div class="who"><img src="https://cdn.jsdelivr.net/gh/bulipu424301-alt/course-videos@ba98cf4/br-fightback-hero/order-preview/ui2/aming.png" alt=""><div><b>阿明</b><small>房仲</small></div></div><p>想經營 IG 卻沒時間拍片，也不知道同區的房仲都在做什麼。半夜有人問物件，早上才看到，客人早就約了別家。</p></div><p class="note">朋友小安說：「交給我和我的 <b>AI 員工</b>，給我一週。」</p><a class="btn" href="#brs-d1">看小安這一週做了什麼</a></div></div></div><div class="sc sc-d1"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><span class="day">週一晚上｜市場調查</span><h1>先搞清楚<em>這一區</em>的狀況</h1><div class="viz v1"><div class="vt">同區三房行情</div><div class="bars"><span style="--h:62%;--d:0.15s"></span><span style="--h:78%;--d:0.27s"></span><span style="--h:54%;--d:0.39s"></span><span style="--h:70%;--d:0.51s" class="me"></span><span style="--h:88%;--d:0.63s"></span></div><div class="vt">同業最近在做什麼</div><div class="rivals"><span style="--d:.9s">A｜每週 3 支看屋影片</span><span style="--d:1.1s">B｜主打學區</span><span style="--d:1.3s">C｜開始經營 LINE</span></div><div class="vt">買方最常問</div><ol class="qs"><li style="--d:1.6s">離捷運多遠？</li><li style="--d:1.9s">管理費多少？</li><li style="--d:2.2s">可以養寵物嗎？</li></ol></div><div class="chips"><span class="chip"><b>VERA</b>市場情報員<i>✓ 行情表、同業動態</i></span><span class="chip"><b>PRO</b>右腦市場顧問<i>✓ 買方常見問題</i></span></div><a class="btn" href="#brs-d2">週二</a><a class="skip" href="#brs-t1">跳過這週，直接看那天晚上</a></div></div></div><div class="sc sc-d2"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><span class="day">週二晚上｜物件網站</span><h1>做一頁<em>找得到</em>的物件介紹</h1><div class="viz v2"><div class="search"><span class="q">區域 三房 近捷運</span></div><div class="page"><div class="hero">🏠</div><div class="ttl">近捷運｜三房兩廳</div><div class="row" style="--d:1.0s">📐 格局圖</div><div class="row" style="--d:1.2s">🚇 交通：週一整理的資料</div><div class="row" style="--d:1.4s">❓ 買方最常問的 3 題</div></div><div class="rank"><span>搜尋結果</span><b>物件介紹頁｜近捷運三房</b></div></div><div class="chips"><span class="chip"><b>FELIX</b>設計總監<i>✓ 物件介紹頁</i></span><span class="chip"><b>PENNY</b>SEO專員<i>✓ 搜尋關鍵字</i></span></div><a class="btn" href="#brs-d3">週三</a><a class="skip" href="#brs-t1">跳過這週，直接看那天晚上</a></div></div></div><div class="sc sc-d3"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><span class="day">週三晚上｜物件影片</span><h1>30 秒，讓人<em>停下來看</em></h1><div class="viz v3"><div class="script"><div class="vt">ZOE 寫的腳本</div><p style="--d:.2s"><b>0 秒</b>你在找近捷運的三房嗎？</p><p style="--d:.6s"><b>5 秒</b>走路到捷運站，實際走一次</p><p style="--d:1.0s"><b>15 秒</b>格局、採光一次看</p><p style="--d:1.4s"><b>25 秒</b>想看屋，留言告訴我</p></div><div class="phone9"><span class="cap c1">近捷運三房</span><span class="cap c2">走路就到捷運站</span><span class="cap c3">想看屋？留言 👇</span><span class="play">▶</span><span class="pub">✓ 週三 21:00 已發布</span></div></div><div class="chips"><span class="chip"><b>ZOE</b>社群經理<i>✓ 腳本和貼文</i></span><span class="chip"><b>FELIX</b>設計總監<i>✓ 字卡和封面</i></span></div><p class="note">小安照課程教的方法剪好影片。<b>影片製作另有加贈教學。</b></p><a class="btn" href="#brs-d4">週四</a><a class="skip" href="#brs-t1">跳過這週，直接看那天晚上</a></div></div></div><div class="sc sc-d4"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><span class="day">週四晚上｜自動回覆</span><h1>讓半夜的詢問<em>有人接</em></h1><div class="viz v4"><div class="node" style="--d:0.3s">💬 有人在影片底下留言</div><div class="node" style="--d:0.8500000000000001s">🤖 回覆物件資訊，附上週二的網頁</div><div class="node" style="--d:1.4000000000000001s">✉️ 邀請對方私訊</div><div class="node" style="--d:1.9500000000000002s">📅 問好看屋時間</div><div class="node" style="--d:2.5s">📋 存進看屋名單</div></div><div class="chips"><span class="chip"><b>RINGO</b>私域專員<i>✓ 自動回覆流程</i></span></div><div class="card"><span class="step">課程第 4 步｜串成每天的工作流程</span><p>調查、網頁、影片、回覆串成一條流程，以後每個新物件都照這樣跑。</p></div><a class="btn" href="#brs-t1">週五晚上，阿明睡了</a></div></div></div><div class="sc sc-t1"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><div class="clock">23:30<small>有人留言</small></div><div class="phone"><div class="msg sys" style="animation-delay:0.15s">週三那支物件影片底下</div><div class="msg them" style="animation-delay:0.53s">這間還在嗎？想看看 🙏</div></div><p class="note">影片發出去兩天，有人留言了。阿明已經睡了。</p><a class="btn" href="#brs-t2">接下來 1 分鐘</a></div></div></div><div class="sc sc-t2"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on cur"></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><div class="clock">23:31<small>AI 員工回覆</small></div><div class="phone"><div class="msg them" style="animation-delay:0.15s">這間還在嗎？想看看 🙏</div><div class="msg ai" style="animation-delay:0.53s">還在喔！三房兩廳、近捷運，格局和照片都在這裡 👇</div><div class="msg ai nolabel" style="margin-top:-4px;animation-delay:0.91s"><span class="link">🔗 物件介紹頁｜週二做好的那一頁</span></div><div class="msg sys" style="animation-delay:1.29s">AI 員工邀對方私訊</div></div><p class="note"><b>這一步是 AI 員工做的。</b>連結就是週二做好的物件網頁。</p><a class="btn" href="#brs-t3">再過 9 分鐘</a></div></div></div><div class="sc sc-t3"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on cur"></i><i class=""></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><div class="clock">23:40<small>私訊約看屋</small></div><div class="phone"><div class="msg them" style="animation-delay:0.15s">看完網頁了，週六下午可以看嗎？</div><div class="msg ai" style="animation-delay:0.53s">可以！週六 14:00 或 16:00，哪個時段方便？</div><div class="msg them" style="animation-delay:0.91s">14:00 好了</div><div class="msg sys" style="animation-delay:1.29s">已存進「看屋名單」</div></div><p class="note">問好時間、存進名單，<b>也是 AI 員工做的。</b></p><a class="btn" href="#brs-t4">隔天早上</a></div></div></div><div class="sc sc-t4"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on cur"></i><i class=""></i></div></div><div class="brs-stage"><div class="scene"><div class="clock">08:00<small>阿明醒來</small></div><div class="phone"><div class="msg sys" style="animation-delay:0.15s">看屋名單 +1</div><div class="msg ai" style="animation-delay:0.53s">早安！昨晚有一位客人約了週六 14:00 看三房物件，聯絡方式已整理好。</div></div><p class="note">阿明只要<b>出門帶看</b>就好。</p><a class="btn" href="#brs-gain">這個案子，誰拿到了什麼？</a></div></div></div><div class="sc sc-gain"><div class="top"><span class="tag">DEMO STORY</span><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on cur"></i></div></div><div class="brs-stage"><div class="scene"><h1>一個案子，<br><em>兩個人</em>都有收穫</h1><div class="gain"><div class="card"><h3>小安</h3><ul><li>4 件接案作品：調查、網頁、影片、自動回覆</li><li>可以拿去給下一個客戶看</li><li>同一套流程，上班也用得到</li></ul></div><div class="card"><h3>阿明</h3><ul><li>知道同區行情和同業在做什麼</li><li>一頁搜尋得到的物件網頁</li><li>半夜的詢問不再漏接</li></ul></div></div><p class="note">這一週出場的 7 位員工，加上 OWEN、NOVA、BRUNO 和 HUGO，就是課程裡你會裝好的 <b>10 位 AI 員工</b>。</p><p class="ask end">那你呢？上班族、個人品牌、企業老闆，AI 員工幫你做的事不一樣。</p><a class="btn" href="#bro-why0">選你的身分，看 AI 員工幫你做什麼</a><a class="btn ghost" href="#bro-story0">再看一次故事</a><p class="fine">小安和阿明是示範情境，用來說明課程教的流程。</p></div></div></div></div></div>
