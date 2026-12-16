@@ -135,7 +135,7 @@ function chat(k){ var ph=ROOT.querySelector('#brs-ph'); var m=chatMsgs(k);
 
 S.gain = function(){ var c=P(), o=path==='r'?'s':'r'; return ''+
  '<h1>'+c.boss+'只要<br><em>看一眼、回一句 OK</em></h1>'+
- '<div class="gain"><div class="card"><h3>'+c.name+'這一週拿到</h3><ul>'+c.got.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul></div></div>'+
+ '<div class="gain" style="grid-template-columns:1fr"><div class="card"><h3>'+c.name+'這一週拿到</h3><ul>'+c.got.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul></div></div>'+
  '<p class="note">這一週出場的 '+c.team.join('、')+'，加上 '+c.rest+'，就是課程裡的 <b>12 位 AI 行銷員工</b>。</p>'+
  '<p class="ask end">那你呢？開店做生意、業務・美業、公司老闆、上班族，AI 員工幫你做的事不一樣。</p>'+
  '<button class="btn" onclick="BRS.toWhy()">選你的身分，看 AI 員工幫你做什麼</button>'+
